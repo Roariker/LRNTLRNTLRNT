@@ -125,7 +125,6 @@ body.winding .chapter::before{display:none}
 body.space{background:#000;color:#fff;--fg:#fff;--bg:#000;--mute:#b5b5b5;--line:#fff}
 body.space main{position:relative;z-index:1;text-shadow:0 0 4px #000,0 0 10px #000}
 body.space .tabs{background:rgba(0,0,0,.7)}
-body.space-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 
 /* photography: tornado you scroll into (js/tornado.js adds body.tornado; without it the grid above is used) */
 body.tornado{overflow:hidden;height:100vh;touch-action:none;overscroll-behavior:none}

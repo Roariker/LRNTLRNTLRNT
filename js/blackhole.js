@@ -2,7 +2,8 @@
 // Each pixel follows a ray of light backwards through curved spacetime (Schwarzschild), so the
 // accretion disk bends over and under the shadow the way it does in real simulations. The disk
 // is brighter on the side spinning toward you (Doppler beaming) and redder close in (gravitational redshift).
-//   Drag:   turn the black hole (left/right spins around it, up/down tilts it).
+//   Mouse:  just moving it turns the black hole (left/right spins around it, up/down tilts it).
+//           On touch screens, drag with a finger.
 //   Scroll: move the viewpoint from above the disk to below it.
 (function () {
   var canvas = document.createElement('canvas');
@@ -99,22 +100,19 @@
   var target = { elev: 0.12, azim: 0.6, roll: -0.18 };
   var view = { elev: target.elev, azim: target.azim, roll: target.roll };
 
-  // Drag (mouse or finger) to turn it. Ignore drags that start on links, buttons or form fields.
-  var drag = null;
-  window.addEventListener('pointerdown', function (e) {
-    if (e.button !== 0 || e.target.closest('a,button,input,textarea,select,label')) return;
-    drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
-    document.body.classList.add('space-dragging');
-  });
-  window.addEventListener('pointermove', function (e) {
-    if (!drag || e.pointerId !== drag.id) return;
-    target.azim -= (e.clientX - drag.x) * 0.006;
-    target.roll = Math.max(-1.2, Math.min(1.2, target.roll + (e.clientY - drag.y) * 0.004));
-    drag.x = e.clientX; drag.y = e.clientY;
-  });
-  function endDrag() { drag = null; document.body.classList.remove('space-dragging'); }
-  window.addEventListener('pointerup', endDrag);
-  window.addEventListener('pointercancel', endDrag);
+  // Moving the mouse turns it. On touch screens a finger drag does the same.
+  var lastPt = null;
+  function turn(x, y) {
+    if (lastPt) {
+      target.azim -= (x - lastPt.x) * 0.004;
+      target.roll = Math.max(-1.2, Math.min(1.2, target.roll + (y - lastPt.y) * 0.003));
+    }
+    lastPt = { x: x, y: y };
+  }
+  window.addEventListener('pointermove', function (e) { turn(e.clientX, e.clientY); });
+  window.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') lastPt = { x: e.clientX, y: e.clientY }; });
+  window.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') lastPt = null; });
+  document.addEventListener('mouseleave', function () { lastPt = null; });
 
   // Scroll to raise or lower the viewpoint. Works even when the page is too short to scroll.
   function moveElev(dy) { target.elev = Math.max(-ELEV_LIMIT, Math.min(ELEV_LIMIT, target.elev + dy)); }
@@ -125,7 +123,7 @@
   var lastTouchY = null;
   window.addEventListener('touchstart', function (e) { lastTouchY = e.touches[0].clientY; }, { passive: true });
   window.addEventListener('touchmove', function (e) {
-    if (lastTouchY === null || drag) return;
+    if (lastTouchY === null) return;
     moveElev((lastTouchY - e.touches[0].clientY) * 0.004); lastTouchY = e.touches[0].clientY;
   }, { passive: true });
   window.addEventListener('keydown', function (e) {
