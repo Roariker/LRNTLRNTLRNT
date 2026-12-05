@@ -13,7 +13,11 @@
   var SPLAT_RADIUS = 0.0012; // size of each drop
   var FORCE = 2000;          // how hard the mouse pushes the water
   var CURL = 22;             // swirliness
-  var VELOCITY_FADE = 1.2;   // how fast the water calms down
+  var VELOCITY_FADE = 1.2;   // how fast the water calms down (overridden by the viscosity cycle)
+  // Viscosity cycle: the water slowly thickens from 10% to 90%, then thins back to 10%, and repeats.
+  var VISC_MIN = 0.1, VISC_MAX = 0.9;
+  var VISC_RISE_S = 45;      // seconds to thicken from 10% to 90%
+  var VISC_FALL_S = 4;       // seconds to thin back down to 10%
   var INK_FADE = 0.0;        // 0 = ink never fades on its own
   var FADE_BY = 0.8;         // fully faded once scrolled this fraction of the landing screen
   var SIM_RES = 128, DYE_RES = 768, PRESSURE_STEPS = 20;
@@ -194,7 +198,7 @@
     var t = velocity.texel, u;
     unit = 0; u = use(P.curl); gl.uniform2f(u.texel, t[0], t[1]); gl.uniform1i(u.uVelocity, bind(velocity.read)); blit(curlFBO);
     unit = 0; u = use(P.vorticity); gl.uniform2f(u.texel, t[0], t[1]); gl.uniform1i(u.uVelocity, bind(velocity.read));
-    gl.uniform1i(u.uCurl, bind(curlFBO)); gl.uniform1f(u.curl, CURL); gl.uniform1f(u.dt, dt); blit(velocity.write); velocity.swap();
+    gl.uniform1i(u.uCurl, bind(curlFBO)); gl.uniform1f(u.curl, curlNow); gl.uniform1f(u.dt, dt); blit(velocity.write); velocity.swap();
     unit = 0; u = use(P.divergence); gl.uniform2f(u.texel, t[0], t[1]); gl.uniform1i(u.uVelocity, bind(velocity.read)); blit(divergence);
     unit = 0; u = use(P.clear); gl.uniform2f(u.texel, t[0], t[1]); gl.uniform1i(u.uTex, bind(pressure.read)); gl.uniform1f(u.value, 0.8); blit(pressure.write); pressure.swap();
     u = use(P.pressure); gl.uniform2f(u.texel, t[0], t[1]);
@@ -204,7 +208,7 @@
     unit = 0; u = use(P.gradient); gl.uniform2f(u.texel, t[0], t[1]); gl.uniform1i(u.uPressure, bind(pressure.read)); gl.uniform1i(u.uVelocity, bind(velocity.read)); blit(velocity.write); velocity.swap();
     unit = 0; u = use(P.advect); gl.uniform2f(u.texel, t[0], t[1]); gl.uniform2f(u.dyeTexel, t[0], t[1]);
     gl.uniform1i(u.uVelocity, bind(velocity.read)); gl.uniform1i(u.uSource, bind(velocity.read));
-    gl.uniform1f(u.dt, dt); gl.uniform1f(u.dissipation, VELOCITY_FADE); blit(velocity.write); velocity.swap();
+    gl.uniform1f(u.dt, dt); gl.uniform1f(u.dissipation, fadeNow); blit(velocity.write); velocity.swap();
     unit = 0; u = use(P.advect); gl.uniform2f(u.texel, t[0], t[1]); gl.uniform2f(u.dyeTexel, dye.texel[0], dye.texel[1]);
     gl.uniform1i(u.uVelocity, bind(velocity.read)); gl.uniform1i(u.uSource, bind(dye.read));
     gl.uniform1f(u.dissipation, INK_FADE); blit(dye.write); dye.swap();
@@ -223,7 +227,7 @@
     var x = (cx - r.left) / r.width, y = 1 - (cy - r.top) / r.height;
     if (pointer) {
       var dx = x - pointer.x, dy = y - pointer.y;
-      if (dx || dy) queue.push([x, y, dx * FORCE * (r.width / r.height), dy * FORCE]);
+      if (dx || dy) queue.push([x, y, dx * forceNow * (r.width / r.height), dy * forceNow]);
     }
     pointer = { x: x, y: y };
   }
@@ -245,9 +249,25 @@
   window.addEventListener('resize', onScroll);
   onScroll();
 
+  // Viscosity 0..1 drives how quickly motion dies out, how much it swirls, and how far a stroke pushes.
+  var viscT = 0, viscosity = VISC_MIN, fadeNow = VELOCITY_FADE, curlNow = CURL, forceNow = FORCE;
+  function updateViscosity(dt) {
+    var period = VISC_RISE_S + VISC_FALL_S;
+    viscT = (viscT + dt) % period;
+    var k = viscT < VISC_RISE_S
+      ? viscT / VISC_RISE_S                                                        // slow climb
+      : 1 - (1 - Math.cos(Math.PI * (viscT - VISC_RISE_S) / VISC_FALL_S)) / 2;    // smooth drop
+    viscosity = VISC_MIN + (VISC_MAX - VISC_MIN) * k;
+    fadeNow = 0.3 + 12 * viscosity * viscosity;   // 10%: thin, long swirls. 90%: thick, stops almost at once.
+    curlNow = CURL * (1.2 - viscosity);
+    forceNow = FORCE * (1.15 - 0.75 * viscosity);
+    canvas.dataset.viscosity = Math.round(viscosity * 100); // current %, handy to check in dev tools
+  }
+
   var last = performance.now();
   function frame(now) {
-    var dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+    var raw = (now - last) / 1000, dt = Math.min(raw, 1 / 30); last = now;
+    updateViscosity(Math.min(raw, 0.1));
     if (visible > 0 && !document.hidden) { // nothing to do while it is scrolled away
       if (fitCanvas()) setup();
       while (queue.length) { var q = queue.shift(); splat(q[0], q[1], q[2], q[3], INK_AMOUNT * visible); }
