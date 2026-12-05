@@ -1,12 +1,10 @@
 // 8-bit climber on the landing page timeline.
-// Waves at the top, jumps onto the timeline line once you start scrolling,
+// window.Climber.make(parent) draws the climber; js/journey.js uses it on the winding path.
+// When the winding path is off (reduced motion), this file runs the plain vertical timeline:
+// the climber waves at the top, jumps onto the line once you start scrolling,
 // then shimmies down the line as you scroll. Scroll back to the top and it hops back up.
 (function () {
   if (!document.body.classList.contains('landing')) return;
-  var main = document.querySelector('main');
-  var hero = document.querySelector('.hero');
-  var chapters = document.querySelectorAll('.chapter');
-  if (!main || !hero || !chapters.length) return;
 
   var PX = 4;            // size of one "pixel"
   var JUMP_AT = 30;      // scroll distance (px) that makes it jump onto the line
@@ -42,11 +40,25 @@
     ]
   };
   F.climbB = F.climbA.map(function (r) { return r.split('').reverse().join(''); });
+  // Side view, facing right, for flat stretches of the winding path. Feet on the bottom row.
+  F.walkA = [
+    '...kkkkk...', '..kkkkkkk..', '..kkkkwwk..', '..kkkwkwk..',
+    '..kkkwwwwk.', '..kkkwkkk..', '...kkkkk...', '...kkkkk...',
+    '..kkkkkkk..', '.kk.kkk.kk.', '.k..kkk..k.', '....kkk....',
+    '...kk.kk...', '..kk...kk..', '.kk.....kk.', '.k.......kk'
+  ];
+  F.walkB = [
+    '...kkkkk...', '..kkkkkkk..', '..kkkkwwk..', '..kkkwkwk..',
+    '..kkkwwwwk.', '..kkkwkkk..', '...kkkkk...', '...kkkkk...',
+    '...kkkkk...', '...kkkkk...', '...kkkkk...', '....kkk....',
+    '....kkk....', '....kk.k...', '....kk.k...', '....kkkkk..'
+  ];
 
   var COLORS = { k: 'var(--climber-ink, #000)', w: 'var(--climber-face, #fff)' };
   var NS = 'http://www.w3.org/2000/svg';
   var W = 11 * PX, H = 16 * PX;
 
+  function make(parent) {
   var el = document.createElement('div');
   el.className = 'climber';
   el.setAttribute('aria-hidden', 'true');
@@ -72,15 +84,30 @@
     svg.appendChild(g);
   });
   el.appendChild(svg);
-  main.appendChild(el);
+  parent.appendChild(el);
 
-  var shown = null;
-  function show(name) {
-    if (shown === name) return;
-    if (shown) groups[shown].style.display = 'none';
-    groups[name].style.display = '';
-    shown = name;
+  var shown = null, flipped = false;
+  return {
+    el: el, W: W, H: H,
+    show: function (name, flip) {
+      if (shown !== name) {
+        if (shown) groups[shown].style.display = 'none';
+        groups[name].style.display = '';
+        shown = name;
+      }
+      if (!!flip !== flipped) { flipped = !!flip; svg.style.transform = flipped ? 'scaleX(-1)' : ''; }
+    }
+  };
   }
+  window.Climber = { make: make };
+
+  // Plain vertical timeline (the winding path is off).
+  if (document.body.classList.contains('winding')) return;
+  var main = document.querySelector('main');
+  var hero = document.querySelector('.hero');
+  var chapters = document.querySelectorAll('.chapter');
+  if (!main || !hero || !chapters.length) return;
+  var c = make(main), el = c.el, show = c.show;
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mode = null, jump = null, pos = { x: 0, y: 0 }, lastStepY = null, stepFrame = 'climbA';

@@ -105,3 +105,24 @@ body.inner [data-fs-success]:not(:empty){border:0;padding:0;margin:2rem 0;font-s
 /* landing: ink in water behind the landing screen (js/ink.js). Sits under the text, nav and climber. */
 .ink{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 body.landing main{z-index:1}
+
+/* landing: winding timeline (js/journey.js). Without it, the plain vertical timeline above is used. */
+body.winding main{max-width:none;padding:0}
+body.winding .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+body.winding .world{position:absolute;left:0;top:0;will-change:transform}
+body.winding .hero{position:absolute;left:0;top:0}
+body.winding .chapter,body.winding .end{position:absolute;min-height:0;padding:0;margin:0;border:0}
+body.winding .chapter::before{display:none}
+.trail{position:absolute;left:0;top:0;overflow:visible}
+.trail path{fill:none;stroke-width:2;stroke-linecap:square}
+.trail .ahead{stroke:#aaa;stroke-dasharray:4 6}
+.trail .done{stroke:var(--fg)}
+.trail .marks{fill:var(--fg)}
+.probe{position:absolute;top:0;left:0;right:0;height:0;visibility:hidden;max-width:var(--measure);margin:0 auto;padding:0 1.5rem;pointer-events:none}
+
+/* thoughts: black hole behind the page (js/blackhole.js adds body.space when it can run) */
+.blackhole{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+body.space{background:#000;color:#fff;--fg:#fff;--bg:#000;--mute:#b5b5b5;--line:#fff}
+body.space main{position:relative;z-index:1;text-shadow:0 0 4px #000,0 0 10px #000}
+body.space .tabs{background:rgba(0,0,0,.7)}
+body.space-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
