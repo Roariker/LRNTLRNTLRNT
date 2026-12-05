@@ -26,7 +26,7 @@
   // How the climber gets along each stretch, from the intro to the first chapter, then
   // chapter to chapter. On steep parts it always climbs the line.
   // walk, hang (monkey bars), plane, moto (motorcycle), bike
-  var RIDES = ['walk', 'hang', 'plane', 'moto', 'bike', 'walk'];
+  var RIDES = ['walk', 'hang', 'plane', 'moto', 'walk', 'bike', 'walk'];
   var TILT_MAX = { plane: 40, moto: 35, bike: 35 }; // most a ride leans with the path (degrees)
   var RIDE_FROM = { walk: 0.7, hang: 0.6, moto: 0.7, bike: 0.7 }; // how level the path must be
 
@@ -37,6 +37,7 @@
     [[-0.6, 0], [-0.6, -150], [-1.15, -150], [-1.15, 260], [-0.25, 260], [0.4, 380], [0.4, 520]],              // hook back up on the left
     [[0, 60], [0.7, 200], [-0.1, 360], [0.7, 520], [0.7, 640]],                                                // zigzag
     [[0, 80], [0.35, 80], [0.35, 200], [1.7, 200], [1.7, 330], [1.05, 450], [1.05, 580]],                      // long walk right
+    [[0, 60], [0.5, 60], [0.5, 180], [1.0, 180], [1.0, 300], [1.5, 300], [1.5, 420], [1.0, 520], [1.0, 640]],  // staircase
     [[0, 60], [-0.6, 140], [-0.9, 300], [-0.4, 440], [0.3, 460], [0.3, 600]],                                  // swoop left
     [[0, 100], [0.9, 100], [0.9, 260], [0.2, 260], [0.2, 380], [-0.3, 460], [-0.3, 580]]                       // to the end
   ];
