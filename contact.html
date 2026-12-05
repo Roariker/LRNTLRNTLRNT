@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact - Roariker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="inner">
+  <nav class="tabs" aria-label="Main">
+    <a class="home" href="/">~/roariker</a>
+    <a href="blog.html">blog</a>
+    <a href="photography.html">photography</a>
+    <a href="contact.html" aria-current="page">contact</a>
+  </nav>
+  <main>
+    <h1>Contact</h1>
+    <p>Tell me what you are working on, or just say hello.</p>
+    <div data-fs-success role="status"></div>
+    <div data-fs-error role="alert"></div>
+    <form id="contact-form" action="https://formspree.io/f/myejgawb" method="POST">
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="name" required data-fs-field>
+      <span data-fs-error="name"></span>
+
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required data-fs-field>
+      <span data-fs-error="email"></span>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" required data-fs-field></textarea>
+      <span data-fs-error="message"></span>
+
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="trap" aria-hidden="true">
+      <button type="submit" data-fs-submit-btn>Send message</button>
+    </form>
+  </main>
+  <script>
+    window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+    formspree('initForm', {
+      formElement: '#contact-form',
+      formId: 'myejgawb',
+      renderSuccess: function () {
+        var el = document.querySelector('[data-fs-success]');
+        if (el) el.textContent = 'Talk soon!';
+      }
+    });
+  </script>
+  <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+</body>
+</html>
