@@ -107,12 +107,12 @@ body.inner [data-fs-success]:not(:empty){border:0;padding:0;margin:2rem 0;font-s
 body.landing main{z-index:1}
 
 /* landing: winding timeline (js/journey.js). Without it, the plain vertical timeline above is used. */
-body.winding main{max-width:none;padding:0}
-body.winding .stage{position:sticky;top:0;height:100vh;overflow:hidden}
-body.winding .world{position:absolute;left:0;top:0;will-change:transform}
-body.winding .hero{position:absolute;left:0;top:0}
-body.winding .chapter,body.winding .end{position:absolute;min-height:0;padding:0;margin:0;border:0}
-body.winding .chapter::before{display:none}
+html.winding main{max-width:none;padding:0}
+html.winding .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+html.winding .world{position:absolute;left:0;top:0;will-change:transform}
+html.winding .hero{position:absolute;left:0;top:0}
+html.winding .chapter,html.winding .end{position:absolute;min-height:0;padding:0;margin:0;border:0}
+html.winding .chapter::before{display:none}
 .trail{position:absolute;left:0;top:0;overflow:visible}
 .trail path{fill:none;stroke-width:2;stroke-linecap:square}
 .trail .ahead{stroke:#aaa;stroke-dasharray:4 6}
@@ -219,3 +219,8 @@ body.orbit .orbit-hint{display:block;position:fixed;right:1rem;bottom:.8rem;marg
   .orbit-essay{font-size:1.25rem}
   body.orbit .orbit-hint{bottom:2.6rem;left:1rem;right:auto}
 }
+
+/* landing: while the winding timeline gets ready (class set in index.html's head) show only "loading" */
+html.pending main,html.pending .progress,html.pending .tabs{visibility:hidden}
+html.pending body::after{content:"loading_";position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font:1.4rem "Courier New",Courier,monospace;color:var(--mute)}
+.ink.ink-wait{opacity:0!important}

@@ -1,8 +1,13 @@
 // Ink in water behind the landing screen.
 // Moving the mouse (or a finger) stirs dark ink into a fluid simulation. The ink stays where it
 // settles. Scrolling down fades it out; scrolling back up to the top fades the same ink back in.
+// Starts after the page has loaded, and compiles its shaders in the background where the browser
+// allows it, so setting up never holds up the rest of the landing page.
 (function () {
   if (!document.body.classList.contains('landing')) return;
+  if (document.readyState === 'complete') setTimeout(boot, 0);
+  else window.addEventListener('load', function () { setTimeout(boot, 0); });
+  function boot() {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var hero = document.querySelector('.hero');
   if (!hero) return;
@@ -25,6 +30,7 @@
   var canvas = document.createElement('canvas');
   canvas.className = 'ink';
   canvas.setAttribute('aria-hidden', 'true');
+  canvas.classList.add('ink-wait'); // hidden until the first frame is drawn
   document.body.insertBefore(canvas, document.body.firstChild);
 
   var params = { alpha: false, depth: false, stencil: false, antialias: false, preserveDrawingBuffer: false };
@@ -93,25 +99,35 @@
       'void main(){float d=texture2D(uTex,vUv).x;float a=inkMax*(1.-exp(-d*1.6));a*=.94+.06*h(gl_FragCoord.xy);gl_FragColor=vec4(vec3(1.-a),1.);}'
   };
 
-  function compile(type, src) {
-    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-    return s;
+  // Start every compile and link without waiting on any of them. With KHR_parallel_shader_compile
+  // the browser does the work off the main thread; finishPrograms() runs once all are done.
+  function shader(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+  var parallel = gl.getExtension('KHR_parallel_shader_compile');
+  var vs = shader(gl.VERTEX_SHADER, VERT), pending = {}, P = null;
+  Object.keys(FRAG).forEach(function (k) {
+    var prog = gl.createProgram();
+    gl.attachShader(prog, vs); gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, HEAD + FRAG[k]));
+    gl.bindAttribLocation(prog, 0, 'aPos');
+    gl.linkProgram(prog);
+    pending[k] = prog;
+  });
+  function programsDone() {
+    if (!parallel) return true;
+    return Object.keys(pending).every(function (k) { return gl.getProgramParameter(pending[k], parallel.COMPLETION_STATUS_KHR); });
   }
-  var vs = compile(gl.VERTEX_SHADER, VERT);
-  var P = {};
-  try {
-    Object.keys(FRAG).forEach(function (k) {
-      var prog = gl.createProgram();
-      gl.attachShader(prog, vs); gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, HEAD + FRAG[k]));
-      gl.bindAttribLocation(prog, 0, 'aPos');
-      gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-      var u = {}, n = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS);
-      for (var i = 0; i < n; i++) { var name = gl.getActiveUniform(prog, i).name; u[name] = gl.getUniformLocation(prog, name); }
-      P[k] = { prog: prog, u: u };
-    });
-  } catch (e) { canvas.remove(); return; }
+  function finishPrograms() {
+    var out = {};
+    try {
+      Object.keys(pending).forEach(function (k) {
+        var prog = pending[k];
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+        var u = {}, n = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS);
+        for (var i = 0; i < n; i++) { var name = gl.getActiveUniform(prog, i).name; u[name] = gl.getUniformLocation(prog, name); }
+        out[k] = { prog: prog, u: u };
+      });
+    } catch (e) { canvas.remove(); return false; }
+    P = out; return true;
+  }
 
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, -1, 1, 1, 1, 1, -1]), gl.STATIC_DRAW);
@@ -271,6 +287,11 @@
 
   var last = performance.now();
   function frame(now) {
+    if (!P) { // shaders still compiling
+      if (!programsDone()) { requestAnimationFrame(frame); return; }
+      if (!finishPrograms()) return;
+      last = now;
+    }
     var raw = (now - last) / 1000, dt = Math.min(raw, 1 / 30); last = now;
     updateViscosity(Math.min(raw, 0.1));
     if (visible > 0 && !document.hidden) { // nothing to do while it is scrolled away
@@ -278,11 +299,12 @@
       while (queue.length) { var q = queue.shift(); splat(q[0], q[1], q[2], q[3], amountNow * visible); }
       step(dt);
       render();
+      if (canvas.classList.contains('ink-wait')) canvas.classList.remove('ink-wait');
     } else {
       queue.length = 0;
     }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-
+  }
 })();

@@ -205,7 +205,7 @@
   window.Climber = { make: make };
 
   // Plain vertical timeline (the winding path is off).
-  if (!LANDING || document.body.classList.contains('winding')) return;
+  if (!LANDING || document.documentElement.classList.contains('winding')) return;
   var main = document.querySelector('main');
   var hero = document.querySelector('.hero');
   var chapters = document.querySelectorAll('.chapter');

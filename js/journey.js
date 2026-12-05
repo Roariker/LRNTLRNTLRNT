@@ -5,12 +5,13 @@
 // runs sideways. With reduced motion (or without JavaScript) the page stays the plain
 // vertical timeline, run by js/climber.js.
 // Load order in index.html: journey.js, then climber.js (which draws the climber).
+// The small script in index.html's <head> marks the page "winding pending" before anything is
+// drawn, so the plain timeline never flashes; the page shows "loading" until this file is ready.
 (function () {
-  var body = document.body;
-  if (!body.classList.contains('landing')) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!document.createElementNS || !('getTotalLength' in document.createElementNS('http://www.w3.org/2000/svg', 'path'))) return;
-  body.classList.add('winding');
+  var body = document.body, root = document.documentElement;
+  function giveUp() { root.classList.remove('winding', 'pending'); } // fall back to the plain timeline
+  if (!body.classList.contains('landing') || !root.classList.contains('winding')) return giveUp();
+  if (!document.createElementNS || !('getTotalLength' in document.createElementNS('http://www.w3.org/2000/svg', 'path'))) return giveUp();
 
   // Tuning
   var ANCHOR_Y = 0.36;     // where the current point sits, from the top of the screen (0..1)
@@ -48,7 +49,7 @@
     var main = document.querySelector('main');
     var hero = document.querySelector('.hero');
     var cards = [].slice.call(document.querySelectorAll('main > .chapter, main > .end'));
-    if (!main || !hero || !cards.length || !window.Climber) { body.classList.remove('winding'); return; }
+    if (!main || !hero || !cards.length || !window.Climber) return giveUp();
 
     // Stage (stays on screen) > world (pans) > intro, chapters, path, climber.
     var stage = document.createElement('div');
@@ -190,7 +191,12 @@
       lastW = w; lastH = h;
       clearTimeout(timer); timer = setTimeout(relayout, 150);
     });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+    // Show the page once the fonts are in (so the text doesn't jump), or after 2.5 s at most.
+    function reveal() { root.classList.remove('pending'); }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { relayout(); reveal(); });
+      setTimeout(reveal, 2500);
+    } else reveal();
 
     // Tabbing to a link in a chapter scrolls the page to that chapter.
     stage.addEventListener('scroll', function () { stage.scrollTop = 0; stage.scrollLeft = 0; });
@@ -280,6 +286,5 @@
     requestAnimationFrame(tick);
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
+  try { start(); } catch (e) { giveUp(); throw e; } // index.html loads this at the end of the page, after climber.js
 })();

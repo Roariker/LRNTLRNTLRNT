@@ -11,6 +11,13 @@
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Winding timeline (js/journey.js): hide the page until it is laid out, so it never shows half built.
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      document.documentElement.classList.add('winding', 'pending');
+      setTimeout(function () { document.documentElement.classList.remove('pending'); }, 8000); // never stay hidden
+    }
+  </script>
 </head>
 <body class="landing">
   <nav class="tabs" aria-label="Main">
@@ -86,8 +93,8 @@
   </main>
   <div class="progress" aria-hidden="true"></div>
   <script src="js/main.js"></script>
-  <script src="js/journey.js"></script>
   <script src="js/climber.js"></script>
+  <script src="js/journey.js"></script>
   <script src="js/ink.js"></script>
 </body>
 </html>
