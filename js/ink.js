@@ -16,7 +16,7 @@
   var VELOCITY_FADE = 1.2;   // how fast the water calms down (overridden by the viscosity cycle)
   // Viscosity cycle: the water slowly thickens from 10% to 90%, then thins back to 10%, and repeats.
   var VISC_MIN = 0.1, VISC_MAX = 0.9;
-  var VISC_RISE_S = 45;      // seconds to thicken from 10% to 90%
+  var VISC_RISE_S = 25;      // seconds to thicken from 10% to 90%
   var VISC_FALL_S = 4;       // seconds to thin back down to 10%
   var INK_FADE = 0.0;        // 0 = ink never fades on its own
   var FADE_BY = 0.8;         // fully faded once scrolled this fraction of the landing screen
@@ -180,7 +180,7 @@
 
   function splat(x, y, dx, dy, amount) {
     var aspect = canvas.width / canvas.height;
-    var r = SPLAT_RADIUS * (aspect > 1 ? aspect : 1);
+    var r = radiusNow * (aspect > 1 ? aspect : 1);
     unit = 0; var u = use(P.splat);
     gl.uniform2f(u.texel, velocity.texel[0], velocity.texel[1]);
     gl.uniform1i(u.uTarget, bind(velocity.read)); gl.uniform1f(u.aspect, aspect); gl.uniform1f(u.radius, r);
@@ -250,7 +250,7 @@
   onScroll();
 
   // Viscosity 0..1 drives how quickly motion dies out, how much it swirls, and how far a stroke pushes.
-  var viscT = 0, viscosity = VISC_MIN, fadeNow = VELOCITY_FADE, curlNow = CURL, forceNow = FORCE;
+  var viscT = 0, viscosity = VISC_MIN, fadeNow = VELOCITY_FADE, curlNow = CURL, forceNow = FORCE, radiusNow = SPLAT_RADIUS, amountNow = INK_AMOUNT;
   function updateViscosity(dt) {
     var period = VISC_RISE_S + VISC_FALL_S;
     viscT = (viscT + dt) % period;
@@ -258,9 +258,14 @@
       ? viscT / VISC_RISE_S                                                        // slow climb
       : 1 - (1 - Math.cos(Math.PI * (viscT - VISC_RISE_S) / VISC_FALL_S)) / 2;    // smooth drop
     viscosity = VISC_MIN + (VISC_MAX - VISC_MIN) * k;
-    fadeNow = 0.3 + 12 * viscosity * viscosity;   // 10%: thin, long swirls. 90%: thick, stops almost at once.
-    curlNow = CURL * (1.2 - viscosity);
-    forceNow = FORCE * (1.15 - 0.75 * viscosity);
+    // Thin (10%): wide, pale, smoky ink that billows and keeps drifting.
+    // Thick (90%): narrow, dark, sharp trails like dragging a brush through honey. Nothing swirls or moves on.
+    var e = (viscosity - VISC_MIN) / (VISC_MAX - VISC_MIN);         // 0 at thinnest, 1 at thickest
+    fadeNow = 0.15 * Math.pow(250, e);                               // 0.15 .. 37: how fast motion dies
+    curlNow = CURL * 1.6 * (1 - e) * (1 - e);                        // 35 .. 0
+    forceNow = FORCE * (1.5 - 1.2 * e);                              // 3000 .. 600
+    radiusNow = SPLAT_RADIUS * (2.8 - 2.55 * e);                     // big soft drops .. fine lines
+    amountNow = INK_AMOUNT * (0.55 + 5 * e * e);                     // pale .. dark
     canvas.dataset.viscosity = Math.round(viscosity * 100); // current %, handy to check in dev tools
   }
 
@@ -270,7 +275,7 @@
     updateViscosity(Math.min(raw, 0.1));
     if (visible > 0 && !document.hidden) { // nothing to do while it is scrolled away
       if (fitCanvas()) setup();
-      while (queue.length) { var q = queue.shift(); splat(q[0], q[1], q[2], q[3], INK_AMOUNT * visible); }
+      while (queue.length) { var q = queue.shift(); splat(q[0], q[1], q[2], q[3], amountNow * visible); }
       step(dt);
       render();
     } else {
