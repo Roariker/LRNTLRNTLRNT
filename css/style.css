@@ -64,7 +64,7 @@ dialog img{max-width:100%;max-height:75vh;display:block;margin:0 auto}
 /* landing: 8-bit climber on the timeline (js/climber.js) */
 body.landing main{position:relative}
 .climber{position:absolute;top:0;left:0;pointer-events:none;z-index:5;will-change:transform}
-.climber svg{display:block}
+.climber svg{display:block;position:absolute;left:0;top:0}
 
 /* photography: hover grows a photo 10%, fades it to color and shows its real size */
 .grid button{position:relative;z-index:0;transition:transform .35s ease}
@@ -130,6 +130,7 @@ body.space .tabs{background:rgba(0,0,0,.7)}
 body.tornado{overflow:hidden;height:100vh;touch-action:none;overscroll-behavior:none}
 body.tornado main{position:relative;z-index:3;pointer-events:none}
 body.tornado .grid{display:none}
+body.tornado dialog{pointer-events:auto}
 .tw-canvas{position:fixed;inset:0;z-index:0;display:block}
 .tw-photos{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;perspective:1000px}
 .tw-photo{all:unset;position:absolute;left:0;top:0;width:260px;cursor:pointer;will-change:transform,opacity}

@@ -54,50 +54,138 @@
     '....kkk....', '....kk.k...', '....kk.k...', '....kkkkk..'
   ];
 
+  // Rides for the winding path (js/journey.js). Drawn wider than the climber.
+  // A and B frames alternate as it moves (pedals and wheels turn, the propeller spins).
+  // monkey bars: hanging under the line, hands on the top row
+  F.hangA = [
+    'kk.......kk', '.k.......k.', '.k.kkkkk.k.', '.k.kkkkk.k.', '.k.kwwwk.k.', '.k.wkwkw.k.', '.kkwwwwwkk.',
+    '..kkkkkkk..', '...kkkkk...', '...kkkkk...', '...kkkkk...', '...kkkkk...', '...kk.kk...', '..kk...kk..',
+    '.kk.....kk.', '.k.......k.'
+  ];
+  F.hangB = [
+    '..kk...kk..', '..k.....k..', '..kkkkkkk..', '..kkkkkkk..', '..kkwwwkk..', '...wkwkw...', '..kwwwwwk..',
+    '..kkkkkkk..', '...kkkkk...', '...kkkkk...', '...kkkkk...', '...kkkkk...', '....kkkk...', '....kk.kk..',
+    '....kk..kk.', '....kk...kk'
+  ];
+  // bike
+  F.bikeA = [
+    '..........kkkkk.........', '.........kkkkkkk........', '.........kkkkwwk........',
+    '.........kkkwkwk........', '.........kkkwwwwk.......', '.........kkkwkkk........',
+    '..........kk............', '..........kkk...........', '.........kkk.kk.........',
+    '.........kk....kkkk.....', '.........kk.....k.......', '........kkkkk...k.......',
+    '.........kkkkkkkk.......', '....kkk.kk...kkkkkkk....', '..kk.k.kk.k..kkkkkk.kk..',
+    '..k..kk.k.k..k.k.kk..k..', '.k...kk..k.kkkk...k...k.', '.kkkkkkkkkkk.kkkkkkkkkk.',
+    '.k...k...k...kk...k...k.', '..k..k..k......k..k..k..', '..kk.k.kk......kk.k.kk..',
+    '....kkk..........kkk....'
+  ];
+  F.bikeB = [
+    '..........kkkkk.........', '.........kkkkkkk........', '.........kkkkwwk........',
+    '.........kkkwkwk........', '.........kkkwwwwk.......', '.........kkkwkkk........',
+    '..........kk............', '..........kkk...........', '.........kkk.kk.........',
+    '.........kk....kkkk.....', '.........kk.....k.......', '........kkk.....k.......',
+    '.........kkkkkkkk.......', '....kkk.kk.kk..kkkkk....', '..kk...kk.kkk.kkkk..kk..',
+    '..kk..kkk.k..k.kkk..kk..', '.k..k.k..k.kk.k..kkk..k.', '.k...kkkkkkk..k...k...k.',
+    '.k..k.k..k....k..k.k..k.', '..kk...kk......kk...kk..', '..kk...kk......kk...kk..',
+    '....kkk..........kkk....'
+  ];
+  // motorcycle
+  F.motoA = [
+    '............................', '...........kkkkk............', '..........kkkkkkk...........',
+    '..........kkkkwwk...........', '..........kkkwkwk...........', '..........kkkwwwwk..........',
+    '..........kkkwkkk...........', '...........kk...............', '...........kkkkkkkkkkkkk....',
+    '............kk.......k......', '............kkk.....k.......', '.........kkkkkkkkkkkkk......',
+    '........kkkkkkkkkkkkkk......', '....kkk.kkkkwwwkkkkkkkkk....', 'k.kkkkkkkkkkkkkkkkkkkkkkkk..',
+    '..kkkkkkkkkkkkkkkkkkkkk.kk..', 'kkkkkk..kk........kk..kk.kk.', '.kkkkkkkkkkkk.....kkkkkkkkk.',
+    '.kk..k..kk........kk..k..kk.', '..kk.k.kk..........kk.k.kk..', '..kkkkkkk..........kkkkkkk..',
+    '....kkk..............kkk....'
+  ];
+  F.motoB = [
+    '............................', '...........kkkkk............', '..........kkkkkkk...........',
+    '..........kkkkwwk...........', '..........kkkwkwk...........', '..........kkkwwwwk..........',
+    '..........kkkwkkk...........', '...........kk...............', '...........kkkkkkkkkkkkk....',
+    '............kk.......k......', '............kkk.....k.......', '.........kkkkkkkkkkkkk......',
+    '........kkkkkkkkkkkkkk......', '....kkk.kkkkwwwkkkkkkkkk....', '.kkkkkkkkkkkkkkkkkkkkkkkkk..',
+    'k.kkkkkkkkkkkkkkkkkkkkk.kk..', '.kkkk.k.kk........kk.kkk.kk.', '.kk..kkkkkkkk.....kk..kk.kk.',
+    '.kk.k.k.kk........kk.k.k.kk.', '..kk...kk..........kk...kk..', '..kkkkkkk..........kkkkkkk..',
+    '....kkk..............kkk....'
+  ];
+  // prop plane
+  F.planeA = [
+    '............................', '..............kkk...........', '..kk.........kkkkk..........',
+    '..kk.........kwwkk..........', '..kkk......kkkkwwkk........k', '..kkk......k......kk.......k',
+    '..kk.kkkkkkkkkkkkkkkkkk....k', '..kkkkkkkkkkkkkkkkkkkkkkk..k', '..kkkkkkkkwwwwwwwwwkkkkkkkkk',
+    '..kkkkkkkkkkkkkkkkkkkkkkk..k', '.......kkkkkkkkkkkkkkk.....k', '............k.......k......k',
+    '...........kkk.....kkk.....k', '...........kwk.....kwk......', '............................'
+  ];
+  F.planeB = [
+    '............................', '..............kkk...........', '..kk.........kkkkk..........',
+    '..kk.........kwwkk..........', '..kkk......kkkkwwkk.........', '..kkk......k......kk........',
+    '..kk.kkkkkkkkkkkkkkkkkk.....', '..kkkkkkkkkkkkkkkkkkkkkkk..k', '..kkkkkkkkwwwwwwwwwkkkkkkkkk',
+    '..kkkkkkkkkkkkkkkkkkkkkkk..k', '.......kkkkkkkkkkkkkkk......', '............k.......k.......',
+    '...........kkk.....kkk......', '...........kwk.....kwk......', '............................'
+  ];
+
+  // Where each frame touches the path, in frame pixels (x from the left, y from the top).
+  var ANCHOR = {
+    waveA: [5.5, 16], waveB: [5.5, 16], jump: [5.5, 8], climbA: [5.5, 8], climbB: [5.5, 8],
+    walkA: [5.5, 15.5], walkB: [5.5, 15.5], hangA: [5.5, 0.5], hangB: [5.5, 0.5],
+    bikeA: [11.5, 21.5], bikeB: [11.5, 21.5], motoA: [13.5, 21.5], motoB: [13.5, 21.5], planeA: [14, 19], planeB: [14, 19]
+  };
+
   var COLORS = { k: 'var(--climber-ink, #000)', w: 'var(--climber-face, #fff)' };
   var NS = 'http://www.w3.org/2000/svg';
   var W = 11 * PX, H = 16 * PX;
 
-  function make(parent) {
-  var el = document.createElement('div');
-  el.className = 'climber';
-  el.setAttribute('aria-hidden', 'true');
-  var svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('width', W); svg.setAttribute('height', H);
-  svg.setAttribute('viewBox', '0 0 11 16');
-  svg.setAttribute('shape-rendering', 'crispEdges');
-  var groups = {};
-  Object.keys(F).forEach(function (name) {
-    var g = document.createElementNS(NS, 'g');
-    F[name].forEach(function (row, y) {
-      row.split('').forEach(function (c, x) {
-        if (!COLORS[c]) return;
-        var r = document.createElementNS(NS, 'rect');
-        r.setAttribute('x', x); r.setAttribute('y', y);
-        r.setAttribute('width', 1); r.setAttribute('height', 1);
-        r.setAttribute('style', 'fill:' + COLORS[c]);
-        g.appendChild(r);
+  // make(parent, anchored): with anchored, the element's position is the frame's ANCHOR point
+  // (journey.js). Without it, the position is the frame's top left corner (plain timeline).
+  function make(parent, anchored) {
+    var el = document.createElement('div');
+    el.className = 'climber';
+    el.setAttribute('aria-hidden', 'true');
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    var groups = {};
+    Object.keys(F).forEach(function (name) {
+      var g = document.createElementNS(NS, 'g');
+      F[name].forEach(function (row, y) {
+        row.split('').forEach(function (c, x) {
+          if (!COLORS[c]) return;
+          var r = document.createElementNS(NS, 'rect');
+          r.setAttribute('x', x); r.setAttribute('y', y);
+          r.setAttribute('width', 1); r.setAttribute('height', 1);
+          r.setAttribute('style', 'fill:' + COLORS[c]);
+          g.appendChild(r);
+        });
       });
+      g.style.display = 'none';
+      groups[name] = g;
+      svg.appendChild(g);
     });
-    g.style.display = 'none';
-    groups[name] = g;
-    svg.appendChild(g);
-  });
-  el.appendChild(svg);
-  parent.appendChild(el);
+    el.appendChild(svg);
+    parent.appendChild(el);
 
-  var shown = null, flipped = false;
-  return {
-    el: el, W: W, H: H,
-    show: function (name, flip) {
-      if (shown !== name) {
-        if (shown) groups[shown].style.display = 'none';
-        groups[name].style.display = '';
-        shown = name;
+    var shown = null, flipped = false;
+    return {
+      el: el, W: W, H: H,
+      show: function (name, flip) {
+        flip = !!flip;
+        if (shown === name && flip === flipped) return;
+        if (shown !== name) {
+          if (shown) groups[shown].style.display = 'none';
+          groups[name].style.display = '';
+          var fw = F[name][0].length, fh = F[name].length;
+          svg.setAttribute('width', fw * PX); svg.setAttribute('height', fh * PX);
+          svg.setAttribute('viewBox', '0 0 ' + fw + ' ' + fh);
+          shown = name;
+        }
+        var a = anchored ? ANCHOR[name] : [0, 0];
+        svg.style.left = (-a[0] * PX) + 'px';
+        svg.style.top = (-a[1] * PX) + 'px';
+        svg.style.transformOrigin = (a[0] * PX) + 'px 50%';
+        svg.style.transform = flip ? 'scaleX(-1)' : '';
+        flipped = flip;
       }
-      if (!!flip !== flipped) { flipped = !!flip; svg.style.transform = flipped ? 'scaleX(-1)' : ''; }
-    }
-  };
+    };
   }
   window.Climber = { make: make };
 

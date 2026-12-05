@@ -68,8 +68,9 @@
   var target = 0, pos = 0, vel = 0;
   var ENTER = 1500;          // scroll distance to get from outside to inside the tornado
   var PHOTOS_FROM = 1050;    // photos start appearing just before you are fully inside
-  function push(d) { target = Math.max(0, target + d); }
+  function push(d) { if (dlg && dlg.open) return; target = Math.max(0, target + d); } // stay put while a photo is open
   window.addEventListener('wheel', function (e) {
+    if (dlg && dlg.open) return;
     e.preventDefault();
     var d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? H : 1);
     push(Math.max(-400, Math.min(400, d)));

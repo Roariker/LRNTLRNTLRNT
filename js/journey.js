@@ -23,6 +23,12 @@
   var JUMP_AT = 30;        // scroll distance (px) that makes the climber jump onto the path
   var JUMP_MS = 550;
   var STEP = 22;           // path distance (px) per climbing or walking step
+  // How the climber gets along each stretch, from the intro to the first chapter, then
+  // chapter to chapter. On steep parts it always climbs the line.
+  // walk, hang (monkey bars), plane, moto (motorcycle), bike
+  var RIDES = ['walk', 'hang', 'plane', 'moto', 'bike', 'walk'];
+  var TILT_MAX = { plane: 40, moto: 35, bike: 35 }; // most a ride leans with the path (degrees)
+  var RIDE_FROM = { walk: 0.7, hang: 0.6, moto: 0.7, bike: 0.7 }; // how level the path must be
 
   // The turns between chapters. Each list starts just below the previous chapter
   // (or below the intro text); x is in chapter widths, y in px. The last point is the next chapter.
@@ -63,7 +69,7 @@
     svg.appendChild(ahead); svg.appendChild(done); svg.appendChild(marks);
     world.insertBefore(svg, world.firstChild);
 
-    var climber = window.Climber.make(world);
+    var climber = window.Climber.make(world, true);
     var W = climber.W, H = climber.H;
 
     // Measures the page the way the plain layout would, to line the intro up with the other pages.
@@ -71,7 +77,7 @@
     probe.className = 'probe';
     body.appendChild(probe);
 
-    var vw, vh, anchorX, P0, len, xs, ys, SAMPLE = 3, nodeS, maxS, wave;
+    var vw, vh, anchorX, P0, len, xs, ys, SAMPLE = 3, nodeS, startS, maxS, wave;
 
     function layout() {
       vw = document.documentElement.clientWidth;
@@ -88,10 +94,10 @@
       hero.style.minHeight = vh + 'px';
       var last = hero.lastElementChild;
       P0 = { x: 0, y: last.offsetTop + last.offsetHeight + 16 + H + 14 };
-      wave = { x: -W / 2, y: P0.y - H - 10 };
+      wave = { x: 0, y: P0.y - 10 }; // feet
 
       // Waypoints: intro, then for each chapter its bends, the chapter, and the drop past its text.
-      var pts = [P0], nodes = [], a = P0;
+      var pts = [P0], nodes = [], drops = [], a = P0;
       cards.forEach(function (card, i) {
         BENDS[i % BENDS.length].forEach(function (b) { pts.push({ x: a.x + b[0] * cw, y: a.y + b[1] }); });
         var n = pts[pts.length - 1];
@@ -100,7 +106,7 @@
         card.style.left = (n.x + GAP) + 'px';
         card.style.top = (n.y - 18) + 'px';
         a = { x: n.x, y: n.y - 18 + card.offsetHeight + 50 };
-        pts.push(a);
+        pts.push(a); drops.push(a);
       });
 
       var d = roundedPath(pts, CORNER);
@@ -116,17 +122,22 @@
         var p = done.getPointAtLength(Math.min(len, k * SAMPLE));
         xs[k] = p.x; ys[k] = p.y;
       }
-      // Where along the path each chapter sits.
-      nodeS = []; var from = 0;
-      nodes.forEach(function (nd) {
-        var best = from, bd = Infinity;
-        for (var k = from; k < n; k++) {
-          var dd = (xs[k] - nd.x) * (xs[k] - nd.x) + (ys[k] - nd.y) * (ys[k] - nd.y);
-          if (dd < bd) { bd = dd; best = k; }
-          if (dd < 4) break; // first time the path passes through it
-        }
-        nodeS.push(best * SAMPLE); from = best;
-      });
+      // Where along the path each chapter sits, and where each stretch between chapters starts.
+      function find(list) {
+        var out = [], from = 0;
+        list.forEach(function (nd) {
+          var best = from, bd = Infinity;
+          for (var k = from; k < n; k++) {
+            var dd = (xs[k] - nd.x) * (xs[k] - nd.x) + (ys[k] - nd.y) * (ys[k] - nd.y);
+            if (dd < bd) { bd = dd; best = k; }
+            if (dd < 4) break; // first time the path passes through it
+          }
+          out.push(best * SAMPLE); from = best;
+        });
+        return out;
+      }
+      nodeS = find(nodes);
+      startS = [0].concat(find(drops));
       maxS = nodeS[nodeS.length - 1];
 
       while (marks.firstChild) marks.removeChild(marks.firstChild);
@@ -196,17 +207,17 @@
     var sNow = Math.min(maxS, window.scrollY * SPEED), mode = null, jump = null, pos = { x: 0, y: 0 };
     var stepS = 0, stepFrame = 0, dir = 1;
 
-    function place(p) {
+    function place(p, deg) {
       pos = p;
-      climber.el.style.transform = 'translate(' + Math.round(p.x) + 'px,' + Math.round(p.y) + 'px)';
+      climber.el.style.transform = 'translate(' + Math.round(p.x) + 'px,' + Math.round(p.y) + 'px)' +
+        (deg ? ' rotate(' + deg.toFixed(1) + 'deg)' : '');
     }
 
-    function pose(s) {
-      var p = at(s), a = at(s - 6), b = at(s + 6);
-      var dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1;
-      var flat = Math.abs(dx) / l;                 // 0 = straight up or down, 1 = level
-      var lift = smooth(0.5, 0.85, flat);          // climb: hug the line; walk: stand on it
-      return { x: p.x - W / 2, y: p.y - H / 2 - lift * (H / 2 - 1), walk: flat > 0.7, left: dx < 0 };
+    // The ride for this stretch, and whether s is past the straight drops at either end of it.
+    function rideAt(s) {
+      for (var i = 0; i < nodeS.length; i++) if (s <= nodeS[i]) break;
+      i = Math.min(i, nodeS.length - 1);
+      return { ride: RIDES[i % RIDES.length], inner: s > startS[i] + 40 && s < nodeS[i] - 110 };
     }
 
     function tick(now) {
@@ -229,8 +240,7 @@
         jump = mode === null ? null : { from: pos, start: now };
         mode = want;
       }
-      var ps = pose(sNow);
-      var spot = mode === 'wave' ? wave : ps;
+      var spot = mode === 'wave' ? wave : p;
       if (jump) {
         var k = Math.min(1, (now - jump.start) / JUMP_MS);
         var e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
@@ -242,14 +252,27 @@
         climber.show(Math.floor(now / 350) % 2 ? 'waveB' : 'waveA', false);
         stepS = sNow;
       } else {
-        place(ps);
+        // Direction of the path here, and how level it is (0 = straight up or down, 1 = level).
+        var a = at(sNow - 6), b = at(sNow + 6);
+        var dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1;
+        var flat = Math.abs(dx) / l;
+        if (target !== sNow) dir = target > sNow ? 1 : -1;   // scrolling back up goes back the other way
+        var faceLeft = dir > 0 ? dx < 0 : dx > 0;
         if (Math.abs(sNow - stepS) >= STEP) { stepFrame ^= 1; stepS = sNow; }
-        if (ps.walk) {
-          if (target !== sNow) dir = target > sNow ? 1 : -1; // scrolling back up walks back the other way
-          climber.show(stepFrame ? 'walkB' : 'walkA', dir > 0 ? ps.left : !ps.left);
-        } else {
-          climber.show(stepFrame ? 'climbB' : 'climbA', false);
+
+        var r = rideAt(sNow), ride = r.ride;
+        if (ride === 'plane' ? !r.inner : flat < RIDE_FROM[ride]) ride = 'climb'; // the plane flies the whole stretch
+        var deg = 0;
+        if (TILT_MAX[ride]) {
+          var ux = dx < 0 ? -dx : dx, uy = dx < 0 ? -dy : dy;  // the path's direction, pointing right
+          deg = Math.max(-TILT_MAX[ride], Math.min(TILT_MAX[ride], Math.atan2(uy, ux) * 180 / Math.PI));
         }
+        place(p, deg);
+        if (ride === 'climb') climber.show(stepFrame ? 'climbB' : 'climbA', false);
+        else if (ride === 'walk') climber.show(stepFrame ? 'walkB' : 'walkA', faceLeft);
+        else if (ride === 'hang') climber.show(Math.floor(sNow / (STEP * 1.6)) % 2 ? 'hangB' : 'hangA', false);
+        else if (ride === 'plane') climber.show(Math.floor(now / 70) % 2 ? 'planeB' : 'planeA', faceLeft); // propeller always spins
+        else climber.show(ride + (Math.floor(sNow / 10) % 2 ? 'B' : 'A'), faceLeft);
       }
       requestAnimationFrame(tick);
     }
