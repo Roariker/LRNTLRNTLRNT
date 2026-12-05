@@ -1,10 +1,11 @@
 // 8-bit climber on the landing page timeline.
-// window.Climber.make(parent) draws the climber; js/journey.js uses it on the winding path.
+// window.Climber.make(parent) draws the climber; js/journey.js uses it on the winding path,
+// and js/silkroad.js uses it (bike, plane and crash frames) on the silk road essay.
 // When the winding path is off (reduced motion), this file runs the plain vertical timeline:
 // the climber waves at the top, jumps onto the line once you start scrolling,
 // then shimmies down the line as you scroll. Scroll back to the top and it hops back up.
 (function () {
-  if (!document.body.classList.contains('landing')) return;
+  var LANDING = document.body.classList.contains('landing');
 
   var PX = 4;            // size of one "pixel"
   var JUMP_AT = 30;      // scroll distance (px) that makes it jump onto the line
@@ -124,12 +125,26 @@
     '..kkkkkkkkkkkkkkkkkkkkkkk..k', '.......kkkkkkkkkkkkkkk......', '............k.......k.......',
     '...........kkk.....kkk......', '...........kwk.....kwk......', '............................'
   ];
+  // Crash (silk road essay): the bike on its own, the rider lying down, and dizzy stars.
+  F.bikeEmptyA = F.bikeA.map(function (r, y) {
+    if (y < 9) return '........................';
+    if (y < 12) return ['...............kkkk.....', '................k.......', '........kkkk....k.......'][y - 9];
+    return r;
+  });
+  F.bikeEmptyB = F.bikeEmptyA.slice(0, 13).concat(F.bikeB.slice(13));
+  F.lying = [
+    '..............kkkkk.', '.............kkkkkkk', '.............kwwwwkk',
+    'kk...kkkkkkkkkwkwkkk', 'kkkkkkkkkkkkkkwwwwkk', 'kk...kkkkkkkk.kkkkk.', '.......k...k........'
+  ];
+  F.dizzyA = ['.k.....k...', 'kkk...kkk..', '.k.....k...'];
+  F.dizzyB = ['...k.....k.', '..kkk...kkk', '...k.....k.'];
 
   // Where each frame touches the path, in frame pixels (x from the left, y from the top).
   var ANCHOR = {
     waveA: [5.5, 16], waveB: [5.5, 16], jump: [5.5, 8], climbA: [5.5, 8], climbB: [5.5, 8],
     walkA: [5.5, 15.5], walkB: [5.5, 15.5], hangA: [5.5, 0.5], hangB: [5.5, 0.5],
-    bikeA: [11.5, 21.5], bikeB: [11.5, 21.5], motoA: [13.5, 21.5], motoB: [13.5, 21.5], planeA: [14, 19], planeB: [14, 19]
+    bikeA: [11.5, 21.5], bikeB: [11.5, 21.5], motoA: [13.5, 21.5], motoB: [13.5, 21.5], planeA: [14, 19], planeB: [14, 19],
+    bikeEmptyA: [11.5, 21.5], bikeEmptyB: [11.5, 21.5], lying: [10, 7], dizzyA: [5.5, 3], dizzyB: [5.5, 3]
   };
 
   var COLORS = { k: 'var(--climber-ink, #000)', w: 'var(--climber-face, #fff)' };
@@ -190,7 +205,7 @@
   window.Climber = { make: make };
 
   // Plain vertical timeline (the winding path is off).
-  if (document.body.classList.contains('winding')) return;
+  if (!LANDING || document.body.classList.contains('winding')) return;
   var main = document.querySelector('main');
   var hero = document.querySelector('.hero');
   var chapters = document.querySelectorAll('.chapter');

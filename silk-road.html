@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biking the silk road - Roariker</title>
+  <meta name="description" content="Four months alone on a bike I built behind my dorm, from Beijing to Istanbul.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@700&display=swap">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!--
+  Biking the silk road: a scroll story over a map (js/silkroad.js, map data in js/silkroad-data.js).
+
+  How the page is put together:
+  - Each <section class="sr-text" data-stop="..."> is one stop of the story. The map fades out behind it.
+  - Each <div class="sr-step" data-leg="N"> is the ride between two stops. Its scroll length is set by
+    js/silkroad.js from the real distance, so leave it empty (or put a video in it, see below).
+  - The route, towns and distances come from tools/build_silkroad.py.
+
+  Videos: drop a line like this anywhere inside a section (or inside an sr-step to have it float past the map):
+    <div class="sr-video" data-src="video/beijing.mp4" data-caption="Leaving the dorm"></div>
+  data-src can be an .mp4 / .webm file in the video/ folder, or a YouTube or Vimeo link.
+  Files play muted when they scroll into view and pause when they leave; the controls turn the sound on.
+  An empty data-src shows a dashed "video goes here" box; delete the line if a stop has no video.
+-->
+<body class="essay">
+  <nav class="tabs" aria-label="Main">
+    <a class="home" href="/">~/roariker</a>
+    <a href="blog.html" aria-current="page">thoughts</a>
+    <a href="photography.html">photography</a>
+    <a href="contact.html">contact</a>
+  </nav>
+
+  <header class="sr-title">
+    <h1>Biking the silk road</h1>
+    <p>Beijing to Istanbul by bicycle</p>
+    <p class="muted sr-hint">Scroll to ride along.</p>
+  </header>
+
+  <main class="sr-story">
+    <div class="sr-step" data-step="intro"></div>
+
+    <section class="sr-text" data-stop="beijing">
+      <p class="sr-place">Stop 1 of 12: Beijing</p>
+      <h2>Placeholder title for Beijing</h2>
+      <p>Placeholder text. This is where the story starts: the dorm, the bike I built behind it, and the morning I rolled out of the city.</p>
+      <p>Second placeholder paragraph.</p>
+      <div class="sr-video" data-src="" data-caption=""></div>
+    </section>
+
+    <div class="sr-step" data-leg="0"></div>
+
+    <section class="sr-text" data-stop="zhangjiakou">
+      <p class="sr-place">Stop 2 of 12: Zhangjiakou</p>
+      <h2>Placeholder title for Zhangjiakou</h2>
+      <p>Placeholder text for Zhangjiakou.</p>
+      <div class="sr-video" data-src="" data-caption=""></div>
+    </section>
+
+    <div class="sr-step" data-leg="1"></div>
+
+    <section class="sr-text" data-stop="zhangye">
+      <p class="sr-place">Stop 3 of 12: Zhangye</p>
+      <h2>Placeholder title for Zhangye</h2>
+      <p>Placeholder text for Zhangye.</p>
+      <div class="sr-video" data-src="" data-caption=""></div>
+    </section>
+
+    <div class="sr-step" data-leg="2"></div>
+
+    <section class="sr-text" data-stop="urumqi">
+      <p class="sr-place">Stop 4 of 12: Urumqi</p>
+      <h2>Placeholder title for Urumqi</h2>
+      <p>Placeholder text for Urumqi.</p>
+      <div class="sr-video" data-src="" data-caption=""></div>
+    </section>
+
+    <div class="sr-step" data-leg="3"></div>
+
+    <section class="sr-text" data-stop="khorgos">
+      <p class="sr-place">Stop 5 of 12: Khorgos, the China-Kazakhstan border</p>
+      <h2>Placeholder title for the Kazakh border</h2>
+      <p>Placeholder text for crossing from China into Kazakhstan.</p>
+      <div class="sr-video" data-src="" data-caption=""></div>
+    </section>
+
+    <div class="sr-step" data-leg="4"></div>
+
+    <section class="sr-text" data-stop="korday">
+      <p class="sr-place">Stop 6 of 12: Korday, the Kazakhstan-Kyrgyzstan border</p>
+      <h2>Placeholder title for the Kyrgyz border</h2>
+      <p>Placeholder text for crossing from Kazakhstan into Kyrgyzstan.</p>
+      <div class="sr-video" data-src="" data-caption=""></div>
+    </section>
+
+    <div class="sr-step" data-leg="5"></div>
+
+    <section class="sr-text" data-stop="osh">
+      <p class="sr-place">Stop 7 of 12: Osh</p>
+      <h2>Placeholder title for Osh</h2>
+      <p>Placeholder text for Osh.</p>
+      <div class="sr-video" data-src="" data-caption=""></div>
+    </section>
+
+    <div class="sr-step" data-leg="6"></div>
+
+    <section class="sr-text" data-stop="langar">
+      <p class="sr-place">Stop 8 of 12: Langar, the start of the Wakhan corridor</p>
+      <h2>Placeholder title for the Wakhan</h2>
+      <p>Placeholder text for the Wakhan corridor, with Afghanistan across the river.</p>
+      <div class="sr-video" data-src="" data-caption=""></div>
+    </section>
+
+    <div class="sr-step" data-leg="7"></div>
+
+    <section class="sr-text" data-stop="samarkand">
+      <p class="sr-place">Stop 9 of 12: Samarkand</p>
+      <h2>Placeholder title for Samarkand</h2>
+      <p>Placeholder text for Samarkand, and why I got on a plane here.</p>
+      <div class="sr-video" data-src="" data-caption=""></div>
+    </section>
+
+    <div class="sr-step" data-leg="8"></div>
+
+    <section class="sr-text" data-stop="baku">
+      <p class="sr-place">Stop 10 of 12: Baku, Azerbaijan</p>
+      <h2>Placeholder title for Azerbaijan</h2>
+      <p>Placeholder text for landing in Azerbaijan and getting back on the bike.</p>
+      <div class="sr-video" data-src="" data-caption=""></div>
+    </section>
+
+    <div class="sr-step" data-leg="9"></div>
+
+    <section class="sr-text" data-stop="kutaisi">
+      <p class="sr-place">Stop 11 of 12: Kutaisi</p>
+      <h2>Placeholder title for the crash</h2>
+      <p>Placeholder text for Kutaisi and the crash.</p>
+      <div class="sr-video" data-src="" data-caption=""></div>
+    </section>
+
+    <div class="sr-step" data-leg="10"></div>
+
+    <section class="sr-text" data-stop="istanbul">
+      <p class="sr-place">Stop 12 of 12: Istanbul</p>
+      <h2>Placeholder title for the end of the road</h2>
+      <p>Placeholder text for the ending.</p>
+      <div class="sr-video" data-src="" data-caption=""></div>
+    </section>
+
+    <div class="sr-step" data-step="outro"></div>
+
+    <section class="sr-text sr-end">
+      <p>Thanks for riding along. <a href="blog.html">Back to my thoughts</a>, or <a href="contact.html">say hello</a>.</p>
+    </section>
+  </main>
+
+  <canvas class="sr-map" aria-hidden="true"></canvas>
+  <div class="sr-odometer" aria-live="off"></div>
+
+  <script src="js/climber.js"></script>
+  <script src="js/silkroad-data.js"></script>
+  <script src="js/silkroad.js"></script>
+</body>
+</html>
