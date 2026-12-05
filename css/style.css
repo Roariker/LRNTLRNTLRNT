@@ -101,3 +101,7 @@ body.inner [data-fs-success]:not(:empty){border:0;padding:0;margin:2rem 0;font-s
 @keyframes land{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:none}}
 @media (max-width:480px){.sheet{padding:1rem;box-shadow:4px 4px 0 var(--fg);transform:none}}
 @media (prefers-reduced-motion:reduce){body.inner [data-fs-success]:not(:empty){animation:none}}
+
+/* landing: ink in water behind the landing screen (js/ink.js). Sits under the text, nav and climber. */
+.ink{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+body.landing main{z-index:1}
