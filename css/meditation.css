@@ -1,0 +1,52 @@
+/* meditation essay (meditation.html, js/meditation.js). Everything is scoped to body.med. */
+body.med main{max-width:46rem;line-height:1.6;font-size:1.1rem}
+body.med .kicker{font-family:"VT323",monospace;font-size:1.3rem;color:var(--mute);margin-bottom:.5rem}
+body.med .kicker a{color:var(--mute)}
+body.med h1{font-family:"VT323",monospace;font-size:clamp(2.4rem,6vw,3.4rem);line-height:1.05}
+body.med h2{font-family:"VT323",monospace;font-size:2rem;margin:3rem 0 .75rem}
+body.med h3{font-family:"VT323",monospace;font-size:1.6rem;margin:2rem 0 .4rem}
+body.med .dek{font-size:1.25rem;color:var(--mute);margin-bottom:2rem}
+body.med sup{font-size:.7em;line-height:0}
+body.med sup a{text-decoration:none;padding:0 .1em}
+body.med ol.steps,body.med ol.rules{padding-left:1.5rem}
+body.med ol.steps li,body.med ol.rules li{margin:0 0 .5rem}
+body.med .pc{color:var(--mute);font-size:1rem}
+body.med .pc span{font-family:"VT323",monospace;font-size:1.25rem;color:#000;margin-right:.3rem}
+body.med .sources{margin-top:4rem;border-top:1px solid var(--line);font-size:.9rem}
+body.med .sources h2{font-size:1.6rem;margin-top:1.5rem}
+body.med .sources li{margin:0 0 .4rem}
+body.med .sources li:target{background:#eee}
+body.med .back{margin-top:2rem;font-family:"VT323",monospace;font-size:1.3rem}
+
+/* placeholders for the owner's own words: delete class="todo" when replaced */
+body.med .todo{border:1px dashed var(--mute);padding:0 1rem 1rem;margin:2rem 0}
+body.med .todo h2{margin-top:.5rem}
+body.med .todo-note{font-family:"VT323",monospace;font-size:1.2rem;color:var(--mute);margin:.75rem 0 0}
+
+/* the gate */
+body.med .med-gate{margin:3.5rem 0;padding:1.25rem 1.25rem .5rem;border:1px solid #000;box-shadow:6px 6px 0 #000}
+body.med .med-gate h2{margin-top:0}
+body.med button{font-family:"VT323",monospace;font-size:1.4rem;line-height:1.2;padding:.3rem 1rem;
+  background:#000;color:#fff;border:1px solid #000;border-radius:0;cursor:pointer}
+body.med button:hover{background:#fff;color:#000}
+body.med .med-done-note button{font-size:1.2rem;padding:.05rem .6rem;margin-left:.4rem}
+body.med .med-rest[hidden]{display:none}
+
+/* the timer: a white room */
+.med-overlay{position:fixed;inset:0;z-index:50;background:#fff;color:#000;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:2rem;font-family:"VT323",monospace}
+.med-overlay[hidden]{display:none}
+.med-clock{font-size:clamp(4rem,18vw,9rem);line-height:1;margin:2.5rem 0 1rem;font-variant-numeric:tabular-nums}
+.med-cue{font-size:1.5rem;color:var(--mute);max-width:30rem;min-height:2.2em;transition:opacity 2s}
+.med-cue.is-faded{opacity:0}
+.med-breath{width:1rem;height:1rem;margin:2.5rem 0;flex:none;background:#000;transform:scale(1);animation:med-breathe 10s ease-in-out infinite}
+.med-breath.is-off,.med-overlay.is-finished .med-breath{animation:none;visibility:hidden}
+/* 4 seconds in, 6 seconds out */
+@keyframes med-breathe{0%{transform:scale(1)}40%{transform:scale(5)}100%{transform:scale(1)}}
+.med-finish p{font-size:2.2rem;margin:0 0 1rem}
+.med-overlay.is-finished .med-foot{display:none}
+.med-foot{position:absolute;bottom:1.25rem;left:0;right:0;display:flex;justify-content:center;gap:1.5rem;margin:0}
+body.med .med-foot button{background:none;color:var(--mute);border:0;font-size:1.2rem;padding:0}
+body.med .med-foot button:hover{color:#000;background:none;text-decoration:underline}
+body.med.med-sitting{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.med-breath{animation:none;visibility:hidden}.med-cue{transition:none}}

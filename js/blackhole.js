@@ -2,9 +2,10 @@
 // Each pixel follows a ray of light backwards through curved spacetime (Schwarzschild), so the
 // accretion disk bends over and under the shadow the way it does in real simulations. The disk
 // is brighter on the side spinning toward you (Doppler beaming) and redder close in (gravitational redshift).
-//   Mouse:  just moving it turns the black hole (left/right spins around it, up/down tilts it).
-//           On touch screens, drag with a finger.
-//   Scroll: move the viewpoint from above the disk to below it.
+//   Mouse:  just moving it turns the black hole (left/right spins around it, up/down tilts the
+//           view above or below the disk). On touch screens, drag with a finger.
+//   Scroll: zoom in toward the black hole and the essays orbiting it (pinch on touch screens).
+// Other scripts (js/orbit.js) read the camera through window.blackhole.
 (function () {
   var canvas = document.createElement('canvas');
   canvas.className = 'blackhole';
@@ -21,7 +22,7 @@
   var VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FRAG = [
     'precision highp float;',
-    'uniform vec2 uRes;uniform float uTime,uElev,uAzim,uRoll;',
+    'uniform vec2 uRes;uniform float uTime,uElev,uAzim,uRoll,uDist;',
     'const float RIN=3.0;const float ROUT=14.0;', // disk from the innermost stable orbit (3 rs) outwards
     'float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}',
     'float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);',
@@ -33,10 +34,11 @@
     ' c.r=t<=66.?1.:clamp(1.292936*pow(t-60.,-.1332047),0.,1.);',
     ' c.g=t<=66.?clamp(.3900816*log(t)-.6318414,0.,1.):clamp(1.129891*pow(t-60.,-.0755148),0.,1.);',
     ' c.b=t>=66.?1.:(t<=19.?0.:clamp(.5432068*log(t-10.)-1.1962541,0.,1.));return c;}',
-    'vec3 stars(vec3 d){vec3 c=vec3(0.);for(int i=0;i<2;i++){float s=i==0?90.:220.;vec3 q=d*s;vec3 id=floor(q);',
-    ' float h=hash(id);if(h>.985){vec3 o=vec3(hash(id+1.),hash(id+2.),hash(id+3.))*.6+.2;float r=length(fract(q)-o);',
-    ' c+=blackbody(3000.+h*9000.)*smoothstep(.12,0.,r)*(h-.985)*60.;}}',
-    ' c+=vec3(.5,.55,.7)*.025*fbm(d*3.);return c;}',
+    'vec3 stars(vec3 d){vec3 c=vec3(0.);for(int i=0;i<3;i++){float s=i==0?70.:(i==1?160.:320.);float th=i==2?.955:.975;',
+    ' vec3 q=d*s;vec3 id=floor(q)+float(i)*17.;',
+    ' float h=hash(id);if(h>th){vec3 o=vec3(hash(id+1.),hash(id+2.),hash(id+3.))*.6+.2;float r=length(fract(q)-o);',
+    ' float b=(h-th)/(1.-th);c+=blackbody(3000.+b*9000.)*smoothstep(.16,0.,r)*(.25+b*b*2.2)*(i==2?.7:1.);}}',
+    ' return c;}',
     'vec3 disk(vec3 p,vec3 v,out float alpha){float r=length(p.xz);',
     ' float inner=smoothstep(RIN,RIN+.6,r),outer=1.-smoothstep(ROUT-5.,ROUT,r);',
     ' float ang=atan(p.z,p.x);float w=pow(r,-1.5)*2.2;', // Kepler: inner parts spin faster
@@ -50,17 +52,17 @@
     ' float dop=1./(gam*(1.-b*dot(orb,-v)));float g=dop*sqrt(1.-1./r);',
     ' vec3 col=blackbody(T*g)*pow(g,4.)*dens*.75;',
     ' alpha=clamp(dens*1.3,0.,1.);return col;}',
-    'void main(){vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;',
+    'void main(){vec2 uv=(gl_FragCoord.xy-.5*uRes)/min(uRes.x,uRes.y);',
     ' float cr=cos(uRoll),sr=sin(uRoll);uv=mat2(cr,-sr,sr,cr)*uv;',
-    ' float D=34.;vec3 cam=D*vec3(cos(uElev)*sin(uAzim),sin(uElev),cos(uElev)*cos(uAzim));',
+    ' float D=uDist;vec3 cam=D*vec3(cos(uElev)*sin(uAzim),sin(uElev),cos(uElev)*cos(uAzim));',
     ' vec3 fw=normalize(-cam),rt=normalize(cross(fw,vec3(0,1,0))),up=cross(rt,fw);',
     ' vec3 v=normalize(fw*1.55+uv.x*rt+uv.y*up);vec3 p=cam;',
     ' vec3 h=cross(p,v);float h2=dot(h,h);',
     ' vec3 col=vec3(0.);float trans=1.;bool hole=false;',
     ' for(int i=0;i<340;i++){',
     '  float r=length(p);if(r<1.){hole=true;break;}',
-    '  if(r>45.&&dot(p,v)>0.)break;',
-    '  float dt=clamp(.05*r,.02,1.2);',
+    '  if(r>max(45.,D+2.)&&dot(p,v)>0.)break;',
+    '  float dt=clamp(.05*r,.02,r>40.?2.:1.2);',
     '  vec3 acc=-1.5*h2*p/pow(r,5.);', // bending of light around a mass, units where rs = 1
     '  vec3 np=p+v*dt;v=normalize(v+acc*dt);',
     '  if(p.y*np.y<0.){vec3 c=mix(p,np,p.y/(p.y-np.y));float rr=length(c.xz);',
@@ -93,42 +95,62 @@
   var loc = gl.getAttribLocation(prog, 'p');
   gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   var U = {};
-  ['uRes', 'uTime', 'uElev', 'uAzim', 'uRoll'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+  ['uRes', 'uTime', 'uElev', 'uAzim', 'uRoll', 'uDist'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 
   // View: what the input asks for (target) and what is drawn (eased toward the target).
-  var ELEV_LIMIT = 1.35; // about 77 degrees above or below the disk
-  var target = { elev: 0.12, azim: 0.6, roll: -0.18 };
-  var view = { elev: target.elev, azim: target.azim, roll: target.roll };
+  var ELEV_LIMIT = 1.35;             // about 77 degrees above or below the disk
+  var DIST_NEAR = 27, DIST_FAR = 70; // zoom range, in Schwarzschild radii
+  var target = { elev: 0.36, azim: 0.6, roll: -0.12, dist: window.innerWidth < window.innerHeight ? 60 : 46 };
+  var view = { elev: target.elev, azim: target.azim, roll: target.roll, dist: target.dist };
+  var api = window.blackhole = { view: view, target: target, hooks: [], hold: false, canvas: canvas,
+    ELEV_LIMIT: ELEV_LIMIT, DIST_NEAR: DIST_NEAR, DIST_FAR: DIST_FAR };
 
   // Moving the mouse turns it. On touch screens a finger drag does the same.
+  // api.hold (set by orbit.js while the pointer is on an essay or the card) stops the turning.
   var lastPt = null;
+  function clampElev(e) { return Math.max(-ELEV_LIMIT, Math.min(ELEV_LIMIT, e)); }
   function turn(x, y) {
     if (lastPt) {
-      target.azim -= (x - lastPt.x) * 0.004;
-      target.roll = Math.max(-1.2, Math.min(1.2, target.roll + (y - lastPt.y) * 0.003));
+      target.azim -= (x - lastPt.x) * 0.0025;
+      target.elev = clampElev(target.elev + (y - lastPt.y) * 0.0025);
     }
     lastPt = { x: x, y: y };
   }
-  window.addEventListener('pointermove', function (e) { turn(e.clientX, e.clientY); });
+  var pinch = false;
+  window.addEventListener('pointermove', function (e) {
+    if (api.hold || pinch) { lastPt = null; return; }
+    if (e.pointerType !== 'mouse' && !lastPt) return;
+    turn(e.clientX, e.clientY);
+  });
   window.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') lastPt = { x: e.clientX, y: e.clientY }; });
   window.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') lastPt = null; });
+  window.addEventListener('pointercancel', function () { lastPt = null; });
   document.addEventListener('mouseleave', function () { lastPt = null; });
 
-  // Scroll to raise or lower the viewpoint. Works even when the page is too short to scroll.
-  function moveElev(dy) { target.elev = Math.max(-ELEV_LIMIT, Math.min(ELEV_LIMIT, target.elev + dy)); }
+  // Scroll in to move closer. Works even when the page is too short to scroll.
+  function zoom(f) { target.dist = Math.max(DIST_NEAR, Math.min(DIST_FAR, target.dist * f)); }
+  api.zoom = zoom;
   window.addEventListener('wheel', function (e) {
+    if (e.target.closest && e.target.closest('.essay-card')) return;
     var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
-    moveElev(dy * 0.0012);
+    zoom(Math.exp(Math.max(-120, Math.min(120, dy)) * 0.0006));
   }, { passive: true });
-  var lastTouchY = null;
-  window.addEventListener('touchstart', function (e) { lastTouchY = e.touches[0].clientY; }, { passive: true });
+  var pinchD = 0;
+  function spread(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+  window.addEventListener('touchstart', function (e) {
+    if (e.touches.length === 2) { pinch = true; pinchD = spread(e.touches); lastPt = null; }
+  }, { passive: true });
   window.addEventListener('touchmove', function (e) {
-    if (lastTouchY === null) return;
-    moveElev((lastTouchY - e.touches[0].clientY) * 0.004); lastTouchY = e.touches[0].clientY;
+    if (!pinch || e.touches.length < 2) return;
+    var d = spread(e.touches); if (d > 0 && pinchD > 0) zoom(pinchD / d); pinchD = d;
   }, { passive: true });
+  window.addEventListener('touchend', function (e) { if (e.touches.length < 2) pinch = false; }, { passive: true });
   window.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowUp' || e.key === 'PageUp') moveElev(-0.12);
-    if (e.key === 'ArrowDown' || e.key === 'PageDown') moveElev(0.12);
+    if (e.target.closest && e.target.closest('input,textarea')) return;
+    if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === '+' || e.key === '=') zoom(0.9);
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === '-') zoom(1 / 0.9);
+    if (e.key === 'ArrowLeft') target.azim += 0.15;
+    if (e.key === 'ArrowRight') target.azim -= 0.15;
   });
 
   function fit() {
@@ -144,6 +166,7 @@
     view.elev += (target.elev - view.elev) * k;
     view.azim += (target.azim - view.azim) * k;
     view.roll += (target.roll - view.roll) * k;
+    view.dist += (target.dist - view.dist) * k;
     if (!document.hidden) {
       fit();
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -152,9 +175,11 @@
       gl.uniform1f(U.uElev, view.elev);
       gl.uniform1f(U.uAzim, view.azim);
       gl.uniform1f(U.uRoll, view.roll);
+      gl.uniform1f(U.uDist, view.dist);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      canvas.dataset.view = view.elev.toFixed(2) + ',' + view.azim.toFixed(2) + ',' + view.roll.toFixed(2);
+      canvas.dataset.view = view.elev.toFixed(2) + ',' + view.azim.toFixed(2) + ',' + view.roll.toFixed(2) + ',' + view.dist.toFixed(1);
     }
+    for (var i = 0; i < api.hooks.length; i++) api.hooks[i](now, dt);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

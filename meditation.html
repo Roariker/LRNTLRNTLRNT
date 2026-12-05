@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meditations on meditation - Roariker</title>
+  <meta name="description" content="An essay on meditation that makes you meditate for ten minutes before you can read the rest.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@700&display=swap">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/meditation.css">
+</head>
+<!--
+  Meditations on meditation (js/meditation.js, css/meditation.css).
+
+  How the page works:
+  - Everything above <div class="med-gate"> is free to read.
+  - Everything inside <div class="med-rest"> is hidden until the reader finishes a 10 minute sit.
+    The length is MINUTES at the top of js/meditation.js.
+  - Once someone finishes, their browser remembers it, so they can come back and read without sitting again.
+  - Testing: when you open the page from your own computer (file:// or localhost), add ?minutes=0.1
+    to the address to make the timer 6 seconds. That shortcut does nothing on roariker.com.
+
+  Sections marked class="todo" are placeholders for your own words. Delete the class (and the note) when you replace them.
+-->
+<body class="inner med">
+  <nav class="tabs" aria-label="Main">
+    <a class="home" href="/">~/roariker</a>
+    <a href="blog.html" aria-current="page">thoughts</a>
+    <a href="photography.html">photography</a>
+    <a href="contact.html">contact</a>
+  </nav>
+  <main>
+    <article>
+      <p class="kicker"><a href="blog.html">thoughts</a> / meditation</p>
+      <h1>Meditations on meditation</h1>
+      <p class="dek">The best way to learn about something is to try it. So about a fifth of the way through this essay, you will.</p>
+
+      <!-- PLACEHOLDER: your personal experience. Replace this whole section with your own story. -->
+      <section class="todo">
+        <p class="todo-note">Placeholder. Replace with your own story: when you started, why, what the first sits were like, what changed.</p>
+        <h2>How I got here</h2>
+        <p>The first time I tried to meditate I lasted about four minutes. I set a timer for ten, closed my eyes, and spent the whole time planning lunch, replaying an argument from two years ago, and checking whether the timer was broken. When it finally rang I felt like I had failed a test nobody was grading.</p>
+        <p>I kept going mostly out of stubbornness. Some days it felt like nothing. Some days it felt like the only ten minutes of the day I was actually there. Over months, the thing that changed wasn't that my mind got quiet. It was that I started noticing, a little sooner each time, when it had wandered off, and that the noticing itself got gentler.</p>
+        <p>I could tell you more about what that was like. But a description of meditation is a bit like a description of swimming: accurate, and almost useless until you've been in the water.</p>
+      </section>
+
+      <!-- PLACEHOLDER: short how-to. Edit to match how you actually do it. -->
+      <section class="todo">
+        <p class="todo-note">Placeholder. Edit this to match how you actually sit.</p>
+        <h2>How to do it, in six lines</h2>
+        <ol class="steps">
+          <li><strong>Sit.</strong> A chair is fine. Back upright but not stiff, hands resting wherever they land.</li>
+          <li><strong>Close your eyes</strong>, or let them rest half open on a spot on the floor.</li>
+          <li><strong>Find the breath.</strong> Pick one place you can feel it: the nostrils, the chest, or the belly. Don't control it. Just feel it.</li>
+          <li><strong>Your mind will wander.</strong> Within seconds, probably. This is not failure. This is the whole exercise.</li>
+          <li><strong>When you notice, come back.</strong> No scolding. You can quietly say "thinking" to yourself, then return to the next breath.</li>
+          <li><strong>Repeat</strong> until the bell. Every return is one repetition, like lifting a weight.</li>
+        </ol>
+        <p>That's it. People often think meditation is about emptying the mind. It isn't. It's about noticing where the mind went, and coming back. Someone who wanders off a hundred times and returns a hundred times has had a great session.</p>
+      </section>
+
+      <div class="med-gate" id="gate">
+        <h2>Now you try</h2>
+        <p>Everything after this point is what I actually think about meditation: the different kinds, what the science says, and how to give it a real test run. You can read it in ten minutes.</p>
+        <p>First, sit for ten. Find somewhere you won't be interrupted, put your phone face down if you're not reading this on it, and press start. The timer only runs while this page is open. When the bell rings, the rest of the essay opens.</p>
+        <p class="med-actions"><button type="button" class="med-start" hidden>start meditation</button></p>
+        <noscript><p class="muted">Your browser has JavaScript turned off, so there is no timer. The rest of the essay is below. You're on your honor: sit for ten minutes first.</p></noscript>
+        <p class="med-done-note" hidden>You've already sat with this essay. The rest is open below. <button type="button" class="med-again">sit again</button></p>
+      </div>
+
+      <div class="med-rest" id="rest">
+        <h2>Welcome back</h2>
+        <p>How was it? If your answer is "I thought about a hundred things and barely noticed my breath," then congratulations, that is the most common first meditation in the world, and you now know something about your own mind you can't learn from reading. In 2010 the psychologists Matthew Killingsworth and Daniel Gilbert pinged thousands of people on their phones at random moments and found their minds were wandering in about 47 percent of them.<sup><a href="#s1" id="r1">1</a></sup> You just watched that happen in real time.</p>
+        <p>If you found it unbearable, you're also in good company. In a 2014 study, people were left alone in a room for fifteen minutes with nothing to do but think, and a button that gave them an electric shock they had already said they'd pay to avoid. Two thirds of the men and a quarter of the women shocked themselves rather than sit there.<sup><a href="#s2">2</a></sup> Ten minutes with nothing to do is harder than it sounds. You did it.</p>
+
+        <h2>1. The kinds of meditation</h2>
+        <p>"Meditation" covers a lot of different practices, the way "exercise" covers both yoga and powerlifting. Researchers usually sort them by what you do with your attention.<sup><a href="#s3">3</a></sup></p>
+
+        <h3>Focused attention</h3>
+        <p>What you just did. Pick one object, usually the breath, and keep returning to it. Tibetan traditions call it shamatha, "calm abiding." It's the most common starting point because the instruction is simple and failure is obvious.</p>
+        <p class="pc"><span>Pros:</span> easy to explain, works anywhere, trains the exact skill of noticing distraction.<br><span>Cons:</span> can feel like a fight with your own mind, and some people find attention on the breath makes them anxious about breathing.</p>
+
+        <h3>Open monitoring</h3>
+        <p>Instead of one object, you watch whatever comes up: sounds, itches, thoughts, moods, and let each pass. Vipassana ("insight") and much of modern mindfulness live here. A common technique is noting: silently labeling "hearing," "planning," "itching" as each thing arises.</p>
+        <p class="pc"><span>Pros:</span> carries over well into daily life, and builds a feel for how thoughts and feelings come and go on their own.<br><span>Cons:</span> vague for beginners, who often can't tell if they are meditating or just daydreaming with their eyes closed.</p>
+
+        <h3>Loving-kindness and compassion</h3>
+        <p>Called metta in Pali. You silently repeat phrases like "may you be safe, may you be happy" toward yourself, someone you love, a stranger, someone difficult, and eventually everyone. It sounds soft. Doing it toward someone you are angry at is not soft at all.</p>
+        <p class="pc"><span>Pros:</span> some of the clearest short-term effects on mood and feelings of connection to other people.<sup><a href="#s4">4</a></sup><br><span>Cons:</span> can feel forced or saccharine, and the phrases can turn into recitation with nothing behind them.</p>
+
+        <h3>Mantra</h3>
+        <p>Repeating a word or sound, silently or aloud. Transcendental Meditation is the best known version: twenty minutes, twice a day, with a personal mantra. Most religions have their own: the Jesus prayer, rosaries, japa with mala beads.</p>
+        <p class="pc"><span>Pros:</span> the mantra gives the mind something to hold, which many people find easier than the breath.<br><span>Cons:</span> TM is taught only through paid courses, and its organization funded a lot of its own early research, which makes the evidence harder to read.</p>
+
+        <h3>Body scan and movement</h3>
+        <p>Moving attention slowly through the body from feet to head, or meditating while walking, or practices like tai chi, qigong and yoga nidra, a guided lying-down relaxation now also sold as "non-sleep deep rest."</p>
+        <p class="pc"><span>Pros:</span> good for restless people and people who live in their heads, and easy to do lying down before sleep.<br><span>Cons:</span> lying down usually ends in sleep, which is lovely but is not quite the same practice.</p>
+
+        <h3>Just sitting</h3>
+        <p>Zen's shikantaza: no object, no technique, no goal. You sit, and that's the whole thing. It's often taught last, because without any instruction to hold onto, most people's minds just drift.</p>
+        <p class="pc"><span>Pros:</span> nothing to get right, so nothing to strive for.<br><span>Cons:</span> nothing to get right, so very hard to know if you are doing it.</p>
+
+        <h2>2. What the science says</h2>
+        <p>The honest summary: meditation does something real, the something is smaller than the marketing, and the research is messier than it should be.</p>
+        <p><strong>The effects are real, and moderate.</strong> The most cited review, published in JAMA Internal Medicine in 2014, pooled 47 randomized trials with about 3,500 people. Mindfulness programs improved anxiety, depression and pain by a moderate amount, roughly what you'd expect from an antidepressant in a primary care population. They found little or no evidence that it improved attention, sleep, weight or substance use, and no evidence it beat other active treatments like exercise or therapy.<sup><a href="#s5">5</a></sup></p>
+        <p><strong>It's best at preventing depression from coming back.</strong> Mindfulness-based cognitive therapy, an eight week course for people who have recovered from depression, cut the risk of relapse by about a third compared with usual care in a 2016 analysis of nine trials, and held up about as well as staying on antidepressants.<sup><a href="#s6">6</a></sup> This is probably the single best-supported clinical use.</p>
+        <p><strong>The brain scans are less exciting than the headlines.</strong> Early studies reported that eight weeks of meditation thickened gray matter in regions tied to memory and emotion.<sup><a href="#s7">7</a></sup> Those studies were small. When a 2022 trial with over 200 people tested the same eight week program, it found no structural brain changes at all.<sup><a href="#s8">8</a></sup> Studies of very experienced meditators do find differences, including quieter activity in the "default mode network" that hums along when the mind wanders,<sup><a href="#s9">9</a></sup> but people who meditate for decades differ from everyone else in many ways, so it's hard to know what caused what.</p>
+        <p><strong>It doesn't work for everyone, or everywhere.</strong> The MYRIAD trial taught mindfulness to over 8,000 British teenagers in 84 schools. It did no better than normal school social and emotional lessons.<sup><a href="#s10">10</a></sup> Something that helps an adult who chose to try it may not help a fourteen-year-old who was told to.</p>
+        <p><strong>It can go badly.</strong> This part is rarely on the app store page. A 2020 review estimated that around 8 percent of people who meditate report some adverse effect, most often anxiety or depression, and occasionally more unsettling experiences like feeling detached from yourself.<sup><a href="#s11">11</a></sup> Most are mild and pass. They are more likely with long, intensive retreats and in people with a history of trauma or psychosis. If sitting with your mind is reliably making you feel worse, that's information, not a lack of discipline. Stop, or find a teacher.</p>
+        <p><strong>And the field has a hype problem.</strong> In 2018, fifteen meditation researchers published a paper called "Mind the hype," warning that the word "mindfulness" was used for so many different things, in so many small, poorly controlled studies, that the public had a much rosier picture than the evidence supports.<sup><a href="#s12">12</a></sup> When the researchers themselves are telling you to calm down, it's worth listening.</p>
+        <p>One more finding I like because it is humbling. In a 2023 Stanford study, people who did five minutes a day of a breathing exercise called cyclic sighing (two inhales through the nose, one long exhale through the mouth) improved their mood more over a month than people who did five minutes of mindfulness meditation.<sup><a href="#s13">13</a></sup> It was one study, and it was small. But it's a good reminder that "meditation" isn't magic. It's one tool, and sometimes a simpler one does the job.</p>
+
+        <h2>3. How to give it a real test run</h2>
+        <p>The ten minutes you just did is a single data point. Here is how to collect a few more without signing up for anything.</p>
+        <ol class="rules">
+          <li><strong>Run a two week experiment.</strong> Ten minutes a day, same time, same place. Before you start, write down one thing you hope changes (sleep, irritability, how often you reach for your phone) and check it again at the end. Two weeks is short enough to finish and long enough to notice something.</li>
+          <li><strong>Attach it to something you already do.</strong> After coffee, before the shower, in the car before you walk into work. A new habit holds better on top of an old one.</li>
+          <li><strong>Start smaller than you think.</strong> If ten minutes is too much, do two. If two is too much, do one breath, fully noticed, every time you unlock your phone.</li>
+          <li><strong>Try a few kinds.</strong> Give focused attention, loving-kindness and a walking meditation three days each. The one you like is the one you'll keep doing, which matters more than which one is "best."</li>
+          <li><strong>Use a guide if silence is too hard.</strong> Free options like Insight Timer and Medito have thousands of guided sessions. Paid apps like Waking Up and Headspace add structured courses.</li>
+          <li><strong>Practice off the cushion.</strong> Wash the dishes and only wash the dishes. Walk to the store and feel your feet. The point was never the ten minutes. It's the rest of the day.</li>
+          <li><strong>If you want to go deep,</strong> take an eight week MBSR course, which is what most of the research above actually studied, or a retreat. Goenka-style Vipassana centers run ten day silent retreats around the world for free, funded by donations. They are intense: ten hours of sitting a day, no talking, no phone. People come back either transformed or very glad it's over, and often both.</li>
+        </ol>
+
+        <!-- PLACEHOLDER: your closing thoughts. -->
+        <section class="todo">
+          <p class="todo-note">Placeholder. Your own closing: what meditation is to you now, and what you'd tell someone who just sat for the first time.</p>
+          <h2>What I actually think</h2>
+          <p>I don't think meditation will fix your life, and I'm suspicious of anyone who says it will. What it gave me was smaller and more useful: a few seconds of space between something happening and my reaction to it. That's it. Most days, that's plenty.</p>
+          <p>You've already done the hardest part, which is the first one. Thanks for sitting with me.</p>
+        </section>
+
+        <section class="sources">
+          <h2>Sources</h2>
+          <ol>
+            <li id="s1">Killingsworth, M. A., and D. T. Gilbert. "A Wandering Mind Is an Unhappy Mind." <em>Science</em>, vol. 330, no. 6006, 2010, p. 932.</li>
+            <li id="s2">Wilson, T. D., et al. "Just Think: The Challenges of the Disengaged Mind." <em>Science</em>, vol. 345, no. 6192, 2014, pp. 75-77.</li>
+            <li id="s3">Lutz, A., et al. "Attention Regulation and Monitoring in Meditation." <em>Trends in Cognitive Sciences</em>, vol. 12, no. 4, 2008, pp. 163-169.</li>
+            <li id="s4">Fredrickson, B. L., et al. "Open Hearts Build Lives: Positive Emotions, Induced Through Loving-Kindness Meditation, Build Consequential Personal Resources." <em>Journal of Personality and Social Psychology</em>, vol. 95, no. 5, 2008, pp. 1045-1062.</li>
+            <li id="s5">Goyal, M., et al. "Meditation Programs for Psychological Stress and Well-being: A Systematic Review and Meta-analysis." <em>JAMA Internal Medicine</em>, vol. 174, no. 3, 2014, pp. 357-368.</li>
+            <li id="s6">Kuyken, W., et al. "Efficacy of Mindfulness-Based Cognitive Therapy in Prevention of Depressive Relapse: An Individual Patient Data Meta-analysis." <em>JAMA Psychiatry</em>, vol. 73, no. 6, 2016, pp. 565-574.</li>
+            <li id="s7">Hölzel, B. K., et al. "Mindfulness Practice Leads to Increases in Regional Brain Gray Matter Density." <em>Psychiatry Research: Neuroimaging</em>, vol. 191, no. 1, 2011, pp. 36-43.</li>
+            <li id="s8">Kral, T. R. A., et al. "Absence of Structural Brain Changes from Mindfulness-Based Stress Reduction: Two Combined Randomized Controlled Trials." <em>Science Advances</em>, vol. 8, no. 20, 2022.</li>
+            <li id="s9">Brewer, J. A., et al. "Meditation Experience Is Associated with Differences in Default Mode Network Activity and Connectivity." <em>PNAS</em>, vol. 108, no. 50, 2011, pp. 20254-20259.</li>
+            <li id="s10">Kuyken, W., et al. "Effectiveness and Cost-effectiveness of Universal School-based Mindfulness Training Compared with Normal School Provision in Reducing Risk of Mental Health Problems and Promoting Well-being in Adolescence: The MYRIAD Cluster Randomised Controlled Trial." <em>Evidence-Based Mental Health</em>, vol. 25, no. 3, 2022, pp. 99-109.</li>
+            <li id="s11">Farias, M., et al. "Adverse Events in Meditation Practices and Meditation-Based Therapies: A Systematic Review." <em>Acta Psychiatrica Scandinavica</em>, vol. 142, no. 5, 2020, pp. 374-393.</li>
+            <li id="s12">Van Dam, N. T., et al. "Mind the Hype: A Critical Evaluation and Prescriptive Agenda for Research on Mindfulness and Meditation." <em>Perspectives on Psychological Science</em>, vol. 13, no. 1, 2018, pp. 36-61.</li>
+            <li id="s13">Balban, M. Y., et al. "Brief Structured Respiration Practices Enhance Mood and Reduce Physiological Arousal." <em>Cell Reports Medicine</em>, vol. 4, no. 1, 2023.</li>
+          </ol>
+        </section>
+
+        <p class="back"><a href="blog.html">&lt; back to thoughts</a></p>
+      </div>
+    </article>
+  </main>
+
+  <div class="med-overlay" role="dialog" aria-modal="true" aria-labelledby="med-clock" hidden>
+    <div class="med-breath" aria-hidden="true"></div>
+    <p class="med-clock" id="med-clock" aria-live="off">10:00</p>
+    <p class="med-cue" aria-live="polite">Close your eyes. Follow the breath. When you wander, come back.</p>
+    <div class="med-finish" hidden>
+      <p>Welcome back.</p>
+      <button type="button" class="med-continue">continue reading</button>
+    </div>
+    <p class="med-foot">
+      <button type="button" class="med-pacer" aria-pressed="true">breathing square: on</button>
+      <button type="button" class="med-quit">stop (starts over)</button>
+    </p>
+  </div>
+
+  <script src="js/meditation.js"></script>
+</body>
+</html>

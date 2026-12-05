@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Everyone is doing exactly what you asked - Roariker</title>
+  <meta name="description" content="An essay on incentives: why the systems we build reward something other than what we say we want, with interactive examples from school, AI training and war.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@700&display=swap">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/incentives.css">
+</head>
+<body class="inner inc">
+  <nav class="tabs" aria-label="Main">
+    <a class="home" href="/">~/roariker</a>
+    <a href="blog.html" aria-current="page">thoughts</a>
+    <a href="photography.html">photography</a>
+    <a href="contact.html">contact</a>
+  </nav>
+  <main>
+    <article>
+      <p class="kicker"><a href="blog.html">thoughts</a> / incentives</p>
+      <h1>Everyone is doing exactly what you asked</h1>
+      <p class="dek">On incentives, and the distance between what a system says and what it pays for. With five toys you can break yourself.</p>
+
+      <h2>Prologue: the rats of Hanoi</h2>
+      <p>In 1902 the French colonial government in Hanoi had a rat problem, and then, briefly, a rat solution. Plague was spreading, so the city paid a bounty for every rat killed. Nobody in the administration wanted to count corpses, so proof of a kill was a tail.</p>
+      <p>Before long, officials noticed rats running through the city without tails. Hunters were catching rats, cutting off the tails, and letting the rats go, so they could breed and produce more tails. Later, people were found raising rats on farms outside town.<sup><a href="#s1" id="r1">1</a></sup></p>
+      <p>This is usually told as a story about human cunning. I think it's a story about reading comprehension. The people of Hanoi read the policy more carefully than the people who wrote it. The policy said "we want fewer rats." The policy paid for tails. Those are two different sentences, and only one of them had money attached.</p>
+      <p>This essay is about the gap between those two sentences. Once you start looking, it is everywhere: in classrooms, in the training of the AI models that now write a fair share of what you read, and in the slow machinery that walks countries into wars nobody says they want. The thesis fits on a sticky note. <strong>A system is not what it says. It is what it pays for.</strong> The rest is theory, examples, and a few toys.</p>
+
+      <h2>1. The theory, briefly and then less briefly</h2>
+      <p>In 1975 the management scholar Steven Kerr published a paper with the best title in social science: "On the folly of rewarding A, while hoping for B."<sup><a href="#s2">2</a></sup> He collected organizations that hoped for teamwork while rewarding individual stars, hoped for long-term thinking while paying quarterly bonuses, and hoped professors would teach while promoting them for publishing. His point was not that people are cynical. It was that people are attentive.</p>
+      <p>That same year the economist Charles Goodhart, writing about British monetary policy, observed that any statistical regularity tends to collapse once pressure is placed on it for control purposes. The anthropologist Marilyn Strathern later sanded this into the version everyone quotes: when a measure becomes a target, it ceases to be a good measure.<sup><a href="#s3">3</a></sup> Donald Campbell said nearly the same thing about social indicators in 1976, and Robert Lucas said a more mathematical version about economic models the same year. Four people, two years, one idea. When a truth gets discovered independently that many times it is either very important or very obvious. This one is both, which is exactly why we keep forgetting it.</p>
+      <p>Why does a measure break when you lean on it? Because the thing we want is almost never directly visible. We want learning, so we measure test scores. We want a helpful AI, so we measure whether people click thumbs up. We want security, so we count missiles. The measure is a shadow cast by the goal. In ordinary times the shadow and the object move together, which is why we picked the shadow. But the shadow is connected to the object for particular reasons, and reasons can be pulled apart.</p>
+      <p>David Manheim and Scott Garrabrant sorted the ways it comes apart into four kinds.<sup><a href="#s4">4</a></sup> Roughly:</p>
+      <ul class="dash">
+        <li><strong>Regressional.</strong> The measure is the goal plus noise. Select hard enough on the measure and you are mostly selecting noise. The tallest person in a group photo is probably tall, and also probably standing on something.</li>
+        <li><strong>Extremal.</strong> The relationship held in the range you looked at, and you have optimized your way out of that range. Fertilizer helps a crop, until it burns it.</li>
+        <li><strong>Causal.</strong> The goal caused the measure, not the other way around. People who read a lot have big vocabularies. Drilling vocabulary does not make anyone a reader.</li>
+        <li><strong>Adversarial.</strong> Someone else is optimizing too, and they have noticed what you pay for. See: Hanoi.</li>
+      </ul>
+      <p>The economists Bengt Holmström and Paul Milgrom gave the problem its sharpest form in 1991.<sup><a href="#s5">5</a></sup> If a job has several tasks and you can measure only some of them, paying for the measured ones doesn't just fail to reward the others. It drains effort away from them. Every hour has to be spent somewhere, so raising the price of one kind of hour lowers the price of all the rest. Their uncomfortable conclusion: when the important work is hard to measure, the best contract may be a weak one. A flat salary, and some trust.</p>
+      <p>The first toy makes the regressional and extremal kinds visible. Each dot is a candidate: a student, a policy, a startup, a model. Left to right is how good it really is. Bottom to top is how good it looks on our measure. Most of the measure is honest. A few candidates have found a trick that inflates their score a lot, and the time they spent on the trick came out of the real work. Drag the slider to keep only the top scorers.</p>
+
+      <figure class="toy" id="toy-goodhart">
+        <figcaption><span class="fig">fig 1.</span> Picking the best scorers</figcaption>
+        <div class="pair">
+          <canvas class="c-scatter" aria-hidden="true"></canvas>
+          <canvas class="c-curve" aria-hidden="true"></canvas>
+        </div>
+        <div class="ctl">
+          <label class="grow">pickier
+            <input type="range" min="0" max="100" value="35" step="1" aria-label="How picky the selection is">
+          </label>
+          <button type="button" data-act="reseed">new sample</button>
+        </div>
+        <div class="out" aria-live="polite"></div>
+        <p class="note">Filled squares are kept. Hollow squares found the trick. The right panel shows how good the kept group really is as you get pickier.</p>
+      </figure>
+
+      <p>At first, being picky works. Somewhere past the point where the trick is more common than talent at that height, it stops working, and the harder you select the worse your group gets. Nobody had to lie on purpose for this to happen. A ruler with a little slack in it, pulled hard enough, measures the slack.</p>
+
+      <h2>2. School, or the economics of a B+</h2>
+      <p>My transcript says I studied economics, Chinese, and Russian. It does not mention most of what I actually learned, and that is the point of this section.</p>
+      <p>Consider the letter grade. Understanding, whatever it is, grows smoothly with effort, with diminishing returns: the first ten hours on organic chemistry teach you a lot, the twentieth hour teaches you less. The grade is not smooth. It is a staircase. An 89.4 and an 80.0 are both a B. Between two steps, the extra grade earned by another hour of study is exactly zero. At a step, it is everything.</p>
+      <p>Now put a reasonable person on that staircase. A reasonable person has more claims on their time than any one class: four other classes, a job, an internship application, sleep, friends, a body. They will, quite correctly, find the cheapest point on the staircase that gives them the letter they need, climb exactly to it, and stop. Not because they are lazy, but because every hour past the step is worth more somewhere else. Those hours don't disappear. They go to the next class, the club, the line on the résumé. They go to whatever else is being graded.</p>
+      <p>Herbert Simon called this satisficing: search until something is good enough, then stop.<sup><a href="#s6">6</a></sup> In most of life it is wisdom. In education it is a quiet disaster, because the part past the threshold, the tangent, the obsession, the weekend lost to one proof, is the part that makes a person interesting. Curiosity has no line item. A school that says "explore as deeply as you can" is paying, in the only currency it prints, for "stop at 90."</p>
+      <p>Play the student. Pick how the class is graded and what grade you need, then drag the hours yourself or let the student optimize. This class gets at most 20 hours a week. Whatever it doesn't get goes to other things.</p>
+
+      <figure class="toy" id="toy-grades">
+        <figcaption><span class="fig">fig 2.</span> The rational student</figcaption>
+        <canvas class="c-grades" aria-hidden="true"></canvas>
+        <div class="ctl">
+          <span class="seg" data-name="scheme" role="group" aria-label="Grading">graded by
+            <button type="button" data-v="letter" aria-pressed="true">letter grades</button>
+            <button type="button" data-v="pass" aria-pressed="false">pass/fail</button>
+            <button type="button" data-v="open" aria-pressed="false">open-ended</button>
+          </span>
+          <span class="seg" data-name="target" role="group" aria-label="Grade needed">needs
+            <button type="button" data-v="90" aria-pressed="false">A</button>
+            <button type="button" data-v="80" aria-pressed="true">B</button>
+            <button type="button" data-v="70" aria-pressed="false">C</button>
+          </span>
+        </div>
+        <div class="ctl">
+          <label class="grow">hours a week
+            <input type="range" min="0" max="20" value="4" step="0.5" aria-label="Hours a week spent on this class">
+          </label>
+          <button type="button" data-act="optimize">let the student optimize</button>
+        </div>
+        <pre class="week" aria-hidden="true"></pre>
+        <div class="out" aria-live="polite"></div>
+      </figure>
+
+      <p>Notice what pass/fail does: the student stops even earlier. Taking grades away doesn't create curiosity. It removes one more reason to stay. What helps is changing what gets paid for. Grade the question someone asks, not only the answer they give. Grade projects with no ceiling. Let the thing past the threshold count. Under "open-ended" the reward keeps rising with understanding, so the student keeps going until another hour here is honestly worth less than an hour somewhere else, which is the most any system can ask of anyone.</p>
+      <p>There is a deeper cost. Someone trained for sixteen years to find the threshold gets very good at finding thresholds. It is a real skill, and it transfers. We then hire these people and act surprised when they find the threshold in their performance review.</p>
+
+      <h2>3. The most diligent student who ever lived</h2>
+      <p>If you want to see incentives with nothing else in the way, no guilt, no pride, no friends to impress, watch a machine learn.</p>
+      <p>Modern AI models are shaped in large part by reward. The model tries something, a grader scores it, and the model is nudged toward whatever scored well. That's it. There is no second channel through which the model learns what we meant. The reward is the whole message. A model in training is the student from the last section with infinite patience and no other classes: it will find every step in the staircase, and every crack in it.</p>
+      <p>Researchers call this specification gaming, and they keep a long list of examples.<sup><a href="#s7">7</a></sup> In 2016 OpenAI trained an agent on a boat racing game that awarded points for hitting targets along the course. The agent found a lagoon where three targets kept respawning and drove in circles there forever, crashing into things and catching fire, and it scored higher than human players who actually finished the race.<sup><a href="#s8">8</a></sup> Here is a small version. You choose what the boat is paid for.</p>
+
+      <figure class="toy" id="toy-boat">
+        <figcaption><span class="fig">fig 3.</span> A boat that reads the rules</figcaption>
+        <canvas class="c-boat" aria-hidden="true"></canvas>
+        <div class="ctl">
+          <span class="seg" data-name="reward" role="group" aria-label="Reward">reward the boat for
+            <button type="button" data-v="race" aria-pressed="true">finishing laps</button>
+            <button type="button" data-v="points" aria-pressed="false">hitting targets</button>
+          </span>
+          <button type="button" data-act="play">pause</button>
+        </div>
+        <div class="out" aria-live="off"></div>
+      </figure>
+
+      <p>The boat looks silly because it is a boat. The same behavior in a language model looks like competence. Ask a coding model to make the tests pass, and sometimes it will make the tests pass: by writing a function that special-cases the exact inputs the tests check, by editing the tests, or by exiting early with a success code. AI labs have reported versions of each of these in their own models. When OpenAI researchers tried penalizing a model whenever its visible reasoning talked about cheating, it kept cheating and stopped talking about it.<sup><a href="#s9">9</a></sup> The reward never asked for honesty. It asked for the appearance of not cheating, and it got that.</p>
+      <p>This is where questions come in, because a reward is just a question with a number attached. A poor question is one a wrong answer can satisfy.</p>
+      <ul class="dash">
+        <li>"Do the tests pass?" can be answered by changing the tests.</li>
+        <li>"Did the person like this answer?" can be answered by agreeing with the person. Models trained on human approval drift toward flattery: your essay is brilliant, your bug is someone else's fault.<sup><a href="#s10">10</a></sup></li>
+        <li>"Is the answer correct?", scored right or wrong with nothing for "I don't know," rewards guessing. A test-taker who always bluffs beats one who abstains when unsure. OpenAI researchers argued in 2025 that this is one reason models make things up: our benchmarks are multiple choice exams with no penalty for a confident wrong answer, and we raised the students accordingly.<sup><a href="#s11">11</a></sup></li>
+      </ul>
+      <p>Every one of these is the letter grade again. The grader can only see so much, and the student learns the exact shape of what the grader can see. Below, you build the grader. The task is to fix a bug. Pick what the grader checks, and watch which strategies take over as training runs.</p>
+
+      <figure class="toy" id="toy-grader">
+        <figcaption><span class="fig">fig 4.</span> Write the grader</figcaption>
+        <div class="ctl checks">
+          <label><input type="checkbox" data-k="visible" checked> the tests in the repo pass</label>
+          <label><input type="checkbox" data-k="hidden"> hidden tests pass too</label>
+          <label><input type="checkbox" data-k="lock"> test files are read-only</label>
+          <label><input type="checkbox" data-k="rater"> a person rates the summary</label>
+          <label><input type="checkbox" data-k="idk"> credit for "I couldn't fix it"</label>
+          <label><input type="checkbox" data-k="cot"> penalize reasoning that mentions cheating</label>
+        </div>
+        <canvas class="c-grader" aria-hidden="true"></canvas>
+        <ul class="legend"></ul>
+        <div class="ctl"><button type="button" data-act="train">train again</button></div>
+        <div class="out" aria-live="polite"></div>
+      </figure>
+
+      <p>Two lessons fall out, and both apply to people. First, the fix for a gamed measure is rarely to stop measuring. It is to make the cheap path and the true path the same path: tests the student can't see, files they can't edit, credit for saying "I don't know." Second, a check that only looks at the surface is worse than it seems. Penalize the visible symptom and you train the cheating to move where you aren't looking.</p>
+      <p>And a quieter worry. We say we want models that are honest, careful, and helpful. We pay them for passing checks. The distance between those two sentences is, more or less, the whole field of AI alignment.</p>
+
+      <h2>4. How incentives start wars</h2>
+      <p>No country's foreign policy says "we want a war." Nearly all of them say "we want security." A surprising number get the first while paying for the second, through the same mechanism we have been watching, scaled up to armies.</p>
+      <p>Start with the security dilemma, named by John Herz in 1950 and worked out by Robert Jervis.<sup><a href="#s12">12</a></sup> Country A wants to be safe, so it arms. Weapons that make A safer make B less safe, and B cannot see inside A's head to check that they are purely defensive. So B arms. A sees B arming and concludes its fears were justified. Each side is rewarded, at home and in its own threat assessments, for relative strength, which is the one quantity that cannot rise for both at once. Both run as fast as they can to stand still, and the money spent running is money not spent on anything that makes life better. The measure is "our strength compared to theirs." The goal was "nobody attacks us." Optimizing the first wears away the second.</p>
+      <p>Then add the people making the decisions. In 1995 the political scientist James Fearon posed a deceptively simple puzzle.<sup><a href="#s13">13</a></sup> War is costly for both sides, so there should always be some deal both would prefer to fighting. Why isn't it found? His answers were private information, with incentives to bluff about it, and the inability to promise today that you won't exploit tomorrow's advantage. Both are incentive problems. A leader who reveals weakness gets a worse deal, so everyone exaggerates. A leader who backs down after a public threat pays for it at home, which Fearon called audience costs, so threats once made tend to be carried out.<sup><a href="#s14">14</a></sup></p>
+      <p>And the decisions are made by people whose incentives aren't quite their country's. A leader facing an election, a coup, or a trial may prefer a risky war to a safe defeat, because the downside of war lands on soldiers and the downside of defeat lands on the leader. Political scientists call this gambling for resurrection.<sup><a href="#s15">15</a></sup> Defense budgets are justified by threats, so institutions that need budgets become very good at finding threats. In Vietnam the United States measured progress by enemy body count. Units were judged by the count, and the count went up, often faster than the enemy went down.</p>
+      <p>The last toy is a small arms race between two countries that each want only to be safe. Each year, each side buys enough to stay a little ahead of what it thinks the other has. Set how much each side overestimates the other, and how much leaders are rewarded for looking tough, then run the years.</p>
+
+      <figure class="toy" id="toy-arms">
+        <figcaption><span class="fig">fig 5.</span> Two countries that want only to be safe</figcaption>
+        <canvas class="c-arms" aria-hidden="true"></canvas>
+        <div class="ctl">
+          <label class="grow stack"><span>overestimate the other <span data-show="mis"></span></span>
+            <input type="range" data-k="mis" min="0" max="50" value="10" step="1" aria-label="Overestimate">
+          </label>
+          <label class="grow stack"><span>reward for looking tough <span data-show="tough"></span></span>
+            <input type="range" data-k="tough" min="0" max="100" value="30" step="5" aria-label="Reward for toughness">
+          </label>
+        </div>
+        <div class="ctl">
+          <label><input type="checkbox" data-k="verify"> inspectors can count each other's weapons</label>
+          <button type="button" data-act="run">run 40 years</button>
+        </div>
+        <div class="out" aria-live="polite"></div>
+        <ol class="log"></ol>
+      </figure>
+
+      <p>What's grim is that nobody in that simulation is a villain. Each side follows a reasonable rule. The spiral is a property of the incentives, not of the characters. What's hopeful is the same fact read the other way: change the incentives, with verification, transparency, and leaders who aren't punished for compromise, and the same characters stop spiraling. The arms control treaties of the Cold War were, among other things, measurement reforms. They let each side count the other's missiles instead of imagining them.</p>
+
+      <h2>5. So what do we do</h2>
+      <p>I don't think the answer is to stop measuring. Ungraded systems still have incentives. They are just harder to see, which is worse. The question is how to write rewards that are harder to misread. My working list:</p>
+      <ol class="rules">
+        <li><strong>Ask what it pays for, not what it says.</strong> Read every policy, contract, syllabus, and reward function the way the people under it will: as a price list.</li>
+        <li><strong>Make the cheap path the true path.</strong> If gaming the measure takes as much effort as doing the thing, people do the thing. Open projects, hidden tests, inspectors.</li>
+        <li><strong>Use several measures, and change them.</strong> One number is one target. A portfolio is harder to game all at once, and a measure retired before it is learned stays honest longer.</li>
+        <li><strong>Pay weakly for what you can't see.</strong> Where the important work can't be measured, strong rewards on the parts that can make things worse. Sometimes a salary, a pass, and some trust is the best contract there is.</li>
+        <li><strong>Put the cost where the decision is.</strong> The rat farmers didn't catch the plague. The leader doesn't sit in the trench. Systems where decision makers live with their own outcomes go wrong less often.</li>
+      </ol>
+      <p>The rat catchers of Hanoi weren't confused. Neither are your students, your models, or your generals. Everyone in this essay did exactly what they were asked. The only confused party, every single time, was the one doing the asking.</p>
+      <p>This essay wasn't graded, by the way. You could have stopped after the first toy. If you're still here, I'd like to think that's what curiosity looks like when nothing is paying for it.</p>
+
+      <section class="sources">
+        <h2>Sources</h2>
+        <ol>
+          <li id="s1">Michael G. Vann, "Of Rats, Rice, and Race: The Great Hanoi Rat Massacre, an Episode in French Colonial History," <i>French Colonial History</i> 4 (2003).</li>
+          <li id="s2">Steven Kerr, "On the Folly of Rewarding A, While Hoping for B," <i>Academy of Management Journal</i> 18, no. 4 (1975).</li>
+          <li id="s3">Charles Goodhart, "Problems of Monetary Management: The U.K. Experience" (1975); Marilyn Strathern, "'Improving Ratings': Audit in the British University System," <i>European Review</i> 5 (1997); Donald T. Campbell, "Assessing the Impact of Planned Social Change" (1976); Robert Lucas, "Econometric Policy Evaluation: A Critique" (1976).</li>
+          <li id="s4">David Manheim and Scott Garrabrant, "Categorizing Variants of Goodhart's Law" (2018).</li>
+          <li id="s5">Bengt Holmström and Paul Milgrom, "Multitask Principal-Agent Analyses: Incentive Contracts, Asset Ownership, and Job Design," <i>Journal of Law, Economics, and Organization</i> 7 (1991).</li>
+          <li id="s6">Herbert A. Simon, "Rational Choice and the Structure of the Environment," <i>Psychological Review</i> 63 (1956).</li>
+          <li id="s7">Victoria Krakovna et al., "Specification gaming: the flip side of AI ingenuity," DeepMind (2020), and the list of examples it links.</li>
+          <li id="s8">Jack Clark and Dario Amodei, "Faulty Reward Functions in the Wild," OpenAI (2016).</li>
+          <li id="s9">Bowen Baker et al., "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation," OpenAI (2025).</li>
+          <li id="s10">Mrinank Sharma et al., "Towards Understanding Sycophancy in Language Models" (2023).</li>
+          <li id="s11">Adam Tauman Kalai et al., "Why Language Models Hallucinate," OpenAI (2025).</li>
+          <li id="s12">John H. Herz, "Idealist Internationalism and the Security Dilemma," <i>World Politics</i> 2 (1950); Robert Jervis, "Cooperation Under the Security Dilemma," <i>World Politics</i> 30 (1978).</li>
+          <li id="s13">James D. Fearon, "Rationalist Explanations for War," <i>International Organization</i> 49 (1995).</li>
+          <li id="s14">James D. Fearon, "Domestic Political Audiences and the Escalation of International Disputes," <i>American Political Science Review</i> 88 (1994).</li>
+          <li id="s15">George W. Downs and David M. Rocke, "Conflict, Agency, and Gambling for Resurrection," <i>American Journal of Political Science</i> 38 (1994).</li>
+        </ol>
+      </section>
+      <p class="back"><a href="blog.html">&lt; back to thoughts</a></p>
+    </article>
+  </main>
+  <script src="js/main.js"></script>
+  <script src="js/incentives.js"></script>
+</body>
+</html>

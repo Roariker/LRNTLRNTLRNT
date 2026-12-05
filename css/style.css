@@ -182,3 +182,40 @@ body.sr-on .sr-odometer{display:block;position:fixed;left:1.5rem;bottom:1rem;z-i
 body.sr-on .sr-odometer .sr-fly{color:var(--mute)}
 body.essay .tabs{z-index:20}
 @media (max-width:480px){body.sr-on .sr-odometer{left:1rem;bottom:.75rem;font-size:1rem}body.sr-on .sr-text{padding:2rem 1.25rem}}
+
+/* thoughts: essays orbiting the black hole (js/orbit.js adds body.orbit; without it the plain list is shown) */
+.post h3 a{text-decoration:none}
+.shooting-stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+body.orbit{overflow:hidden;height:100vh;touch-action:none;overscroll-behavior:none}
+body.orbit main{display:none}
+.orbit-layer{display:none}
+body.orbit .orbit-layer{display:block;position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.orbit-essay{position:absolute;left:0;top:0;margin-top:-.8em;pointer-events:auto;
+  display:flex;align-items:center;gap:.5em;padding:.3em .5em;background:none;border:0;color:#fff;cursor:pointer;
+  font:1.45rem/1 "VT323","Courier New",monospace;white-space:nowrap;text-shadow:0 0 4px #000,0 0 10px #000;
+  transition:opacity .4s}
+.orbit-essay.is-left{flex-direction:row-reverse}
+.orbit-dot{width:6px;height:6px;background:#fff;box-shadow:0 0 6px #fff;flex:none}
+.orbit-essay:hover .orbit-title,.orbit-essay.is-open .orbit-title,.orbit-essay:focus-visible .orbit-title{background:#fff;color:#000;text-shadow:none}
+.essay-card{position:fixed;right:2rem;top:50%;transform:translateY(-50%);z-index:3;width:min(26rem,calc(100vw - 4rem));
+  padding:1.2rem 1.4rem;background:rgba(0,0,0,.88);border:1px solid #fff;color:#fff}
+.essay-card[hidden]{display:none}
+.essay-card h2{margin:.1rem 0 .6rem;font-size:2rem;font-weight:400;line-height:1.1}
+.essay-card-date{margin:0}
+.essay-card-desc{margin:0 0 1rem}
+.essay-card-actions{display:flex;justify-content:space-between;align-items:center;margin:0}
+.essay-card-open{text-decoration:none;border:1px solid #fff;padding:.1rem .6rem}
+.essay-card-close{background:none;border:0;color:#b5b5b5;font:inherit;cursor:pointer}
+.essay-card-close:hover{color:#fff}
+.view-toggle{display:none}
+body.space .view-toggle{display:block;position:fixed;left:1rem;bottom:.8rem;z-index:3;background:none;border:0;
+  color:#b5b5b5;font:1.2rem "VT323","Courier New",monospace;cursor:pointer}
+body.space .view-toggle:hover{color:#fff}
+.orbit-hint{display:none}
+body.orbit .orbit-hint{display:block;position:fixed;right:1rem;bottom:.8rem;margin:0;z-index:2;font-size:1.2rem;transition:opacity 1.5s}
+.orbit-hint.is-gone{opacity:0}
+@media (max-width:640px){
+  .essay-card{left:1rem;right:1rem;top:auto;bottom:3rem;transform:none;width:auto}
+  .orbit-essay{font-size:1.25rem}
+  body.orbit .orbit-hint{bottom:2.6rem;left:1rem;right:auto}
+}
