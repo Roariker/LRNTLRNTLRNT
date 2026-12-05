@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@700&display=swap">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="inner">
@@ -19,8 +22,8 @@
   <main>
     <h1>Contact</h1>
     <p>Tell me what you are working on, or just say hello.</p>
-    <div data-fs-success role="status"></div>
     <div data-fs-error role="alert"></div>
+    <div class="sheet">
     <form id="contact-form" action="https://formspree.io/f/myejgawb" method="POST">
       <label for="name">Name</label>
       <input id="name" name="name" autocomplete="name" required data-fs-field>
@@ -37,15 +40,20 @@
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="trap" aria-hidden="true">
       <button type="submit" data-fs-submit-btn>Send message</button>
     </form>
+    </div>
+    <div data-fs-success role="status"></div>
   </main>
+  <script src="js/plane.js"></script>
   <script>
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
     formspree('initForm', {
       formElement: '#contact-form',
       formId: 'myejgawb',
       renderSuccess: function () {
-        var el = document.querySelector('[data-fs-success]');
-        if (el) el.textContent = 'Talk soon!';
+        window.flyPlane(function () {
+          var el = document.querySelector('[data-fs-success]');
+          if (el) el.textContent = 'Talk soon!';
+        });
       }
     });
   </script>
