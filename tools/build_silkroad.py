@@ -37,19 +37,23 @@ STOPS = [
 # One entry per leg (stop i -> stop i+1): how it was travelled, and the towns on the way.
 LEGS = [
     ('bike', []),
-    ('bike', [('Hohhot', 111.75, 40.84), ('Baotou', 109.84, 40.66), ('Yinchuan', 106.23, 38.49), ('Wuwei', 102.64, 37.93)]),
-    ('bike', [('Jiuquan', 98.49, 39.73), ('Hami', 93.51, 42.82), ('Turpan', 89.19, 42.95)]),
-    ('bike', [('Shihezi', 86.04, 44.31), ('Sayram Lake', 81.20, 44.60)]),
+    ('bike', [('Datong', 113.30, 40.08), ('Ordos', 109.98, 39.82), ('Yinchuan', 106.23, 38.49), ('Zhongwei', 105.19, 37.51), ('Wuwei', 102.64, 37.93)]),
+    ('bike', [('Jiuquan', 98.49, 39.73), ('Hami', 93.51, 42.82), ('Barkol', 93.01, 43.60, 'direct'), ('Barkol west', 92.00, 43.72, 'direct'), ('Mulei east', 91.00, 43.80, 'direct'), ('Mulei', 90.28, 43.83, 'direct'), ('Qitai', 89.59, 44.02)]),
+    ('bike', [('Sayram Lake', 81.20, 44.60), ('Ili (Yining)', 81.32, 43.92)]),
     ('bike', [('Almaty', 76.95, 43.24)]),
-    ('bike', [('Bishkek', 74.59, 42.87), ('Toktogul', 72.94, 41.87), ('Jalal-Abad', 73.00, 40.93)]),
+    ('bike', [('Bishkek', 74.59, 42.87), ('Kara-Kol', 72.68, 41.62), ('Manas', 73.00, 40.93)]),
     ('bike', [('Sary-Tash', 73.25, 39.73), ('Murghab', 73.97, 38.17)]),
-    ('bike', [('Ishkashim', 71.61, 36.73), ('Khorog', 71.55, 37.49), ('Kalai-Khumb', 70.76, 38.45), ('Dushanbe', 68.78, 38.56), ('Penjikent', 67.61, 39.49)]),
+    ('bike', [('Ishkashim', 71.61, 36.73), ('Khorog', 71.55, 37.49), ('Kalai-Khumb', 70.76, 38.45), ('Kulob', 69.78, 37.91), ('Dushanbe', 68.78, 38.56), ('Penjikent', 67.61, 39.49)]),
     ('plane', []),
     ('bike', [('Shamakhi', 48.64, 40.63), ('Sheki', 47.17, 41.19), ('Lagodekhi', 46.28, 41.82), ('Tbilisi', 44.79, 41.72), ('Gori', 44.11, 41.98)]),
     ('bike', [('Batumi', 41.64, 41.64), ('Trabzon', 39.72, 41.00), ('Samsun', 36.33, 41.29)]),
 ]
 # Towns that steer the route but get no label
-QUIET = {'Sayram Lake'}
+QUIET = {'Sayram Lake', 'Jiuquan', 'Barkol', 'Barkol west', 'Mulei east', 'Mulei', 'Qitai', 'Penjikent'}
+# A via town marked 'direct' is reached in a straight line from the previous point (the road there is missing
+# from Natural Earth). Use sparingly: straight lines are a little shorter than the real road.
+# Mountain passes: name, lon, lat, metres, feet (marked once the rider is over them)
+PASSES = [('Akbaytal Pass', 73.5975, 38.5609, 4655, 15272)]
 COUNTRY_LABELS = [
     ('China', 95.0, 36.6), ('Mongolia', 103.0, 46.4), ('Kazakhstan', 67.0, 47.3), ('Kyrgyzstan', 75.6, 41.6),
     ('Tajikistan', 70.6, 38.9), ('Uzbekistan', 63.3, 41.6), ('Turkmenistan', 58.8, 39.2), ('Afghanistan', 66.0, 34.4),
@@ -122,10 +126,15 @@ for i, (mode, via) in enumerate(LEGS):
     if mode == 'plane':
         legs.append({'mode': 'plane', 'km': round(hav(a[2:], b[2:])), 'pts': []})
         continue
-    stops = [a[2:]] + [v[1:] for v in via] + [b[2:]]
+    stops = [a[2:]] + [v[1:3] for v in via] + [b[2:]]
+    direct = [False] + [len(v) > 3 and v[3] == 'direct' for v in via] + [False]
     line, marks = [], []
     for j, (p, q) in enumerate(zip(stops, stops[1:])):
-        seg = shortest(p, q)
+        if direct[j + 1]:
+            n = max(2, int(hav(p, q) / 5))
+            seg = [[p[0] + (q[0] - p[0]) * t / n, p[1] + (q[1] - p[1]) * t / n] for t in range(n + 1)]
+        else:
+            seg = shortest(p, q)
         line += seg if not line else seg[1:]
         if j < len(via): marks.append(len(line) - 1)
     km, flat = 0.0, []
@@ -133,7 +142,7 @@ for i, (mode, via) in enumerate(LEGS):
     for p, q in zip(line, line[1:]): km += hav(p, q); kms.append(km)
     for p, k in zip(line, kms):
         x, y = px(*p); flat += [r1(x), r1(y), round(total + k, 2)]
-    for (name, lon, lat), m in zip(via, marks):
+    for (name, lon, lat, *_), m in zip(via, marks):
         if name in QUIET: continue
         x, y = px(lon, lat); cities.append({'name': name, 'x': r1(x), 'y': r1(y), 'km': round(total + kms[m], 1)})
     legs.append({'mode': 'bike', 'km': round(km, 1), 'pts': flat})
@@ -141,6 +150,16 @@ for i, (mode, via) in enumerate(LEGS):
     total += km
 print(f'total biked {total:.0f} km = {total / 1.609344:.0f} mi')
 
+passes = []
+for name, lon, lat, m, ft in PASSES:
+    x, y = px(lon, lat); best = None
+    for L in legs:
+        p = L['pts']
+        for i in range(0, len(p), 3):
+            d2 = (p[i] - x) ** 2 + (p[i + 1] - y) ** 2
+            if best is None or d2 < best[0]: best = (d2, p[i + 2])
+    print(f'{name}: route passes {best[0] ** 0.5:.1f} px away, km {best[1]:.0f}')
+    passes.append({'name': name, 'x': r1(x), 'y': r1(y), 'km': best[1], 'm': m, 'ft': ft})
 stops_out, k = [], 0.0
 for i, s in enumerate(STOPS):
     x, y = px(s[2], s[3]); stops_out.append({'id': s[0], 'name': s[1], 'x': r1(x), 'y': r1(y), 'km': round(k, 1)})
@@ -232,7 +251,7 @@ labels = []
 for n, lo, la in COUNTRY_LABELS:
     x, y = px(lo, la); labels.append({'name': n, 'x': r1(x), 'y': r1(y)})
 data = {'zoom': Z, 'china': china, 'countries': others, 'lakes': lake_rings, 'terrain': tiles,
-        'stops': stops_out, 'legs': legs, 'cities': cities, 'countryLabels': labels, 'totalKm': round(total, 1)}
+        'stops': stops_out, 'legs': legs, 'cities': cities, 'passes': passes, 'countryLabels': labels, 'totalKm': round(total, 1)}
 with open(os.path.join(SITE, 'js', 'silkroad-data.js'), 'w') as f:
     f.write('// Map data for silk-road.html. Generated by tools/build_silkroad.py: edit that file, not this one.\n')
     f.write('// Coordinates are Web Mercator pixels at zoom %d. Route points are [x, y, km biked so far, ...].\n' % Z)

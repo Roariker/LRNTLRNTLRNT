@@ -325,6 +325,22 @@
     var rs = rideScale();
     ctx.globalAlpha = d * smooth(rs * 0.45, rs * 0.8, s);   // town labels only when zoomed in
     if (ctx.globalAlpha > 0.01) D.cities.forEach(function (c) { if (sc.km >= c.km - 0.05) label(c.x, c.y, c.name, 19, 5); });
+    // mountain passes (with the town labels: only when zoomed in): a small peak and the height in metres and feet
+    (D.passes || []).forEach(function (p) {
+      if (sc.km < p.km - 0.05) return;
+      var x = sx(p.x), y = sy(p.y);
+      if (x < -200 || x > vw + 200 || y < -80 || y > vh + 80) return;
+      ctx.fillStyle = '#000';
+      ctx.beginPath(); ctx.moveTo(x, y - 8); ctx.lineTo(x + 7, y + 4); ctx.lineTo(x - 7, y + 4); ctx.closePath(); ctx.fill();
+      ctx.textAlign = 'right'; ctx.font = '20px VT323, monospace';
+      var lines = [p.name, p.m.toLocaleString('en-US') + ' m / ' + p.ft.toLocaleString('en-US') + ' ft'];
+      lines.forEach(function (t, i) {
+        var ly = y - 4 + i * 18;
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.strokeText(t, x - 12, ly);
+        ctx.fillStyle = '#000'; ctx.fillText(t, x - 12, ly);
+      });
+      ctx.textAlign = 'left';
+    });
     ctx.globalAlpha = d;
     D.stops.forEach(function (st, i) { if (i <= sc.reached) label(st.x, st.y, st.name, 24, 8); });
     ctx.globalAlpha = 1;
