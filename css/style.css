@@ -183,7 +183,7 @@ body.sr-on .sr-odometer .sr-fly{color:var(--mute)}
 body.essay .tabs{z-index:20}
 @media (max-width:480px){body.sr-on .sr-odometer{left:1rem;bottom:.75rem;font-size:1rem}body.sr-on .sr-text{padding:2rem 1.25rem}}
 
-/* thoughts: essays orbiting the black hole (js/orbit.js adds body.orbit; without it the plain list is shown) */
+/* thoughts: the solar system of topics (js/orbit.js adds body.orbit; without it the plain list is shown) */
 .post h3 a{text-decoration:none}
 .shooting-stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 body.orbit{overflow:hidden;height:100vh;touch-action:none;overscroll-behavior:none}
@@ -214,11 +214,44 @@ body.space .view-toggle:hover{color:#fff}
 .orbit-hint{display:none}
 body.orbit .orbit-hint{display:block;position:fixed;right:1rem;bottom:.8rem;margin:0;z-index:2;font-size:1.2rem;transition:opacity 1.5s}
 .orbit-hint.is-gone{opacity:0}
+/* worlds: planets canvas, name labels, hover description, landed panel */
+.planets{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+body:not(.orbit) .planets{display:none}
+body.over-world{cursor:pointer}
+.planet-label{position:absolute;left:0;top:0;pointer-events:auto;background:none;border:0;padding:.1em .4em;color:#fff;cursor:pointer;
+  font:1.35rem/1 "VT323","Courier New",monospace;white-space:nowrap;text-shadow:0 0 4px #000,0 0 10px #000;letter-spacing:.04em}
+.planet-label:hover,.planet-label.is-lit,.planet-label:focus-visible{background:#fff;color:#000;text-shadow:none}
+.planet-tip{position:fixed;left:0;top:0;z-index:3;width:min(19rem,calc(100vw - 2rem));padding:.8rem 1rem;pointer-events:none;
+  background:rgba(0,0,0,.82);border:1px solid #fff;color:#fff}
+.planet-tip[hidden],body:not(.orbit) .planet-tip{display:none}
+.planet-tip h2{margin:0 0 .35rem;font-size:1.7rem;font-weight:400;line-height:1}
+.planet-tip p{margin:0;line-height:1.2}
+.planet-tip .planet-tip-count{margin-top:.5rem}
+.topic-panel{position:fixed;left:1.5rem;top:50%;transform:translateY(-50%);z-index:3;width:min(19rem,calc(100vw - 3rem));
+  padding:1rem 1.2rem;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.5);color:#fff;animation:panel-in .6s .5s both}
+.topic-panel[hidden]{display:none}
+@keyframes panel-in{from{opacity:0;transform:translate(-.6rem,-50%)}to{opacity:1;transform:translateY(-50%)}}
+.topic-panel h2{margin:.4rem 0 .4rem;font-size:2rem;font-weight:400;line-height:1}
+.topic-desc{margin:0 0 .8rem;line-height:1.2;color:#b5b5b5}
+.topic-essays{list-style:none;margin:0;padding:0}
+.topic-essays li{margin:.15rem 0}
+.topic-essays button{background:none;border:0;padding:.05rem .3rem;margin-left:-.3rem;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.topic-essays button::before{content:"> "}
+.topic-essays button:hover,.topic-essays button:focus-visible{background:#fff;color:#000}
+.topic-back{background:none;border:0;padding:0;color:#b5b5b5;font:inherit;cursor:pointer}
+.topic-back:hover,.topic-back:focus-visible{color:#fff}
+.orbit-essay.is-lit .orbit-title{background:#fff;color:#000;text-shadow:none}
 @media (max-width:640px){
   .essay-card{left:1rem;right:1rem;top:auto;bottom:3rem;transform:none;width:auto}
   .orbit-essay{font-size:1.25rem}
   body.orbit .orbit-hint{bottom:2.6rem;left:1rem;right:auto}
+  .topic-panel{left:1rem;right:1rem;top:3.6rem;width:auto;transform:none;padding:.6rem .9rem;animation-name:panel-in-top}
+  .topic-panel h2{font-size:1.6rem}
+  .topic-desc{display:none}
+  .planet-label{font-size:1.15rem}
+  .orbit-title{white-space:normal;max-width:52vw;line-height:1.05;text-align:left}
 }
+@keyframes panel-in-top{from{opacity:0}to{opacity:1}}
 
 /* landing: while the winding timeline gets ready (class set in index.html's head) show only "loading" */
 html.pending main,html.pending .progress,html.pending .tabs{visibility:hidden}

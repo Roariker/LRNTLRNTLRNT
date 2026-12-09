@@ -4,8 +4,10 @@
 // is brighter on the side spinning toward you (Doppler beaming) and redder close in (gravitational redshift).
 //   Mouse:  just moving it turns the black hole (left/right spins around it, up/down tilts the
 //           view above or below the disk). On touch screens, drag with a finger.
-//   Scroll: zoom in toward the black hole and the essays orbiting it (pinch on touch screens).
-// Other scripts (js/orbit.js) read the camera through window.blackhole.
+//   Scroll: zoom in or out (pinch on touch screens), within api.near..api.far.
+// Other scripts (js/orbit.js) read and steer the camera through window.blackhole: the camera circles
+// view.focus (the black hole itself unless orbit.js has flown to a planet) at view.dist.
+// Hooks run every frame after the view eases and before it is drawn, so they can move the camera.
 (function () {
   var canvas = document.createElement('canvas');
   canvas.className = 'blackhole';
@@ -22,7 +24,7 @@
   var VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FRAG = [
     'precision highp float;',
-    'uniform vec2 uRes;uniform float uTime,uElev,uAzim,uRoll,uDist;',
+    'uniform vec2 uRes;uniform float uTime,uElev,uAzim,uRoll,uDist;uniform vec3 uFocus;',
     'const float RIN=3.0;const float ROUT=14.0;', // disk from the innermost stable orbit (3 rs) outwards
     'float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}',
     'float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);',
@@ -54,8 +56,8 @@
     ' alpha=clamp(dens*1.3,0.,1.);return col;}',
     'void main(){vec2 uv=(gl_FragCoord.xy-.5*uRes)/min(uRes.x,uRes.y);',
     ' float cr=cos(uRoll),sr=sin(uRoll);uv=mat2(cr,-sr,sr,cr)*uv;',
-    ' float D=uDist;vec3 cam=D*vec3(cos(uElev)*sin(uAzim),sin(uElev),cos(uElev)*cos(uAzim));',
-    ' vec3 fw=normalize(-cam),rt=normalize(cross(fw,vec3(0,1,0))),up=cross(rt,fw);',
+    ' vec3 dir=vec3(cos(uElev)*sin(uAzim),sin(uElev),cos(uElev)*cos(uAzim));vec3 cam=uFocus+uDist*dir;float D=length(cam);',
+    ' vec3 fw=-dir,rt=normalize(cross(fw,vec3(0,1,0))),up=cross(rt,fw);',
     ' vec3 v=normalize(fw*1.55+uv.x*rt+uv.y*up);vec3 p=cam;',
     ' vec3 h=cross(p,v);float h2=dot(h,h);',
     ' vec3 col=vec3(0.);float trans=1.;bool hole=false;',
@@ -95,15 +97,15 @@
   var loc = gl.getAttribLocation(prog, 'p');
   gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   var U = {};
-  ['uRes', 'uTime', 'uElev', 'uAzim', 'uRoll', 'uDist'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+  ['uRes', 'uTime', 'uElev', 'uAzim', 'uRoll', 'uDist', 'uFocus'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 
   // View: what the input asks for (target) and what is drawn (eased toward the target).
   var ELEV_LIMIT = 1.35;             // about 77 degrees above or below the disk
   var DIST_NEAR = 27, DIST_FAR = 70; // zoom range, in Schwarzschild radii
   var target = { elev: 0.36, azim: 0.6, roll: -0.12, dist: window.innerWidth < window.innerHeight ? 60 : 46 };
-  var view = { elev: target.elev, azim: target.azim, roll: target.roll, dist: target.dist };
+  var view = { elev: target.elev, azim: target.azim, roll: target.roll, dist: target.dist, focus: [0, 0, 0] };
   var api = window.blackhole = { view: view, target: target, hooks: [], hold: false, canvas: canvas,
-    ELEV_LIMIT: ELEV_LIMIT, DIST_NEAR: DIST_NEAR, DIST_FAR: DIST_FAR };
+    ELEV_LIMIT: ELEV_LIMIT, near: DIST_NEAR, far: DIST_FAR };
 
   // Moving the mouse turns it. On touch screens a finger drag does the same.
   // api.hold (set by orbit.js while the pointer is on an essay or the card) stops the turning.
@@ -128,10 +130,10 @@
   document.addEventListener('mouseleave', function () { lastPt = null; });
 
   // Scroll in to move closer. Works even when the page is too short to scroll.
-  function zoom(f) { target.dist = Math.max(DIST_NEAR, Math.min(DIST_FAR, target.dist * f)); }
+  function zoom(f) { target.dist = Math.max(api.near, Math.min(api.far, target.dist * f)); }
   api.zoom = zoom;
   window.addEventListener('wheel', function (e) {
-    if (e.target.closest && e.target.closest('.essay-card')) return;
+    if (e.target.closest && e.target.closest('.essay-card,.topic-panel')) return;
     var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
     zoom(Math.exp(Math.max(-120, Math.min(120, dy)) * 0.0006));
   }, { passive: true });
@@ -167,6 +169,7 @@
     view.azim += (target.azim - view.azim) * k;
     view.roll += (target.roll - view.roll) * k;
     view.dist += (target.dist - view.dist) * k;
+    for (var i = 0; i < api.hooks.length; i++) api.hooks[i](now, dt);
     if (!document.hidden) {
       fit();
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -176,10 +179,10 @@
       gl.uniform1f(U.uAzim, view.azim);
       gl.uniform1f(U.uRoll, view.roll);
       gl.uniform1f(U.uDist, view.dist);
+      gl.uniform3f(U.uFocus, view.focus[0], view.focus[1], view.focus[2]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       canvas.dataset.view = view.elev.toFixed(2) + ',' + view.azim.toFixed(2) + ',' + view.roll.toFixed(2) + ',' + view.dist.toFixed(1);
     }
-    for (var i = 0; i < api.hooks.length; i++) api.hooks[i](now, dt);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
