@@ -11,6 +11,7 @@
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/thoughts.js"></script>
 </head>
 <body class="inner">
   <nav class="tabs" aria-label="Main">
@@ -19,6 +20,13 @@
     <a href="photography.html">photography</a>
     <a href="contact.html">contact</a>
   </nav>
+  <section class="ask" aria-labelledby="ask-title">
+    <h1 id="ask-title">How would you like my thoughts presented?</h1>
+    <div class="ask-boxes">
+      <a class="ask-boring" href="blog.html?view=boring">Boring</a>
+      <a class="ask-space" href="blog.html?view=space">Space Theme</a>
+    </div>
+  </section>
   <main>
     <h1>Thoughts</h1>
     <article class="post" data-topic="fun">
@@ -53,9 +61,8 @@
       <h3><a href="#">Essay title 5</a></h3>
       <p>One-sentence summary of essay 5.</p>
     </article>
+    <p class="theme-switch"><button type="button">Dark mode</button></p>
   </main>
   <script src="js/main.js"></script>
-  <script src="js/blackhole.js"></script>
-  <script src="js/orbit.js"></script>
 </body>
 </html>

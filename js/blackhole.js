@@ -109,12 +109,14 @@
 
   // Moving the mouse turns it. On touch screens a finger drag does the same.
   // api.hold (set by orbit.js while the pointer is on an essay or the card) stops the turning.
+  var MOUSE_TURN = 0.0005;   // radians per pixel the mouse moves (low, so essays are easy to aim at)
+  var DRAG_TURN = 0.0025;    // radians per pixel of a finger drag
   var lastPt = null;
   function clampElev(e) { return Math.max(-ELEV_LIMIT, Math.min(ELEV_LIMIT, e)); }
-  function turn(x, y) {
+  function turn(x, y, rate) {
     if (lastPt) {
-      target.azim -= (x - lastPt.x) * 0.0025;
-      target.elev = clampElev(target.elev + (y - lastPt.y) * 0.0025);
+      target.azim -= (x - lastPt.x) * rate;
+      target.elev = clampElev(target.elev + (y - lastPt.y) * rate);
     }
     lastPt = { x: x, y: y };
   }
@@ -122,7 +124,7 @@
   window.addEventListener('pointermove', function (e) {
     if (api.hold || pinch) { lastPt = null; return; }
     if (e.pointerType !== 'mouse' && !lastPt) return;
-    turn(e.clientX, e.clientY);
+    turn(e.clientX, e.clientY, e.pointerType === 'mouse' ? MOUSE_TURN : DRAG_TURN);
   });
   window.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') lastPt = { x: e.clientX, y: e.clientY }; });
   window.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') lastPt = null; });

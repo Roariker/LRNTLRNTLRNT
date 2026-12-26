@@ -257,3 +257,28 @@ body.over-world{cursor:pointer}
 html.pending main,html.pending .progress,html.pending .tabs{visibility:hidden}
 html.pending body::after{content:"loading_";position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font:1.4rem "Courier New",Courier,monospace;color:var(--mute)}
 .ink.ink-wait{opacity:0!important}
+
+/* thoughts: the question before the page, and the boring version (js/thoughts.js sets the html classes) */
+.ask,.theme-switch{display:none}
+html.view-ask main{display:none}
+html.view-ask .ask{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;min-height:100vh;padding:5rem 1.5rem 3rem;text-align:center}
+.ask h1{margin:0;font-size:clamp(2.1rem,6vw,3.2rem);line-height:1.1}
+.ask-boxes{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;width:100%;max-width:40rem}
+.ask-boxes a{display:flex;align-items:center;justify-content:center;min-height:11rem;padding:1rem;border:1px solid #000;font-size:2rem;line-height:1.1;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.ask-boxes a:hover,.ask-boxes a:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #888}
+.ask-boring,.ask-boring:hover{background:#fff;color:#000}
+.ask-space,.ask-space:hover{color:#fff;background-color:#000;
+  background-image:radial-gradient(circle at 14% 22%,#fff 1px,transparent 1.6px),radial-gradient(circle at 78% 16%,#fff 1.4px,transparent 2px),radial-gradient(circle at 88% 70%,#bbb 1px,transparent 1.6px),radial-gradient(circle at 30% 82%,#fff 1.4px,transparent 2px),radial-gradient(circle at 60% 88%,#999 1px,transparent 1.6px),radial-gradient(circle at 45% 12%,#999 1px,transparent 1.6px),radial-gradient(circle at 8% 60%,#bbb 1px,transparent 1.6px)}
+@media (max-width:480px){.ask-boxes{grid-template-columns:1fr;gap:1.1rem}.ask-boxes a{min-height:8rem}}
+@media (prefers-reduced-motion:reduce){.ask-boxes a{transition:none}}
+html.space-loading,html.space-loading body{background:#000}
+html.space-loading main,html.space-loading .tabs{visibility:hidden}
+html.dark{--bg:#141414;--fg:#ececec;--mute:#a8a8a8;--line:#4a4a4a;color-scheme:dark}
+html.view-boring main{max-width:44rem}
+html.view-boring .post{padding:1.75rem 0}
+html.view-boring .post time{font-size:1rem}
+html.view-boring .post h3{margin:.25rem 0 .5rem;font-size:1.6rem;font-weight:700}
+html.view-boring .post h3 a:not(:hover){text-decoration:underline;text-decoration-thickness:1px}
+html.view-boring .post p{margin:0;font-size:1.15rem;line-height:1.6}
+html.view-boring .theme-switch{display:block;margin:0;padding-top:1.5rem;border-top:1px solid var(--line);text-align:center}
+.theme-switch button{margin:0;font-size:1.1rem}
