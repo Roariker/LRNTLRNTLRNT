@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is AI democratization happening? - Roariker</title>
+  <meta name="description" content="An essay on who actually gets to use AI: income, internet access, language, and what it could do for and to developing countries. With interactive figures.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@700&display=swap">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/incentives.css">
+  <link rel="stylesheet" href="css/democratization.css">
+</head>
+<body class="inner dem">
+  <nav class="tabs" aria-label="Main">
+    <a class="home" href="/">~/roariker</a>
+    <a href="blog.html" aria-current="page">thoughts</a>
+    <a href="photography.html">photography</a>
+    <a href="contact.html">contact</a>
+  </nav>
+  <main>
+    <article>
+      <p class="kicker"><a href="blog.html">thoughts</a> / economics</p>
+      <h1>Is AI democratization happening?</h1>
+      <p class="dek">Poorer countries now bring AI some of its hardest work. Richer countries still get most of the AI. Both are in the data, and the argument about democratization depends on which one you look at.</p>
+
+      <p>Every AI company says it is democratizing something. Usually it means there is a free tier.</p>
+      <p>It is a testable claim, though, and I had some of the data to test it. Anthropic publishes the <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">Economic Index</a>, a record of what people in each country use its model, Claude, to do. I joined it to World Bank income figures<sup><a href="#s1">1</a></sup> and went looking for the obvious result: richer countries use AI more, and use it for more. I found half of it. The other half had turned upside down.</p>
+
+      <h2>1. The map that flipped</h2>
+      <p>For each sampled chat, the index records whether Claude judged that a person could have done the task without AI. Call the chats that got a no the <strong>beyond-human share</strong>. It is a rough measure of depth: not how much a country uses AI, but how often it uses AI for something it otherwise couldn't do. It is also a model's opinion rather than a measured fact, which I'll come back to.</p>
+      <p>On the map, dark countries have the highest beyond-human share and pale ones the lowest. The line underneath is its link with income. Above zero, richer countries go deeper. Below zero, poorer ones do. Scroll.</p>
+      <div class="scrolly" id="flip">
+        <div class="stage"><canvas role="img" aria-label="World map shaded by beyond-human share, changing by month from April 2024 to October 2026, above a line showing its correlation with income. The steps beside it state the findings."></canvas></div>
+        <div class="steps">
+          <div class="step" data-from="0" data-to="6"><p><b>2024: the expected world</b>From May to October 2024, the typical country's beyond-human share is 1.8%. It is higher in richer countries. The correlation with income per person is +0.41.</p></div>
+          <div class="step long" data-from="6" data-to="17"><p><b>2025: it fades</b>For a year nothing much moves. Then, over the summer of 2025, the link lets go. By September it is about zero. Knowing how rich a country is tells you nothing about how deep its use goes.</p></div>
+          <div class="step long" data-from="17" data-to="30"><p><b>2026: it turns over</b>By October 2025 the link is clearly negative, and it keeps falling. From May to October 2026 the typical share is 13.7% and the correlation is -0.67. The share rose in every country with data for both periods. It rose more in the poorer ones.</p></div>
+          <div class="step" data-from="30" data-to="30" data-use><p><b>What did not flip</b>Now the same map, shaded by how much Claude each country uses per person. This is the dashed line, and it never came down. Its correlation with income was +0.66 in 2024 and +0.91 in 2026.</p></div>
+        </div>
+      </div>
+      <p>So there are two answers to the question in the title. If democratization means that depth no longer belongs to the rich, it happened, quickly, in the autumn of 2025. If it means that everyone gets a similar amount, it has not started.</p>
+      <p>Two countries make it concrete. In 2024, chats from the United States and Nigeria were about equally likely to go beyond a person: 1.6% and 1.3%. In 2026 it was 7.4% in the United States, the lowest of all 117 countries, and 14.4% in Nigeria. In the same months the United States used about 14 times as much Claude per person. Find your own country.</p>
+      <figure class="toy" id="toy-explore">
+        <figcaption><span class="fig">fig 2.</span> Every country, month by month</figcaption>
+        <canvas role="img" aria-label="Scatter plot of countries by income and the chosen measure"></canvas>
+        <div class="ctl"><span class="seg" role="group" aria-label="Measure">show
+          <button type="button" data-v="3" aria-pressed="true">how deep</button>
+          <button type="button" data-v="4" aria-pressed="false">how much</button></span>
+          <label>country <select aria-label="Country"></select></label></div>
+        <div class="ctl"><label class="grow">month <input type="range" min="0" max="30" value="30" aria-label="Month"></label><button type="button" data-act="play">play</button></div>
+        <div class="out" aria-live="off"></div>
+        <p class="note">Each square is a country. Hover or tap one. Single months are noisier than the six-month averages in the text, and countries with little usage come and go. How much: 1 means a country uses Claude in proportion to its working-age population.</p>
+      </figure>
+
+      <h2>2. Building came first, then the work changed</h2>
+      <p>What are people in poorer countries doing that is so hard? Mostly, building. Chats from lower-income countries are more likely to end in an app or a website. Take that into account and the link between income and depth in 2026 shrinks to -0.13, which can't be told apart from nothing.</p>
+      <p>It would be tidy to stop there, but the timing is wrong. The gap in app building opened in late 2024, about a year before the flip. Slide along and look at both panels.</p>
+      <figure class="toy" id="toy-apps">
+        <figcaption><span class="fig">fig 3.</span> Two gaps, a year apart</figcaption>
+        <ul class="key"><li><i></i>lower-income third</li><li><i class="mid"></i>middle third</li><li><i class="hi"></i>higher-income third</li></ul>
+        <div class="pair" style="grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))"><canvas role="img" aria-label="Share of chats building an app or website, by income third"></canvas><canvas role="img" aria-label="Share of chats judged beyond a person, by income third"></canvas></div>
+        <div class="ctl"><label class="grow">month <input type="range" min="0" max="30" value="17" aria-label="Month"></label></div>
+        <div class="out" aria-live="off"></div>
+        <p class="note">Averages of the same countries every month. Readout: building an app / beyond a person.</p>
+      </figure>
+      <p>The habit was there first. Then something changed in how far the work went, and it changed most where people were already building: countries that built more in the spring of 2025 saw larger rises afterwards (+0.68, or +0.37 at equal income). About 65% of the average gap with the United States comes from different work within the same topics, not from a different list of topics. It isn't that one country asks about homework and another about software. They ask about software differently.</p>
+      <p>Geography does something too. Neighbors resemble each other even at equal income. Six Gulf states go deeper than their income predicts, and six Nordic and Baltic countries go less deep. I can't explain why, and I'd distrust anyone who explained it quickly.</p>
+
+      <h2>3. Try to break it</h2>
+      <p>A result this neat deserves suspicion. Here are the ways I tried to make it go away.</p>
+      <figure class="toy" id="toy-break">
+        <figcaption><span class="fig">fig 4.</span> Remove whatever you like</figcaption>
+        <div class="ctl" style="margin:0 0 .75rem"><span class="seg" role="group" aria-label="Check"></span></div>
+        <canvas role="img" aria-label="Estimate and range for the chosen check"></canvas>
+        <div class="out" aria-live="polite"></div>
+        <p class="verdict" style="margin:.75rem 0 0"></p>
+        <p class="note">Rank correlation between income per person and beyond-human share, May to October 2026. The gray tick is the main result.</p>
+      </figure>
+      <p>It survives nearly everything, and what it doesn't survive is the explanation. But there are rivals this data can't rule out.</p>
+      <ul class="dash">
+        <li><strong>The hard work may have moved.</strong> The strongest one. The index has no country data for Claude Code, the version made for programmers. If developers in rich countries took their hardest work there, the chats left behind would look easier, and the map would flip without anyone in a poorer country doing anything new. Between the summers of 2025 and 2026, app building in chat fell 31% in higher-income countries and 25% in lower-income ones. So it left everywhere, and slightly more where this story says it should.</li>
+        <li><strong>The judge may not be neutral.</strong> Claude rates the chats, and could rate the same request differently by language or writing style.</li>
+        <li><strong>Users are not their country.</strong> Where few people use Claude, those who do may be unusually skilled or unusually determined. These are links between countries, not facts about people.</li>
+        <li><strong>Sampling changed</strong> in April and October 2026. The flip came six months earlier, but the 2026 levels may be affected.</li>
+      </ul>
+      <p>My reading, held loosely: AI is worth most where the alternative is nothing. If there is an agency down the street, a chatbot that makes websites is a convenience. If there isn't, it is the agency. That would make the flipped map good news about the people on it, and no news at all about the people missing from it. The rest of this essay is about them.</p>
+
+      <h2>4. Before you can use it, you have to reach it</h2>
+      <p>Usage data starts at the end of the story. It counts the people who arrived. To see who didn't, start earlier, with a hundred people in a rich country and a hundred in a poor one, and scroll.</p>
+      <div class="scrolly" id="access">
+        <div class="stage"><canvas role="img" aria-label="Animated chart. Each step beside it states the numbers it shows."></canvas></div>
+        <div class="steps">
+          <div class="step"><p><b>Two hundred people</b>On the left, a high-income country. On the right, a low-income one. In a democratized world these two squares would stay the same all the way down.</p></div>
+          <div class="step"><p><b>Who is online</b>In high-income countries 93 of 100 people use the internet. In low-income countries, 32 do.<sup><a href="#s3">3</a></sup> For the other 68, the question of which model is best has not come up.</p></div>
+          <div class="step"><p><b>Who uses AI</b>Now a slightly different split, the Global North and the Global South. Microsoft estimates that 28.8% of working-age people in the North used a generative AI tool in the second quarter of 2026, and 16.2% in the South.<sup><a href="#s4">4</a></sup></p></div>
+          <div class="step"><p><b>Which way it is moving</b>Both lines go up. That is the good news, and it is real. But the North's goes up faster. The gap went from 10.6 points to 12.1 to 12.6 in under a year.</p></div>
+          <div class="step"><p><b>What it costs to knock</b>In the median least developed country, a basic mobile data plan costs 6.1% of average income. The UN's target is 2%, and the world median is 1.2%.<sup><a href="#s5">5</a></sup> That is the price of the door, before anything behind it.</p></div>
+        </div>
+      </div>
+      <p>One warning about those numbers. Microsoft's estimates come from its own telemetry, and in its country table whole groups of poor countries share the same figure: Nigeria, Ghana, Mali and nine other West African countries are all listed at exactly 10.4%. That looks like a regional estimate, not twelve measurements. The places where we most need to know what is happening are the places we measure worst.</p>
+      <p>Then there is the price of the tool itself. The free versions are the best argument that democratization is real: the same chat window, in principle, for a student in Lagos and one in London. But free tiers are capped, and the strongest models and longest sessions sit behind a subscription. OpenAI's cheaper Go plan is $8 a month in the United States and launched in India at 399 rupees, about $4.60.<sup><a href="#s6">6</a></sup> That is a real concession to local incomes. The $20 class of plan has mostly not made one: Plus in India was about $23. Drag the income.</p>
+      <figure class="toy" id="toy-price">
+        <figcaption><span class="fig">fig 6.</span> The same price is not the same price</figcaption>
+        <div class="ctl"><label class="grow stack"><span>you earn <span data-show="income"></span></span><input type="range" min="0" max="100" value="17" aria-label="Monthly income"></label></div>
+        <div class="out" aria-live="polite"></div>
+        <p class="note">US list prices. Some countries get lower ones. The last number is what a $20 plan would cost someone earning $5,000 a month if it hurt as much.</p>
+      </figure>
+
+      <h2>5. The language tax</h2>
+      <p>Suppose you are online and the price is zero. You still have to be understood.</p>
+      <p>Models don't read words. They read tokens, pieces of text chosen because they were common in the training data, which was mostly English. Text in a language the tokenizer saw less of gets chopped into smaller pieces, so the same sentence takes more of them. Tokens are what you are billed for, what fills the model's memory, and what a free tier counts. In 2023 researchers found that the same text could take up to 15 times as many tokens in one language as in another.<sup><a href="#s7">7</a></sup></p>
+      <p>I wanted to see whether that had improved, so I took the Universal Declaration of Human Rights, a document whose whole point is that it applies to everyone, and counted its tokens in 18 languages with two generations of OpenAI's tokenizer.</p>
+      <figure class="toy" id="toy-langs">
+        <figcaption><span class="fig">fig 7.</span> All human beings are born free and equal in dignity and tokens</figcaption>
+        <div class="ctl"><span class="seg" role="group" aria-label="Tokenizer">tokenizer from
+          <button type="button" data-v="0" aria-pressed="false">2023</button>
+          <button type="button" data-v="1" aria-pressed="true">2024</button></span></div>
+        <div class="langs" role="group" aria-label="Languages"></div>
+        <div class="out" aria-live="polite"></div>
+        <p class="note">Tokens for the same declaration, relative to English. Published translations differ a little in length and front matter, so read these as approximate. Pick a language for the detail.</p>
+      </figure>
+      <p>This one is a story of progress, mostly. Between 2023 and 2024 Hindi went from almost six times the cost of English to under two. Burmese went from nearly sixteen times to a little over four. Someone decided it mattered, and it got better. Then look at Yoruba, with tens of millions of speakers, which barely moved, and at Tigrinya, which is still six times English.</p>
+      <p>Cost is the smaller half. The larger half is whether the answer is any good. On a benchmark covering 14 African languages, GPT-4.1 averaged 81 in English and 67 in the African languages. Gemma 2, an open model you could run yourself, went from 81 to 44.<sup><a href="#s8">8</a></sup> The same report notes that African languages make up less than half a percent of a major multilingual web dataset outside English. The models are a mirror of who has been writing on the internet, which is a mirror of who has been online, which is the square we started with.</p>
+      <p>So the person who would gain most from a patient, free expert gets a slower, costlier, less accurate one. And the usual workaround, just use English, is a way of saying that the tool is open to everyone who already had the education it promises to replace.</p>
+
+      <h2>6. What it gives, what it takes</h2>
+      <p>The optimistic story about AI and poor countries is a leapfrog story. Countries skipped landlines and went straight to mobile phones, skipped bank branches and went to mobile money. Maybe they can skip the shortage of teachers, doctors and advisers too. The pessimistic story is that a technology that replaces routine work arrives just as poor countries were getting rich by doing it.</p>
+      <p>Both stories have evidence now. Often it is the same evidence. Pick a place.</p>
+      <figure class="toy" id="toy-ledger">
+        <figcaption><span class="fig">fig 8.</span> The ledger</figcaption>
+        <div class="ctl"><span class="seg" role="group" aria-label="Place">
+          <button type="button" data-v="school" aria-pressed="true">a school</button>
+          <button type="button" data-v="clinic" aria-pressed="false">a clinic</button>
+          <button type="button" data-v="shop" aria-pressed="false">a shop</button>
+          <button type="button" data-v="office" aria-pressed="false">a call center</button>
+          <button type="button" data-v="model" aria-pressed="false">the model itself</button></span></div>
+        <div class="ledger" aria-live="polite"><div class="help"><h3>+ gives</h3><p></p></div><div class="harm"><h3>- takes</h3><p></p></div></div>
+        <p class="hinge">What decides: <span></span></p>
+      </figure>
+      <p>Read down the "what decides" line and the pattern is hard to miss. None of the answers are about the model. They are about teachers, supervision, electricity, contracts and ownership. AI multiplies what is already there, and multiplication is kind to large numbers.</p>
+      <p>The jobs side has a nastier asymmetry, and the title of a paper from the International Labour Organization and the World Bank names it: "Disruption without dividend?"<sup><a href="#s14">14</a></sup> Poor countries are less exposed to AI overall, about 15% of employment against 32% in rich countries, because more people work in fields and markets. But the jobs that could be replaced are office jobs, and those are already online. The jobs that could be improved are often held by people who are not. In Mali, 12% of jobs are exposed and only one in ten of those workers has internet access. <strong>The harm needs only the employer to be connected. The help needs the worker to be.</strong></p>
+      <p>Here is a thousand workers. You are the minister of everything.</p>
+      <figure class="toy" id="toy-country">
+        <figcaption><span class="fig">fig 9.</span> A thousand workers</figcaption>
+        <div class="ctl" style="margin-bottom:.75rem"><span class="seg" role="group" aria-label="Country">
+          <button type="button" data-v="low" aria-pressed="true">low-income country</button>
+          <button type="button" data-v="avg" aria-pressed="false">average developing country</button>
+          <button type="button" data-v="hub" aria-pressed="false">outsourcing hub</button></span></div>
+        <canvas aria-hidden="true"></canvas>
+        <p class="note">Filled: helped by AI. Hollow: could be helped, but not reached. Crossed: displaced. Dots: work AI barely touches yet.</p>
+        <div class="ctl"><label class="grow stack"><span>workers online <span data-show="online"></span></span><input type="range" data-k="online" min="0" max="100" step="1" aria-label="workers online"></label><label class="grow stack"><span>AI works in their language <span data-show="lang"></span></span><input type="range" data-k="lang" min="0" max="100" step="1" aria-label="AI works in their language"></label><label class="grow stack"><span>can afford it <span data-show="pay"></span></span><input type="range" data-k="pay" min="0" max="100" step="1" aria-label="can afford it"></label></div>
+        <div class="ctl"><label class="grow stack"><span>employers who replace <span data-show="adopt"></span></span><input type="range" data-k="adopt" min="0" max="100" step="1" aria-label="employers who replace"></label><label class="grow stack"><span>gain that stays in the country <span data-show="keep"></span></span><input type="range" data-k="keep" min="0" max="100" step="1" aria-label="gain that stays in the country"></label></div>
+        <div class="out" aria-live="polite"></div>
+        <p class="verdict" style="margin:.75rem 0 0"></p>
+        <p class="note">A simulation, not a forecast. The number of exposed workers in the first two countries, and the 32% online in the first, come from the sources below. The outsourcing hub, the other starting positions, and the wage effects (+20% if helped, -50% if displaced) are my assumptions.</p>
+      </figure>
+      <p>Try the obvious fix first and push only the internet slider to 100. In the low-income country it isn't enough. Then add language. Then price. Each one alone does little, because they multiply: a connected worker with a tool that doesn't speak their language is still not reached. Democratization isn't one gate. It is several in a row, and the crowd that gets through is the product of all of them.</p>
+      <p>Then try the last slider. Even when everyone is reached, it matters where the gain lands. A hundred companies, mostly American and Chinese, account for 40% of the world's corporate research spending, and 118 countries, most of them in the Global South, are absent from the major discussions on how AI should be governed.<sup><a href="#s15">15</a></sup> You can have a country full of users and still be a country of customers.</p>
+
+      <h2>7. So, is it happening?</h2>
+      <p>Yes, for the people inside. No, for the size of the inside.</p>
+      <p>The flipped map says that once someone in a poorer country gets to the tool, they don't use a lesser version of it. By this measure they push it further than people in rich countries do. That is the strongest evidence I know for the optimistic story, and it should embarrass anyone who assumed the global poor needed a simplified AI.</p>
+      <p>The line that didn't flip says that arriving is still a privilege. It costs a connection, a share of income, and usually a second language. Anthropic's own reports find no sign that low-use countries are catching up,<sup><a href="#s2">2</a></sup> and Microsoft's numbers have the gap widening.<sup><a href="#s4">4</a></sup></p>
+      <p>Put the two together and you get something more useful than either. Demand is not the problem. Ability is not the problem. If you wanted AI to be democratic, the to-do list would be short and boring:</p>
+      <ul class="dash">
+        <li><strong>Make the connection cheap.</strong> No model improvement reaches a person who is offline.</li>
+        <li><strong>Price to local incomes.</strong> A flat dollar price is a tariff on being poor.</li>
+        <li><strong>Treat language as infrastructure.</strong> Hindi's token cost fell by about two thirds between one tokenizer and the next. Yoruba is waiting for the same decision.</li>
+        <li><strong>Put it beside a teacher, a clinician, a mentor.</strong> In the trials that worked, there was a person in the room.</li>
+        <li><strong>Share the ownership.</strong> Local companies, local data, fair wages for the people who train the models, and a seat where the rules are written.</li>
+      </ul>
+      <p>The printing press didn't democratize reading. Presses and schools did, and the schools took a few hundred years longer. We have the press. The map suggests people know exactly what to do with it.</p>
+
+      <section class="sources">
+        <h2>Sources</h2>
+        <ol>
+          <li id="s1">Country results in sections 1 to 3 are my own analysis, built with help from Claude, of the <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">Anthropic Economic Index</a> v1.0, release 2026-10 (CC-BY), with <a href="https://data.worldbank.org/">World Bank</a> income data (CC-BY 4.0) and <a href="https://www.naturalearthdata.com/">Natural Earth</a> borders (public domain). I filtered, averaged and combined these. None of the providers endorses the analysis, and borders imply no position on disputed territory.</li>
+          <li id="s2">Anthropic, <a href="https://www.anthropic.com/research/anthropic-economic-index-january-2026-report">Economic Index report: Economic primitives</a> (January 2026) and <a href="https://www.anthropic.com/research/economic-index-march-2026-report">Learning curves</a> (March 2026).</li>
+          <li id="s3">International Telecommunication Union, <a href="https://www.itu.int/itu-d/reports/statistics/2026/10/13/ff26-internet-use/">Facts and Figures 2026: Internet use</a>.</li>
+          <li id="s4">Microsoft, <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2026/09/Microsoft-AI-Diffusion-Report-2026-Q2.pdf">Global AI Diffusion, Q2 2026</a>.</li>
+          <li id="s5">International Telecommunication Union, <a href="https://www.itu.int/itu-d/reports/statistics/2026/10/13/ff26-affordability-of-ict-services/">Facts and Figures 2026: Affordability of ICT services</a>.</li>
+          <li id="s6">OpenAI, <a href="https://openai.com/index/introducing-chatgpt-go">Introducing ChatGPT Go</a>; TechCrunch, <a href="https://techcrunch.com/2025/08/18/openai-launches-a-sub-5-chatgpt-plan-in-india">OpenAI launches a sub $5 ChatGPT plan in India</a> (2025).</li>
+          <li id="s7">Aleksandar Petrov et al., <a href="https://arxiv.org/abs/2305.15425">Language Model Tokenizers Introduce Unfairness Between Languages</a> (2023). The counts in the figure are mine, using the cl100k_base and o200k_base tokenizers and the declaration texts distributed with NLTK.</li>
+          <li id="s8">Israel Abebe Azime et al., <a href="https://arxiv.org/pdf/2610.27269">African Languages AI Safety Readiness Report</a> (2026), AfroBench-Lite results.</li>
+          <li id="s9">World Bank, <a href="https://openknowledge.worldbank.org/entities/publication/15e1ff08-15ae-4f7a-b2a8-d146e6c113ee/full">From Chalkboards to Chatbots</a> (2025).</li>
+          <li id="s10">NPR, <a href="https://www.npr.org/2026/07/23/g-s1-134929/ai-artificial-intelligence-healthcare">report on the Penda Health trial in <i>Nature Medicine</i></a> (July 2026).</li>
+          <li id="s11">Nicholas G. Otis et al., <a href="https://pubsonline.informs.org/doi/10.1287/mnsc.2024.06909">The Uneven Impact of Generative Artificial Intelligence on Entrepreneurial Performance</a>, <i>Management Science</i> (2026).</li>
+          <li id="s12">World Bank, World Development Report 2026, as reported by <a href="https://mb.com.ph/2026/08/04/world-bank-ai-can-power-philippine-growthbut-bpo-faces-disruption">Manila Bulletin</a> (August 2026).</li>
+          <li id="s13">Billy Perrigo, <a href="https://time.com/6247678/openai-chatgpt-kenya-workers/">TIME</a> (January 2023).</li>
+          <li id="s14">Paweł Gmyrek, Mariana Viollaz and Hernan Winkler, <a href="https://webapps.ilo.org/static/english/intserv/working-papers/wp166/index.html">Disruption without Dividend?</a>, ILO Working Paper 166.</li>
+          <li id="s15">UN Trade and Development, <a href="https://unctad.org/news/ais-48-trillion-future-un-trade-and-development-alerts-divides-urges-action">Technology and Innovation Report 2025</a>.</li>
+        </ol>
+      </section>
+      <p class="back"><a href="blog.html">&lt; back to thoughts</a></p>
+    </article>
+  </main>
+  <script src="js/main.js"></script>
+  <script src="js/democratization-data.js"></script>
+  <script src="js/democratization.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+/* AI democratization essay (ai-democratization.html, js/democratization.js). Scoped to body.dem.
+   The boxes, buttons and sliders reuse .toy from css/incentives.css. */
+body.dem main{max-width:46rem;line-height:1.6;font-size:1.1rem}
+body.dem .kicker{font-family:"VT323",monospace;font-size:1.3rem;color:var(--mute);margin-bottom:.5rem}
+body.dem .kicker a{color:var(--mute)}
+body.dem h1{font-family:"VT323",monospace;font-size:clamp(2.4rem,6vw,3.4rem);line-height:1.05}
+body.dem h2{font-family:"VT323",monospace;font-size:2rem;margin:3rem 0 .75rem}
+body.dem .dek{font-size:1.25rem;color:var(--mute);margin-bottom:2rem}
+body.dem sup{font-size:.7em;line-height:0}
+body.dem sup a{text-decoration:none;padding:0 .1em}
+body.dem ul.dash{padding-left:1.25rem;list-style-type:"- "}
+body.dem ul.dash li,body.dem ol.rules li{margin:0 0 .5rem}
+body.dem .sources{margin-top:4rem;border-top:1px solid var(--line);font-size:.9rem}
+body.dem .sources h2{font-size:1.6rem;margin-top:1.5rem}
+body.dem .sources li{margin:0 0 .4rem;overflow-wrap:anywhere}
+body.dem .sources li:target{background:#eee}
+body.dem .back{margin-top:2rem;font-family:"VT323",monospace;font-size:1.3rem}
+body.dem .toy h3{font-size:1.5rem;margin:.9rem 0 .2rem}
+
+/* scroll story: the drawing sticks while the steps pass */
+.scrolly{position:relative;width:min(70rem,calc(100vw - 3rem));margin:2.5rem 0 3rem 50%;transform:translateX(-50%);
+  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2.5rem}
+.scrolly .stage{position:sticky;top:4.5rem;height:calc(100vh - 6rem);max-height:40rem;align-self:start}
+.scrolly canvas{display:block;width:100%;border:1px solid #000;box-shadow:6px 6px 0 #000;background:#fff}
+.scrolly .step{min-height:75vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .3s}
+.scrolly .step.is-on{opacity:1}
+.scrolly .step p{margin:0 0 .8rem}
+.scrolly .step b{font-family:"VT323",monospace;font-weight:400;font-size:1.9rem;line-height:1.1;display:block;margin-bottom:.4rem}
+@media (max-width:800px){
+  .scrolly{display:block}
+  .scrolly .stage{top:3rem;height:auto;z-index:1;background:#fff;padding-bottom:.75rem}
+  .scrolly canvas{box-shadow:none}
+  .scrolly .step{min-height:60vh;justify-content:flex-start;padding-top:1.5rem;opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.scrolly .step{transition:none}}
+
+.scrolly .step.long{min-height:110vh}
+@media (max-width:800px){.scrolly .step.long{min-height:90vh}}
+.toy select{font:inherit;font-size:1.2rem;padding:.1rem .3rem;border:1px solid #000;border-radius:0;background:#fff;color:#000;max-width:14rem}
+.toy .key{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin:0 0 .5rem;padding:0;list-style:none;font-size:1.15rem}
+.toy .key i{display:inline-block;width:1.8rem;border-top:3px solid #000;vertical-align:.3rem;margin-right:.35rem}
+.toy .key .mid{border-top:2px solid #999}
+.toy .key .hi{border-top:2px dashed #000}
+
+/* fig: language bars */
+.langs{display:grid;gap:3px;margin:.5rem 0 0}
+.toy .langs button{display:grid;grid-template-columns:8.5rem 1fr 3.4rem;gap:.6rem;align-items:center;width:100%;background:none;color:#000;border:0;padding:0 .2rem;text-align:left;font-size:1.15rem;line-height:1.25}
+.toy .langs button:hover,.toy .langs button[aria-pressed="true"]{background:#eee}
+.langs i{display:block;height:.7rem;background:#888;border-radius:0 3px 3px 0;transition:width .4s}
+.langs button[aria-pressed="true"] i{background:#000}
+.langs span:last-child{text-align:right}
+
+/* fig: the ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.75rem}
+.ledger>div{border:1px solid #000;padding:.6rem .8rem}
+.ledger .harm{background:#000;color:#fff}
+.ledger h3{margin:0 0 .2rem!important}
+.ledger p{margin:0}
+.toy .hinge{margin:.75rem 0 0}
+@media (max-width:600px){.ledger{grid-template-columns:1fr}.toy .langs button{grid-template-columns:7rem 1fr 3rem}}
+@media (prefers-reduced-motion:reduce){.langs i{transition:none}}
