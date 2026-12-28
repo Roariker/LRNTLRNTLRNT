@@ -288,5 +288,6 @@ html.view-boring .post time{font-size:1rem}
 html.view-boring .post h3{margin:.25rem 0 .5rem;font-size:1.6rem;font-weight:700}
 html.view-boring .post h3 a:not(:hover){text-decoration:underline;text-decoration-thickness:1px}
 html.view-boring .post p{margin:0;font-size:1.15rem;line-height:1.6}
+html.view-boring .post .post-tag{margin-top:.4rem;font-size:1rem}
 html.view-boring .theme-switch{display:block;margin:0;padding-top:1.5rem;border-top:1px solid var(--line);text-align:center}
 .theme-switch button{margin:0;font-size:1.1rem}

@@ -53,9 +53,7 @@ body.book main{display:none}
 .hand{position:absolute;left:0;top:0;pointer-events:none;transform-origin:0 0;will-change:transform}
 .cup{position:absolute;background:url(../img/india/cup.webp) 0 0/100% 100%;will-change:transform}
 .pen{position:absolute;background:url(../img/india/pen.webp) 0 0/100% 100%;will-change:transform}
-.ticket{position:absolute;width:200px;height:112px;box-sizing:border-box;padding:12px 14px;border-radius:3px;color:#3a2413;font:13px/1.25 "Courier New",monospace;will-change:transform;
-  background:radial-gradient(circle at 176px 24px,#3a2112 0 6px,transparent 7px),linear-gradient(transparent 62%,rgba(170,52,38,.55) 62% 80%,transparent 80%),radial-gradient(circle at 20% 90%,rgba(110,64,20,.3),transparent 40%),#cfb584;box-shadow:3px 5px 7px rgba(8,2,0,.55),inset 0 0 16px rgba(90,50,14,.45)}
-.ticket b{display:block;font-size:19px;letter-spacing:1px}.ticket span{font-weight:700}.ticket em{position:absolute;left:14px;right:10px;bottom:6px;font-size:7.5px;font-style:normal;white-space:nowrap}
+.ticket{position:absolute;background:url(../img/india/ticket.webp) 0 0/100% 100%;will-change:transform}
 .steam{position:absolute;pointer-events:none;transform-origin:0 0}
 .sun{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3;background:radial-gradient(ellipse at 42% 40%,rgba(255,222,160,.15),transparent 50%,rgba(14,4,0,.5) 108%)}
 .sun div{position:absolute;left:0;top:-5%;width:45%;height:110%;will-change:transform;background:linear-gradient(90deg,transparent,rgba(20,8,0,.17) 40%,rgba(20,8,0,.17) 65%,transparent)}

@@ -218,7 +218,7 @@
     css(cup, { width: c * 5.6, height: c * 4.6, left: c * (.55 - 2.8), top: c * (.45 - 2.3) });
     if (two && room > 210) {
       pen = el('pen', world); var u = Math.min(84, room * .3); css(pen, { width: u * 3.4, height: u * 5, left: W / 2 + room * .52 - u * 1.7, top: H * .20 - u * 2.1 });
-      ticket = el('ticket', world); ticket.innerHTML = '<b>ONE WAY</b><span>NEW DELHI<br>to BIHAR</span><em>this portion to be kept by the traveler</em>'; css(ticket, { left: -W / 2 - room * .56 - 100, top: -H * .27 });
+      ticket = el('ticket', world); var t = Math.min(270, room * .8); css(ticket, { width: t, height: t * 57 / 86, left: -W / 2 - room * .54 - t / 2, top: -H * .29 });
     } else pen = ticket = null;
     steam = el('steam', stage, 'canvas'); steam.width = 200; steam.height = 320; css(steam, { width: r * 2.9, height: r * 5.2, left: 0, top: 0 });
   }

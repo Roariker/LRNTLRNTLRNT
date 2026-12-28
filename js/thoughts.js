@@ -53,8 +53,15 @@
     function date(p) { return p.querySelector('time').getAttribute('datetime'); }
     posts.sort(function (a, b) { return date(b).localeCompare(date(a)); });
     posts.forEach(function (p) {
-      if (p.querySelector('h3 a').getAttribute('href') === '#') p.remove();
-      else foot.parentNode.insertBefore(p, foot);
+      if (p.querySelector('h3 a').getAttribute('href') === '#') { p.remove(); return; }
+      var topic = p.getAttribute('data-topic');       // its planet in the space theme, shown as a #tag
+      if (topic) {
+        var tag = document.createElement('p');
+        tag.className = 'post-tag muted';
+        tag.textContent = '#' + topic;
+        p.appendChild(tag);
+      }
+      foot.parentNode.insertBefore(p, foot);
     });
 
     var button = foot.querySelector('button');

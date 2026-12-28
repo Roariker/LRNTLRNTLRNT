@@ -1,0 +1,63 @@
+<!doctype html><meta charset="utf-8">
+<!-- The train ticket on the table in india.html, modelled on an Indian Railways unreserved ticket.
+     Fonts: DotGothic16 and Noto Sans Devanagari (Google Fonts, OFL), saved in f/. render_ticket.js turns this into ticket.webp. -->
+<style>
+@font-face{font-family:Dot;src:url(f/DotGothic16-Regular.ttf)}
+@font-face{font-family:Deva;src:url(f/deva.ttf);font-weight:100 900}
+*{box-sizing:border-box}html,body{margin:0;background:transparent}
+#shot{width:860px;height:570px;padding:26px 30px 34px;filter:drop-shadow(5px 9px 6px rgba(10,3,0,.55)) drop-shadow(1px 2px 1px rgba(10,3,0,.5))}
+#t{position:relative;width:800px;height:510px;background:#e4dcc6;overflow:hidden;color:#26221f;font-family:Dot,Deva;
+  clip-path:polygon(0 1%,20% 0,55% .6%,97% 0,99.2% 1.6%,100% 5%,99.6% 48%,100% 97%,98.8% 100%,60% 99.4%,30% 100%,1% 99.2%,.4% 60%)}
+#t>*{position:absolute}
+.box{left:92px;top:22px;width:616px;height:466px;border:2.5px solid #4b3a30}
+.head{left:92px;top:22px;width:616px;height:66px;border-bottom:2.5px solid #4b3a30}
+.red{left:92px;top:22px;width:244px;height:66px;background:#7a2e1c;color:#f3e4cf;font:700 21px/27px Arial,Deva;padding:6px 0 0 14px}
+.red i{font:700 20px/28px Arial;letter-spacing:-.2px}
+.l{white-space:pre;font-size:28px;line-height:34px;-webkit-text-stroke:.7px;transform-origin:0 0;mix-blend-mode:multiply}
+.w{transform:scaleX(1.28)}.r{transform-origin:100% 0}
+.h{font-family:Deva;font-weight:600;-webkit-text-stroke:0}
+svg{left:0;top:0}
+</style>
+<div id="shot"><div id="t">
+<svg id="bg" width="800" height="510"></svg>
+<div class="box"></div><div class="head"></div>
+<div class="red"><span>शुभ यात्रा</span><br><i>HAPPY JOURNEY</i></div>
+<svg id="logo" width="800" height="510"></svg>
+<div class="l" style="left:348px;top:34px;font-family:Arial;font-size:34px;transform:scaleX(.7)">UMN</div>
+<div class="l r" id="no" style="right:106px;top:38px;font:700 33px/40px Arial;letter-spacing:4px;-webkit-text-stroke:0">71830526</div>
+<div class="l w" style="left:104px;top:102px">NDLS NDLS 1</div>
+<div class="l w r" id="date" style="right:104px;top:102px">14/05/20</div>
+<div class="l" style="left:104px;top:152px"><span class="h" style="font-size:22px">नि.</span></div>
+<div class="l w" style="left:142px;top:152px">265/-  JOURNEY</div>
+<div class="l w r" style="right:112px;top:152px">0526</div>
+<div class="l w" style="left:104px;top:188px">UTS:X0DB7K0526</div>
+<div class="l h" style="left:104px;top:232px;font-size:31px;line-height:44px">नई दिल्ली   से   गया जं.</div>
+<div class="l" style="left:104px;top:276px;font-size:34px;line-height:42px;-webkit-text-stroke:1.1px">NEW DELHI To GAYA JN.</div>
+<div class="l r" style="right:106px;top:280px;font-size:25px">II MAIL/EXP</div>
+<div class="l h" style="left:104px;top:322px;font-size:25px;line-height:36px">द्वितीय श्रेणी  मेल/एक्सप्रेस</div>
+<div class="l" style="left:104px;top:364px"><span class="h" style="font-size:25px">वयस्क</span>:1  <span class="h" style="font-size:25px">बच्चे</span>:0</div>
+<div class="l w r" style="right:112px;top:364px">Rs.265/-</div>
+<div class="l" style="left:104px;top:408px;font-size:22.5px;transform:scaleX(1.01)">Commence Journey Within 3hrs or Dep. of First Train</div>
+<div class="l" style="left:104px;top:442px;font-size:23px">SAC:996411   CASH</div>
+<svg id="wear" width="800" height="510"></svg>
+</div></div>
+<script>
+const ring=(x,y,r,o)=>`<g fill="none" stroke="#8a6f58" stroke-opacity="${o}"><circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="${r*.7}"/><circle cx="${x}" cy="${y}" r="${r*.35}" stroke-dasharray="3 3"/></g>`;
+let s='';for(let j=0;j<5;j++)for(let i=0;i<7;i++)s+=ring(146+i*86,132+j*80,32,.3);
+for(let j=0;j<4;j++)s+=`<text x="100" y="${176+j*80}" font-size="8.5" font-family="Arial" fill="#8a6f58" fill-opacity=".6" textLength="600">${'INDIAN RAILWAYS  '.repeat(7)}</text>`;
+bg.innerHTML=s;
+logo.innerHTML=`<g fill="none" stroke="#e9cdb0" stroke-width="2"><circle cx="306" cy="55" r="24"/><circle cx="306" cy="55" r="16"/><circle cx="306" cy="55" r="5"/>${[...Array(12)].map((_,i)=>`<path d="M306 50V39" transform="rotate(${i*30} 306 55)"/>`).join('')}</g>`;
+// ticket roll holes show the table: they are cut out with a mask
+const holes=[];for(let i=0;i<5;i++){holes.push([42+(i%2)*2,52+i*101],[756-(i%2)*2,52+i*101])}
+const m=`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="510"><mask id="a"><rect width="800" height="510" fill="#fff"/>${holes.map(h=>`<circle cx="${h[0]}" cy="${h[1]}" r="13"/>`).join('')}</mask><rect width="800" height="510" mask="url(#a)"/></svg>`;
+t.style.webkitMask=`url('data:image/svg+xml,${encodeURIComponent(m)}')`;
+wear.innerHTML=`<defs><filter id="n" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="5" seed="8"/><feColorMatrix values="0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .1 1.5 0 0 0 -.62"/></filter>
+<filter id="g" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .89 0 0 0 0 .86 0 0 0 0 .77 0 3.2 0 0 -1.55"/></filter><filter id="b"><feGaussianBlur stdDeviation="5"/></filter>
+<radialGradient id="s"><stop offset=".0" stop-color="#8a5a26" stop-opacity=".22"/><stop offset=".88" stop-color="#8a5a26" stop-opacity=".26"/><stop offset=".96" stop-color="#5d3511" stop-opacity=".5"/><stop offset="1" stop-color="#5d3511" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="510" filter="url(#g)" opacity=".6"/><rect width="800" height="510" filter="url(#n)" opacity=".36"/>
+<ellipse cx="690" cy="96" rx="128" ry="104" fill="url(#s)"/>
+<path d="M418 0Q412 250 421 510" stroke="#4a2f16" stroke-opacity=".5" stroke-width="7" fill="none" filter="url(#b)"/><path d="M416 0Q410 250 419 510" stroke="#fff6e0" stroke-opacity=".75" stroke-width="2" fill="none"/>
+${holes.map(h=>`<circle cx="${h[0]}" cy="${h[1]}" r="14" fill="none" stroke="#5a4028" stroke-opacity=".55" stroke-width="2"/>`).join('')}`;
+// the damp corner has washed out the date
+date.style.filter='blur(3.2px)';date.style.opacity=.6;
+</script>
