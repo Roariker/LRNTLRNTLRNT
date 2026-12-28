@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The state of Chinese investment in Africa - Roariker</title>
+  <meta name="description" content="A primer on China in Africa for readers who need an update: loans, deals, debt, trade, minerals, and whether any of it helps. With interactive figures.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@700&display=swap">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/incentives.css">
+  <link rel="stylesheet" href="css/democratization.css">
+  <link rel="stylesheet" href="css/china-africa.css">
+</head>
+<body class="inner dem">
+  <nav class="tabs" aria-label="Main">
+    <a class="home" href="/">~/roariker</a>
+    <a href="blog.html" aria-current="page">thoughts</a>
+    <a href="photography.html">photography</a>
+    <a href="contact.html">contact</a>
+  </nav>
+  <main>
+    <article>
+      <p class="kicker"><a href="blog.html">thoughts</a> / economics</p>
+      <h1>The state of Chinese investment in Africa</h1>
+      <p class="dek">A primer for people who followed this story a few years ago and suspect it has moved on. It has. The big state loans mostly stopped, repayments now outweigh them, and what replaced them is harder to count.</p>
+
+      <p>In 2025 China put $61.2 billion into Africa. Or it put in $2.29 billion. Both numbers are published, and neither is a mistake.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup> One adds up the deals Chinese companies announced. The other is what China's own statistics recorded as direct investment. Most arguments about China in Africa are, underneath, two people holding different numbers.</p>
+      <p>If your picture of this was formed around 2018, it probably has state banks lending billions for railways and dams, and African governments sinking into debt to Beijing. That picture was a fair description of its time. Here is what changed.</p>
+      <figure class="toy" id="toy-update">
+        <figcaption><span class="fig">fig 1.</span> The short version</figcaption>
+        <div class="ctl"><span class="seg" role="group" aria-label="Topic">
+          <button type="button" data-v="loans" aria-pressed="true">loans</button>
+          <button type="button" data-v="deals" aria-pressed="false">deals</button>
+          <button type="button" data-v="debt" aria-pressed="false">debt</button>
+          <button type="button" data-v="trade" aria-pressed="false">trade</button>
+          <button type="button" data-v="minerals" aria-pressed="false">minerals</button>
+          <button type="button" data-v="growth" aria-pressed="false">growth</button></span></div>
+        <div class="ledger" aria-live="polite"><div class="help"><h3>the 2018 picture</h3><p></p></div><div class="harm"><h3>the update</h3><p></p></div></div>
+      </figure>
+
+      <h2>1. First, which number?</h2>
+      <p>Four kinds of money get called "Chinese investment," and only one of them strictly is.</p>
+      <ul class="dash">
+        <li><strong>Loans</strong> from Chinese state banks, mostly to governments. These have to be paid back.</li>
+        <li><strong>Construction contracts.</strong> A Chinese company is hired to build something. The African side, or a lender, pays the Chinese company. The money can run the opposite way from what "investment" suggests.</li>
+        <li><strong>Direct investment.</strong> A Chinese company buys or builds something in Africa and owns it: a mine, a factory.</li>
+        <li><strong>Aid.</strong> Grants, very cheap loans, donated clinics and vaccines.</li>
+      </ul>
+      <p>Then there is the question of when you count: at the announcement, the signature, or the arrival of the money. Change the definition and watch the same continent.</p>
+      <figure class="toy" id="toy-count">
+        <figcaption><span class="fig">fig 2.</span> One square is $100 million</figcaption>
+        <div class="ctl" style="margin:0 0 .75rem"><span class="seg" role="group" aria-label="What to count">count
+          <button type="button" data-v="0" aria-pressed="true">all announced deals</button>
+          <button type="button" data-v="1" aria-pressed="false">announced investment</button>
+          <button type="button" data-v="2" aria-pressed="false">official investment</button>
+          <button type="button" data-v="3" aria-pressed="false">new loans</button></span></div>
+        <canvas role="img" aria-label="Grid of 612 squares, filled according to the chosen measure"></canvas>
+        <div class="out" aria-live="polite"></div>
+        <p class="verdict" style="margin:.75rem 0 0"></p>
+        <p class="note">2025, except loans, where the latest year available is 2024.</p>
+      </figure>
+      <p>None of these is the true one. The announcements include projects that will shrink, stall or never start. The official figure records only the first place the money goes, so investment that passes through Hong Kong or the Cayman Islands on its way is not counted as Africa's.<sup><a href="#s2">2</a></sup> For scale, Africa received about $70 billion of direct investment from the whole world in 2025.<sup><a href="#s3">3</a></sup> When someone quotes a figure, the useful reply is: announced, or arrived?</p>
+
+      <h2>2. The rise and the fall</h2>
+      <p>The best record of the lending era comes from AidData, a research lab that pieces together Chinese state finance from public documents. Its 2025 release runs to 2023. I used it for a separate study, which I'll come to, and pulled out the 54 African countries. Darker means more money committed over the previous five years. Scroll.</p>
+      <div class="scrolly" id="arc">
+        <div class="stage"><canvas role="img" aria-label="Map of Africa shaded by Chinese loans and aid committed over the previous five years, above bars showing the total for each year from 2000 to 2023. The steps beside it state the findings."></canvas></div>
+        <div class="steps">
+          <div class="step" data-from="0" data-to="4"><p><b>2000 to 2004: a small start</b>China commits $13.2 billion in five years, about $2.7 billion a year. The largest share goes to Sudan, an oil producer that Western companies were leaving.</p></div>
+          <div class="step long" data-from="5" data-to="12"><p><b>2005 to 2012: going out</b>The average rises to $15.3 billion a year. Angola takes the most, $28.1 billion. Much of this buys roads, power and rail, and some of it is repaid in oil.</p></div>
+          <div class="step long" data-from="13" data-to="18"><p><b>2013 to 2018: the Belt and Road years</b>Now $26.7 billion a year. The peak is $34.8 billion in 2015, and Angola alone is half of it. This is the period most people still have in mind.</p></div>
+          <div class="step long" data-from="19" data-to="23"><p><b>2019 to 2023: the retreat</b>Down to $9.4 billion a year. In 2022 it is $3.0 billion, less than a tenth of the peak. It recovers to about $10 billion in 2023, but by then only Nigeria and Egypt are still black on the map.</p></div>
+        </div>
+      </div>
+      <p>A second source continues the line. Boston University counts loans to African governments and their companies, a narrower group. It finds $3.9 billion in 2023 and $2.1 billion in 2024, spread over just six projects in five countries.<sup><a href="#s5">5</a></sup> That is roughly the level of 2005.</p>
+      <p>The continental total hides how uneven this was. Angola received more than a fifth of everything. Eswatini, which recognizes Taiwan, received nothing. Find a country.</p>
+      <figure class="toy" id="toy-country">
+        <figcaption><span class="fig">fig 4.</span> Who got what, 2000 to 2023</figcaption>
+        <div class="ctl" style="margin:0 0 .75rem"><label>country <select aria-label="Country"></select></label>
+          <span class="seg" role="group" aria-label="Measure">show
+          <button type="button" data-v="usd" aria-pressed="true">dollars</button>
+          <button type="button" data-v="n" aria-pressed="false">projects</button></span></div>
+        <div class="pair"><canvas role="img" aria-label="Map of Africa. Use the country menu to choose a country."></canvas><canvas role="img" aria-label="Yearly commitments to the chosen country"></canvas></div>
+        <ul class="key"><li><i class="box"></i>loans and other</li><li><i class="box open"></i>aid</li></ul>
+        <div class="out" aria-live="polite"></div>
+        <p class="note">Commitments in 2023 dollars, not money already spent. Projects with no known value count as zero dollars. "Loans and other" also includes loans to companies and a few records too vague to classify.</p>
+      </figure>
+
+      <h2>3. The banks left and the companies stayed</h2>
+      <p>While state lending shrank, announced deals went the other way. Africa's $61.2 billion in 2025 was almost four times the year before, and more than any other region in China's Belt and Road.<sup><a href="#s1">1</a></sup> In the first half of 2026, announced investment, the kind where the Chinese side owns something, reached a record $33.5 billion. Construction contracts fell by 61%, to $13.5 billion.<sup><a href="#s6">6</a></sup><sup><a href="#s7">7</a></sup></p>
+      <p>Two cautions before anyone calls it a boom. The first is concentration. In 2025, contracts in Nigeria and the Republic of Congo, $47.7 billion between them, made up 78% of the African total. In early 2026 it was Ethiopia and Egypt: $14.8 billion of wind, solar and green ammonia, mostly from one company, Mingyang, and a $10 billion steel complex. Take away a handful of signatures and the record disappears.</p>
+      <p>The second is that a signature is not a wind farm. Mingyang's project has an investment license, granted in May 2026.<sup><a href="#s6">6</a></sup> I found no report that it is built, or fully paid for. Meanwhile the official statistics say that direct investment arriving in Africa fell by 32% in 2025.<sup><a href="#s2">2</a></sup> The two will either converge over the next few years or they won't, and that will tell you more than any announcement.</p>
+      <p>What do the companies want? Rhodium Group counts over $100 billion of Chinese direct investment in Africa from 2012 to 2025. More than half went into metals, minerals and other raw materials, and about a quarter into energy. The Democratic Republic of Congo received the most, around $20 billion.<sup><a href="#s8">8</a></sup></p>
+
+      <h2>4. The money turned around</h2>
+      <p>This is the update that matters most for governments. From 2010 to 2014, African countries received $30.4 billion more from Chinese lenders than they paid them. From 2020 to 2024 they paid $22.1 billion more than they received.<sup><a href="#s9">9</a></sup></p>
+      <p>That sounds like a policy, and partly it is just arithmetic. Loans come with a few quiet years before repayment starts. Lend a lot, stop, and the bills arrive just as the new money dries up. Here is a lender who hands out $100 a year for ten years and then changes its mind.</p>
+      <figure class="toy" id="toy-turn">
+        <figcaption><span class="fig">fig 5.</span> How a lender becomes a collector</figcaption>
+        <canvas role="img" aria-label="Bars showing net money to the borrower each year"></canvas>
+        <div class="ctl"><label class="grow stack"><span>years before repayment starts <span data-show="grace"></span></span><input type="range" data-k="grace" min="0" max="10" value="5" aria-label="Years before repayment starts"></label>
+        <label class="grow stack"><span>interest <span data-show="rate"></span></span><input type="range" data-k="rate" min="0" max="8" step="0.5" value="4" aria-label="Interest rate"></label></div>
+        <div class="ctl"><label class="grow stack"><span>lending after year ten <span data-show="after"></span></span><input type="range" data-k="after" min="0" max="100" step="5" value="10" aria-label="Lending after year ten, as a share of before"></label></div>
+        <div class="out" aria-live="polite"></div>
+        <p class="note">An illustration with made-up round numbers. Each loan is paid out at once and repaid in ten equal yearly parts. Above the line the borrower receives money, below it the borrower pays.</p>
+      </figure>
+      <p>Set the last slider to 100, so the lender never slows down. With any interest at all, the money still turns around eventually. Ending the boom only decides how soon and how sharply. The painful part is that the turn came alongside a pandemic and high interest rates everywhere else.</p>
+      <p>Is it a debt trap? The strong version, in which China lends in order to seize assets, has little behind it. A study of Chinese debt relief in Africa from 2000 to 2019 found no asset seizures. It did find about $15 billion restructured or refinanced, mostly by giving more time and rarely by cutting what was owed.<sup><a href="#s10">10</a></sup> China is also not Africa's main creditor. By one recent count it holds 9% of the continent's external debt. Private lenders hold 43%.<sup><a href="#s11">11</a></sup></p>
+      <p>But an average is no comfort to the countries far above it. The Democratic Republic of Congo and Djibouti owe China about half of their foreign debt.<sup><a href="#s8">8</a></sup> And the restructurings have been slow:</p>
+      <ul class="dash">
+        <li><strong>Zambia</strong> asked for a joint restructuring in early 2021. By October 2026 over 94% of the debt involved was settled. <strong>Ghana</strong> is nearly done too. <strong>Ethiopia</strong> has deals with 11 of its 14 government creditors, but its bond swap was still pending.<sup><a href="#s12">12</a></sup></li>
+        <li><strong>Kenya</strong> took another route. In October 2025 it switched its railway loans from dollars to yuan, with reported savings of $215 million a year. AidData went through the terms and concluded that about 94% of the relief came from longer, easier repayment. The change of currency did little. They call it a restructuring in disguise.<sup><a href="#s13">13</a></sup></li>
+      </ul>
+
+      <h2>5. Minerals out, solar panels in</h2>
+      <p>Trade is bigger than all of the above. In the first ten months of 2026, China and Africa traded a record $346.8 billion. China sold $224.1 billion and bought $122.7 billion, so Africa's deficit passed $100 billion with two months to go.<sup><a href="#s14">14</a></sup></p>
+      <p>China's answer is free access. Since May 1, 2026 it charges no tariffs on goods from 53 African countries, all but Eswatini. It is a real concession with a limit built in. Nearly 70% of what China buys from Africa is oil, gas and other minerals, and another quarter is metals.<sup><a href="#s8">8</a></sup> A tariff cut helps most with goods a country doesn't yet make, or can't yet get through inspection.</p>
+      <p>So governments have started using the leverage they do have, which is the rock.</p>
+      <ul class="dash">
+        <li><strong>The Democratic Republic of Congo</strong> mines about three quarters of the world's cobalt, and Chinese companies produce an estimated 70 to 80% of that. In 2025 it halted exports, then replaced the ban with quotas. The limit for 2026 is 96,600 tonnes, about half of what it shipped in 2024. The price has more than doubled.<sup><a href="#s15">15</a></sup></li>
+        <li><strong>Zimbabwe</strong> suspended exports of lithium concentrate in February 2026 and then set conditions for restarting them. A full ban starts in January 2027. Chinese companies dominate the sector, and one, Huayou, has already built a $400 million plant to process it there.<sup><a href="#s16">16</a></sup></li>
+      </ul>
+      <p>In the other direction, the most hopeful line in this whole subject may be a cheap one. In the year to June 2026, Africa bought 23 gigawatts of solar panels from China, up 53%, for about $2.4 billion.<sup><a href="#s17">17</a></sup> Much of it goes on roofs, bought by households and businesses, with no summit and no sovereign loan. It barely shows up in the figures people argue about.</p>
+
+      <h2>6. Does any of it help?</h2>
+      <p>This is the part I have worked on myself. The best known answer comes from Axel Dreher and four coauthors. In a 2017 paper, later published in a leading journal, they found that one extra Chinese aid project raised a country's growth by about 0.7 percentage points two years later. Ordinary commercial-style loans showed no such effect.<sup><a href="#s18">18</a></sup></p>
+      <p>I rebuilt their result and then ran the same method on AidData's 2025 release, which finds many projects the first one missed and adds nine more years.<sup><a href="#s4">4</a></sup> These estimates cover developing countries everywhere unless they say otherwise.</p>
+      <figure class="toy" id="toy-growth">
+        <figcaption><span class="fig">fig 6.</span> One more aid project, two years later</figcaption>
+        <div class="ctl" style="margin:0 0 .75rem"><span class="seg" role="group" aria-label="Estimate"></span></div>
+        <canvas role="img" aria-label="Growth estimates and their ranges"></canvas>
+        <div class="out" aria-live="polite"></div>
+        <p class="verdict" style="margin:.75rem 0 0"></p>
+        <p class="note">Percentage points of yearly growth per person. Lines are 95% ranges. When a line crosses zero, the data can't rule out no effect.</p>
+      </figure>
+      <p>The effect reproduces, which is to the authors' credit. Then it fades: 0.79, then 0.25 on the newer data for the same years, then 0.07 through 2023. Neither newer estimate can be told apart from zero.</p>
+      <p>The deeper problem is the method. China may send aid to places that were going to grow anyway, so the authors needed something that shifts aid for unrelated reasons. They used Chinese steel production: more surplus steel, more projects. But steel output rose in nearly a straight line, and so did many other things. I replaced it with 2,000 random series that merely drift upward, and on the original data every one of them passed the standard test of strength. After 2014 steel barely predicts who gets aid at all.</p>
+      <p>Africa matters to this result more than anywhere. Leave out sub-Saharan Africa and the estimate for 2000 to 2014 drops from 0.25 to 0.03. Look only at sub-Saharan Africa and the range is so wide that it allows both serious harm and spectacular success.</p>
+      <p>None of this shows that Chinese aid fails. It shows that this method can't tell us, and that "Chinese aid boosts growth" deserves less confidence than it usually gets. Other work, with a different method, does find short-run gains.<sup><a href="#s19">19</a></sup> My draft has not been peer reviewed, and it tests the 2017 version of the paper, not the published 2021 one.</p>
+      <p>Closer to the ground, the evidence is mixed in a way that should annoy both sides.</p>
+      <ul class="dash">
+        <li><strong>Jobs.</strong> A survey of about 1,500 workers in Ethiopia and Angola found that Chinese firms mostly hire locally: over 90% in Ethiopian construction, and 71% in Angolan construction, against 86% at other firms there.<sup><a href="#s20">20</a></sup> It found no consistent sign that they pay less than similar companies, though low-skilled builders in Angola did earn less.<sup><a href="#s21">21</a></sup></li>
+        <li><strong>Corruption.</strong> Across 29 African countries, people living near an active Chinese project were more likely to report being asked for a bribe by police than people near a future one. World Bank projects showed no consistent pattern like that.<sup><a href="#s22">22</a></sup></li>
+        <li><strong>Opinion.</strong> In 38 African countries, 62% of people see China's influence as positive. The United States gets 52%.<sup><a href="#s23">23</a></sup></li>
+      </ul>
+
+      <h2>7. What to watch</h2>
+      <p>My summary would be this. China went from being Africa's banker to being its supplier, its customer and, in the mines, often an owner. The state took the risk in the first era, and African taxpayers are still paying for it. In the second, more of the risk sits with companies, which is healthier for public debt and gives governments less say in what gets built.</p>
+      <p>Over the next year, four things will show whether that is right:</p>
+      <ul class="dash">
+        <li><strong>January 2027:</strong> whether Zimbabwe's lithium ban holds, and whether the processing plants follow.</li>
+        <li><strong>The megaprojects:</strong> whether Ethiopia's wind and ammonia, Egypt's steel and Nigeria's gas park turn from licenses into concrete.</li>
+        <li><strong>The next official figures:</strong> whether investment that arrived in 2026 looks anything like the investment that was announced.</li>
+        <li><strong>September 2027:</strong> the next China-Africa summit, in Brazzaville.<sup><a href="#s24">24</a></sup> The last one, in 2024, promised about $50 billion over three years, more than half of it credit.<sup><a href="#s25">25</a></sup> There will be a new number. You now know what to ask about it.</li>
+      </ul>
+
+      <section class="sources">
+        <h2>Sources</h2>
+        <p>Figures were checked on December 28, 2026. They come from sources that count different things, so don't add them together.</p>
+        <ol>
+          <li id="s1">Christoph Nedopil, <a href="https://greenfdc.org/wp-content/uploads/2026/01/Nedopil-2026-China-BRI-Investment-Report-2025.pdf">China Belt and Road Initiative Investment Report 2025</a>. The author calls the data preliminary. It covers announced investments and signed contracts in Belt and Road countries.</li>
+          <li id="s2">China Briefing, <a href="https://www.china-briefing.com/news/china-odi-statistical-bulletin-part-1-flows-stock-trends/">China's Record ODI: Flows, Stock, and Trends</a>, on China's official bulletin for 2025.</li>
+          <li id="s3">UN Trade and Development, <a href="https://unctad.org/system/files/non-official-document/wir2026-regional_trends_africa_en.pdf">World Investment Report 2026: Africa</a>.</li>
+          <li id="s4">AidData, <a href="https://www.aiddata.org/data/chinas-global-loans-and-grants-dataset-1-0">China's Global Loans and Grants Dataset 1.0</a> (2025). The country totals are my own sums of records recommended for analysis. The growth estimates are from my working paper draft, "Chinese aid and growth, revisited" (December 2026), built with help from Claude. The estimate for sub-Saharan Africa alone was run for this essay with the same code. Borders on the maps are from <a href="https://www.naturalearthdata.com/">Natural Earth</a> and imply no position on disputed territory.</li>
+          <li id="s5">Boston University Global Development Policy Center, <a href="https://www.bu.edu/gdp/files/2026/01/GCI-PB-28-CLA-2026-EN.pdf">Selective Engagement and Strategic Retooling: Chinese Loans to Africa Database, 2000-2024</a>.</li>
+          <li id="s6">Christoph Nedopil, <a href="https://greenfdc.org/wp-content/uploads/2026/07/Nedopil-2026_China-BRI-Investment-Report-2026-H1.pdf">China Belt and Road Initiative Investment Report 2026 H1</a>.</li>
+          <li id="s7">Ecofin Agency, <a href="https://www.ecofinagency.com/news/2907-57813-chinese-belt-and-road-investment-in-africa-jumps-254-in-h1-2026-report">Chinese Belt and Road Investment in Africa Jumps 254% in H1 2026</a>, for the construction figure.</li>
+          <li id="s8">Bank of Finland Institute for Emerging Economies, <a href="https://www.bofit.fi/en/monitoring/weekly/2026/vw202618_2/">China eliminates remaining import tariffs on African nations</a> (2026), which also reports the Rhodium Group and debt figures.</li>
+          <li id="s9">Ecofin Agency, <a href="https://www.ecofinagency.com/news/2901-52371-africa-now-repays-more-to-china-than-it-receives-in-new-loans-one-data-says">Africa Now Repays More to China Than It Receives in New Loans, ONE Data Says</a> (January 2026).</li>
+          <li id="s10">Kevin Acker, Deborah Brautigam and Yufan Huang, <a href="https://papers.ssrn.com/abstract=3745021">Debt Relief with Chinese Characteristics</a> (2020).</li>
+          <li id="s11">China-Global South Project, <a href="https://chinaglobalsouth.com/analysis/china-africa-debt-repayments/">New Data Reveals China's Complex Role in Africa's Debt Portfolio</a> (January 2026).</li>
+          <li id="s12">Global Sovereign Debt Roundtable, <a href="https://documents1.worldbank.org/curated/en/099536310132623002/pdf/IDU-ad4e2e67-3b51-40f7-82b6-b0673b71218f.pdf">7th Cochairs Progress Report</a> (October 14, 2026).</li>
+          <li id="s13">AidData, <a href="https://www.aiddata.org/blog/kenyas-switch-to-chinese-rmb-denominated-debt-was-a-restructuring-in-disguise">Kenya's switch to Chinese RMB-denominated debt was a restructuring in disguise</a> (June 2026).</li>
+          <li id="s14">Chinese customs data, as reported by <a href="https://news.fundsforngos.org/2026/11/16/africa-trade-deficit-with-china-tops-100-billion-2026/">fundsforNGOs News</a> (November 2026).</li>
+          <li id="s15">Observer Research Foundation, <a href="https://www.orfonline.org/research/from-extraction-to-ownership-the-role-of-critical-minerals-in-dr-congo-s-development">From Extraction to Ownership: The Role of Critical Minerals in DR Congo's Development</a> (2026).</li>
+          <li id="s16">CNBC Africa, <a href="https://www.cnbcafrica.com/2026/zimbabwe-to-introduce-lithium-export-quotas-sets-conditions-for-resumption-of-shipments">Zimbabwe to introduce lithium export quotas</a> (April 2026).</li>
+          <li id="s17">Ember, <a href="https://ember-energy.org/latest-insights/the-take-off-in-african-solar-that-official-statistics-cant-yet-see/">The take-off in African solar that official statistics can't yet see</a> (August 2026).</li>
+          <li id="s18">Axel Dreher, Andreas Fuchs, Bradley Parks, Austin Strange and Michael J. Tierney, <a href="https://docs.aiddata.org/ad4/pdfs/WPS46_Aid_China_and_Growth.pdf">Aid, China, and Growth</a>, AidData Working Paper 46 (2017), later in <a href="https://www.aeaweb.org/articles?id=10.1257/pol.20180631"><i>American Economic Journal: Economic Policy</i></a> (2021).</li>
+          <li id="s19">Joris Mueller, <a href="https://www.aiddata.org/publications/chinas-foreign-aid-political-determinants-and-economic-effects">China's Foreign Aid: Political Determinants and Economic Effects</a>, AidData Working Paper 128 (2024).</li>
+          <li id="s20">Irene Yuan Sun, <a href="https://www.cgdev.org/blog/myth-chinese-exceptionalism-africa">The Myth of Chinese Exceptionalism in Africa</a>, Center for Global Development (2019), on the SOAS survey.</li>
+          <li id="s21">Carlos Oya and Florian Schaefer, <a href="https://eprints.soas.ac.uk/39387/1/1-s2.0-S0305750X23000840-main.pdf">Do Chinese firms in Africa pay lower wages?</a>, <i>World Development</i> (2023).</li>
+          <li id="s22">Ann-Sofie Isaksson and Andreas Kotsadam, <a href="https://www.ifo.de/DocDL/CESifo-Forum-2020-2-kotsadam-Isaksson-chinese%20aid.pdf">summary of their research in <i>CESifo Forum</i></a> (2020).</li>
+          <li id="s23">Afrobarometer, <a href="https://www.afrobarometer.org/feature/african-insights-2026-beyond-borders-citizen-perspectives-on-a-shifting-global-order/">African insights 2026</a>, surveys from 2024 and 2025.</li>
+          <li id="s24">Africa Center for Strategic Studies, <a href="https://africacenter.org/spotlight/africa-china-relations-2026/">What to Expect from Africa-China Relations in 2026</a>.</li>
+          <li id="s25">Boston University Global Development Policy Center, <a href="https://www.bu.edu/gdp/files/2026/09/FOCAC-PB-30-2026-EN-FIN.pdf">From Pledges to Practice</a> (September 2026).</li>
+        </ol>
+      </section>
+      <p class="back"><a href="blog.html">&lt; back to thoughts</a></p>
+    </article>
+  </main>
+  <script src="js/main.js"></script>
+  <script src="js/china-africa-data.js"></script>
+  <script src="js/china-africa.js"></script>
+</body>
+</html>

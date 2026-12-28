@@ -140,7 +140,9 @@
       }
       nodeS = find(nodes);
       startS = [0].concat(find(drops));
-      maxS = nodeS[nodeS.length - 1];
+      // The scroll ends at the last chapter, plus however far it takes to bring all of its text on screen.
+      var tail = cards[cards.length - 1].offsetHeight - 18 + 70 - (1 - ANCHOR_Y) * vh;
+      maxS = Math.min(len, nodeS[nodeS.length - 1] + Math.max(0, tail));
 
       while (marks.firstChild) marks.removeChild(marks.firstChild);
       nodes.concat([pts[pts.length - 1]]).forEach(function (nd) {

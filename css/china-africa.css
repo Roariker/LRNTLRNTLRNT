@@ -1,0 +1,9 @@
+/* Chinese investment in Africa essay (china-africa.html, js/china-africa.js).
+   Typography, scroll story and ledger come from css/democratization.css (body.dem), boxes and controls from css/incentives.css (.toy). */
+.toy .key .box{width:.9rem;height:.9rem;border:1px solid #000;background:#000;vertical-align:-.1rem}
+.toy .key .box.open{background:#fff}
+#toy-country .pair{grid-template-columns:2fr 3fr}
+#toy-country .key{margin:.6rem 0 0}
+#toy-country .pair canvas:first-child{cursor:pointer}
+#toy-update .ledger p{min-height:8.5rem}
+@media (max-width:600px){#toy-country .pair{grid-template-columns:1fr}#toy-update .ledger p{min-height:0}}
