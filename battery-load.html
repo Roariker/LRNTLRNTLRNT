@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consumer decisions related to battery load costs - Roariker</title>
+  <meta name="description" content="An essay on how electric car drivers in two Chinese cities respond to the price of charging: which half of the price they notice, and what they leave on the table. With interactive figures.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@700&display=swap">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/incentives.css">
+  <link rel="stylesheet" href="css/democratization.css">
+  <link rel="stylesheet" href="css/battery-load.css">
+</head>
+<body class="inner dem">
+  <nav class="tabs" aria-label="Main">
+    <a class="home" href="/">~/roariker</a>
+    <a href="blog.html" aria-current="page">thoughts</a>
+    <a href="photography.html">photography</a>
+    <a href="contact.html">contact</a>
+  </nav>
+  <main>
+    <article>
+      <p class="kicker"><a href="blog.html">thoughts</a> / economics</p>
+      <h1>Consumer decisions related to battery load costs</h1>
+      <p class="dek">Filling a car battery in China comes with two prices, one for the electricity and one for the service. Only the sum should matter. 441,077 charging sessions and 1,682 stations suggest that drivers do a different calculation.</p>
+
+      <p>In the second half of 2020, public charging posts in Jiaxing, a city between Shanghai and Hangzhou, began selling cheap electricity at night. The grid had moved them to time-of-use pricing: less at night, more in the evening rush. Drivers did what the policy hoped. They charged at night.</p>
+      <p>There was one problem. Charging at night had barely become cheaper.</p>
+
+      <h2>1. One plug, two prices</h2>
+      <p>A public charging bill in China has two lines. The first is the electricity fee, which is meant to follow the grid's tariff. The second is the service fee, which goes to the station. You pay both, per kilowatt-hour, at the same moment, from the same phone.</p>
+      <p>When the 90 posts in my data switched, the night electricity fee fell by 0.33 yuan. In the same weeks the stations raised the night service fee by 0.29.<sup><a href="#s1">1</a></sup></p>
+      <figure class="toy" id="toy-receipt">
+        <figcaption><span class="fig">fig 1.</span> The discount that wasn't</figcaption>
+        <ul class="key"><li><i class="box"></i>electricity fee</li><li><i class="box open"></i>service fee</li></ul>
+        <canvas role="img" aria-label="Night price before the switch: 0.78 electricity plus 0.43 service, 1.21 in total. After: 0.45 plus 0.72, 1.17 in total."></canvas>
+        <div class="ctl"><span class="seg" role="group" aria-label="View">show
+          <button type="button" data-v="split" aria-pressed="true">the two fees</button>
+          <button type="button" data-v="total" aria-pressed="false">what you pay</button></span></div>
+        <div class="out" aria-live="polite"></div>
+        <p class="note">Average posted price at night (22:00 to 08:00), yuan per kWh. One yuan is about 14 US cents.</p>
+      </figure>
+      <p>To be fair to the stations, daytime prices moved too. Measured against the day, night electricity became 0.24 cheaper, the night service fee 0.13 dearer, and the whole thing 0.11 cheaper. So there was a real reason to wait until ten in the evening. It was a bit less than half the size of the one on the label.</p>
+      <p>Economics has a clear prediction here. Money is money. A yuan of electricity and a yuan of service leave the same hole in your account, so a driver should respond to the total and ignore how it is split. That makes this an unusually clean test: the label changed a lot and the bill changed a little. Which one do people follow?</p>
+
+      <h2>2. Make a guess</h2>
+      <p>Before the switch, 21.3% of charging sessions started at night. Put the slider where you think it went.</p>
+      <figure class="toy" id="toy-guess">
+        <figcaption><span class="fig">fig 2.</span> Share of sessions that start at night</figcaption>
+        <canvas role="img" aria-label="Night share of sessions. Before: 21.3%. Predicted: 23.0% if drivers add up the bill, 24.4% if they weigh the parts differently, 26.3% if they see only the electricity fee. Observed: 27.7%."></canvas>
+        <div class="ctl"><label class="grow stack"><span>my guess <span data-show="guess"></span></span><input type="range" min="10" max="40" step="0.5" value="22" aria-label="Your guess for the night share"></label><button type="button" data-act="show">show me</button></div>
+        <p class="verdict" aria-live="polite"></p>
+        <p class="note">Average of weeks 1 to 6 after each post's switch, against weeks 2 to 6 before it, with citywide weekly swings taken out.</p>
+      </figure>
+      <p>A driver who adds up the bill should have moved the night share by 1.7 points. It moved by 6.4. The closest of the simple models is the one where drivers see only the electricity fee and miss the service fee altogether. It predicts 5.0.</p>
+      <p>You can run the same models yourself. You own the charging posts, and the grid has just handed your customers a night discount. How much of it do you keep?</p>
+      <figure class="toy" id="toy-operator">
+        <figcaption><span class="fig">fig 3.</span> Run the station</figcaption>
+        <canvas role="img" aria-label="Predicted change in the night share for three kinds of driver"></canvas>
+        <div class="ctl"><label class="grow stack"><span>grid cuts night electricity <span data-show="cut"></span></span><input type="range" data-k="cut" min="0" max="40" value="24" aria-label="Cut in the night electricity fee"></label><label class="grow stack"><span>you raise night service <span data-show="rise"></span></span><input type="range" data-k="rise" min="0" max="40" value="13" aria-label="Rise in the night service fee"></label><button type="button" data-act="reset">what really happened</button></div>
+        <div class="out" aria-live="polite"></div>
+        <p class="note">Changes relative to daytime, yuan per kWh. The strength of each response comes from the regressions in the next section. The model is a straight line, so don't trust it far from the real change. Rounding makes two results 0.1 higher than in fig 2.</p>
+      </figure>
+      <p>Set the two sliders equal. The bill doesn't change at all, and two of the three drivers still get up in the middle of the night to save money. If you own the station, that is a very good customer.</p>
+
+      <h2>3. Try to break it</h2>
+      <p>One jump in one city can be luck. So the broader test uses everything: 441,077 sessions at 92 posts over two years, turned into 1.57 million hours in which a post either was or wasn't used. Because posts switched on different dates, you can compare two of them at the same hour of the same day on different prices. If a driver treats a yuan as a yuan, both fees should push demand down equally.</p>
+      <p>They don't. A given rise in the electricity fee cut sessions by roughly 40% more than the same rise in the service fee. Below is that gap under every check. To the right of zero, drivers react more to electricity.</p>
+      <figure class="toy" id="toy-robust">
+        <figcaption><span class="fig">fig 4.</span> Does the gap survive?</figcaption>
+        <canvas role="img" aria-label="Estimated gap and range for eight checks. All eight are above zero. Two of them, a separate trend for every post and energy sold to drivers without coupons, have ranges that include zero."></canvas>
+        <div class="ctl"><label>check <select aria-label="Check"></select></label></div>
+        <p class="verdict" aria-live="polite"></p>
+        <p class="note">Extra response to the electricity fee, per 1 yuan/kWh, with 95% ranges. Hollow: can't be told apart from zero. Tap a row.</p>
+      </figure>
+      <p>The direction never changes. The size does, and twice it fades into the noise. There are also problems that no row in that chart fixes:</p>
+      <ul class="dash">
+        <li><strong>Stations choose the service fee.</strong> If they raise it where demand is strong, drivers will look as if they don't mind. That would produce this result with perfectly rational customers.</li>
+        <li><strong>The night share dipped first.</strong> It was about two points lower just before the switch, so part of the jump may be a rebound. Service fees had started to rise a week or two early, which might be why.</li>
+        <li><strong>Everything rose.</strong> After the switch, sessions went up in every part of the day, even where the total price went up. Something other than price was at work, perhaps the publicity.</li>
+        <li><strong>Lunch.</strong> From 11 to 13, where electricity was cut the most, sessions rose about 91% relative to night. No simple price model gets close to that, including mine.</li>
+      </ul>
+      <p>The honest version is this. "Drivers respond to the total and nothing else" fits badly in the full data. "Drivers see only the electricity fee" fits better, and still fails the strictest test. The truth is messier than either, but it is on the electricity side.</p>
+      <p>I like that this went against the obvious guess. I would have expected people to resent the service fee, the part that feels like a middleman's cut, and to react to it more. They seem instead to not notice it. In a well-known American experiment, putting the sales tax on the shelf label cut sales by about 8%, although shoppers had always paid that tax at the till.<sup><a href="#s2">2</a></sup> A price you can see works harder than a price you merely pay. "Cheap electricity at night" is a slogan. "Service fee now 0.72" is not.</p>
+
+      <h2>4. Ten yuan across the street</h2>
+      <p>If drivers can miss half of a price that is on the screen in front of them, what about a price that is one street away? For that you need a map. This one is Shenzhen, from September 2022 to February 2023.<sup><a href="#s3">3</a></sup> There is no map underneath it. The stations draw the city by themselves.</p>
+      <div class="scrolly" id="city">
+        <div class="stage"><canvas role="img" aria-label="Map of 1,682 charging stations in Shenzhen, shaded by price, by the gap to a cheaper neighbor, and by use over the day. The steps beside it state the findings."></canvas></div>
+        <div class="steps">
+          <div class="step"><p><b>Everywhere is close to a plug</b>1,682 public stations. The average one has 12 others within a kilometer, and 97% have at least one. If competition works anywhere, it should work here.</p></div>
+          <div class="step"><p><b>But there is no going rate</b>The average price is about 1.68 yuan per kWh, and dark and light dots sit side by side. Economists expect that kind of difference to get competed away between neighbors.</p></div>
+          <div class="step"><p><b>Someone nearby is cheaper</b>At a typical moment, 78% of stations have a cheaper one within a kilometer. For 46%, it is cheaper by at least 0.30. The gaps hardly move from one day to the next. This isn't a sale. It is how things are.</p></div>
+          <div class="step long"><p><b>The same trick, larger</b>Now watch a day go by. About nine in ten stations post one price around the clock. At the 147 that sell cheaper electricity at night, the night fee is 0.75 lower than at the peak. All but one of them charge more for service at night, by 0.64 on average. That takes back about 85% of the discount.</p></div>
+        </div>
+      </div>
+      <p>The night dots are darker: 29% of piles are in use between midnight and eight, against 22.5% at the peak. It is tempting to call that a victory for cheap night electricity. But stations with one flat price fill up at night too, from 22% to 27%. Some of the night crowd, such as taxi drivers at the end of a shift, would probably be there at any price.</p>
+      <p>Here is one neighborhood at a time. The square is you.</p>
+      <figure class="toy" id="toy-cheaper">
+        <figcaption><span class="fig">fig 6.</span> Find the cheaper plug</figcaption>
+        <ul class="key"><li><i class="box"></i>cheaper than you</li><li><i class="box open"></i>not cheaper</li></ul>
+        <canvas role="img" aria-label="A charging station and its neighbors, with a line to the cheapest one nearby"></canvas>
+        <div class="ctl"><span class="seg" role="group" aria-label="Distance">look within
+          <button type="button" data-v="0.5" aria-pressed="false">0.5 km</button>
+          <button type="button" data-v="1" aria-pressed="true">1 km</button>
+          <button type="button" data-v="3" aria-pressed="false">3 km</button></span><button type="button" data-act="move">take me somewhere else</button></div>
+        <div class="ctl"><label class="grow stack"><span>you need <span data-show="kwh"></span></span><input type="range" data-k="kwh" min="10" max="80" step="5" value="40" aria-label="Energy needed"></label><label class="grow stack"><span>time <span data-show="hour"></span></span><input type="range" data-k="hour" min="0" max="23" value="18" aria-label="Hour"></label></div>
+        <div class="out" aria-live="polite"></div>
+        <p class="note">Typical posted price at each hour, yuan per kWh. Tap a dot to move there. Real driving distances are longer: about 1.8 times the straight line under 1 km, and 1.5 times beyond, in a test in the city center.</p>
+      </figure>
+      <p>For a 40 kWh charge, the average driver could save about 10 yuan within one kilometer, and 18 within three. That is 15% and 27% of the price. Plenty of people don't. Stations with a rival at least 0.30 cheaper within a kilometer have 22% of their piles in use. Stations with almost no cheaper neighbor have 29%. So price matters, just far less than you would think with a map in your hand.</p>
+
+      <h2>5. So why doesn't everyone move?</h2>
+      <p>Drivers do care about price. When a Shenzhen station raises its price by 0.10 yuan, the share of its piles in use drops by about half a point, from an average of 25. That is a small response, but it shows up in every version of the test. The natural next question is where those customers go. If they go next door, the neighbors should fill up.</p>
+      <figure class="toy" id="toy-rings">
+        <figcaption><span class="fig">fig 7.</span> When the neighbors get dearer, do you get busier?</figcaption>
+        <div class="ctl" style="margin:0 0 .75rem"><span class="seg" role="group" aria-label="Test">
+          <button type="button" data-v="all" aria-pressed="true">all neighbors</button>
+          <button type="button" data-v="other" aria-pressed="false">only other price schedules</button>
+          <button type="button" data-v="later" aria-pressed="false">next week's prices</button></span></div>
+        <canvas role="img" aria-label="Effect of neighbors' prices on a station's use, by distance. Every range includes zero."></canvas>
+        <p class="verdict" aria-live="polite"></p>
+        <p class="note">Bars are 95% ranges, and every one of them includes zero. In the last view I only have a range for the farthest ring.</p>
+      </figure>
+      <p>I can't find them. This doesn't prove that nobody switches. Prices in Shenzhen change so rarely that the test is weak, and it would miss an effect half the size of the station's own loss. Customers may go next door, or wait a day, or charge at home. I had hoped to end this section with a number, the yuan a driver will give up to avoid a kilometer. The data doesn't contain one, and I would rather say so than print one.</p>
+      <p>It does contain a sanity check. If all plugs were equal, staying put next to a rival that is 0.30 cheaper would mean paying at least 12 yuan to skip a drive of a few minutes. Researchers who studied how American drivers choose gas stations put the value of their time at about $20 an hour.<sup><a href="#s4">4</a></sup> Four minutes of that is $1.30, or some 9 yuan, and that is on American incomes. So something else is going on. The cheap station may be broken, full, slow, or inside a garage that charges for parking. The driver may have a coupon I can't see. Or they may never have looked.</p>
+      <p>One result pulls the other way, and it belongs here. In Shenzhen, use of a station falls about equally when either fee goes up. The Jiaxing pattern doesn't show up. That may be because Shenzhen's data counts busy plugs rather than people, or because the two cities differ, or because Jiaxing misled me.</p>
+
+      <h2>6. The price is not the signal</h2>
+      <p>Here is what I think, held loosely. Drivers aren't careless with money. They respond to prices in both cities. But they seem to respond to the price that has a story attached. Night electricity is cheap: that is a rule, and you can plan a week around a rule. A service fee that quietly rose is a detail, and a cheaper plug two streets away is homework.</p>
+      <p>That matters beyond the ten yuan. Grids need cars to charge when power is plentiful, and time-of-use pricing is the main tool for getting there. If these results hold up, they contain good news and bad news.</p>
+      <ul class="dash">
+        <li><strong>The signal works better than it should.</strong> Drivers in Jiaxing moved to the night as if they were getting nearly the whole discount.</li>
+        <li><strong>Someone else keeps the money.</strong> The grid gives up revenue to move demand, the station absorbs much of the discount, and the driver does the moving. A regulator who watches only the electricity fee will think the policy is generous.</li>
+        <li><strong>It may not last.</strong> A discount that people believe in but don't receive works until they check. The easy fix is to show one number, the total, for now and for tonight. The awkward part is that an honest number might move fewer people.</li>
+      </ul>
+      <p>I keep coming back to that last point. The version of the policy that worked was the one people slightly misunderstood. I would still print the total.</p>
+
+      <section class="sources">
+        <h2>Sources</h2>
+        <ol>
+          <li id="s1">Jiaxing results are my own analysis, built with help from Claude, of charging sessions at State Grid posts from January 2020 to December 2021, published by Yuanshi Zhang et al., <a href="https://www.nature.com/articles/s41597-025-04982-1">A high-resolution electric vehicle charging transaction dataset with multidimensional features in China</a>, <i>Scientific Data</i> (2025). Posted prices are inferred from sessions. This is one operator in one city, and the work is exploratory.</li>
+          <li id="s2">Raj Chetty, Adam Looney and Kory Kroft, <a href="https://www.nber.org/papers/w13330">Salience and Taxation: Theory and Evidence</a>, NBER Working Paper 13330 (2007), later in <i>American Economic Review</i> (2009).</li>
+          <li id="s3">Shenzhen results are my own analysis, built with help from Claude, of Han Li et al., <a href="https://doi.org/10.1038/s41597-025-04874-4">UrbanEV: An Open Benchmark Dataset for Urban Electric Vehicle Charging Demand Prediction</a>, <i>Scientific Data</i> (2025), <a href="https://datadryad.org/dataset/doi:10.5061/dryad.np5hqc04z">data on Dryad</a>. Prices are list prices, without member discounts or parking fees. The figures leave out 164 stations with missing hours or an implausible price.</li>
+          <li id="s4">Jackson Dorsey, Ashley Langer and Shaun McRae, <a href="https://www.nber.org/papers/w29831">Fueling Alternatives: Gas Station Choice and the Implications for Electric Charging</a>, NBER Working Paper 29831, later in <a href="https://www.aeaweb.org/doi/10.1257/pol.20220130"><i>American Economic Journal: Economic Policy</i></a> (2025).</li>
+          <li id="s5">For a related study of time-of-use pricing in Shenzhen and Amsterdam, see Mingzhi Xiao and Yuki Takayama, <a href="https://arxiv.org/abs/2603.29223">The Effectiveness and Limits of Time-of-Use Pricing in Public EV Charging Networks</a> (2026).</li>
+        </ol>
+      </section>
+      <p class="back"><a href="blog.html">&lt; back to thoughts</a></p>
+    </article>
+  </main>
+  <script src="js/main.js"></script>
+  <script src="js/battery-load-data.js"></script>
+  <script src="js/battery-load.js"></script>
+</body>
+</html>

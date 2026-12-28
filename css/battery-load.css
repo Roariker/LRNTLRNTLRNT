@@ -1,0 +1,7 @@
+/* Battery load costs essay (battery-load.html, js/battery-load.js).
+   Typography and scroll story come from css/democratization.css (body.dem), boxes and controls from css/incentives.css (.toy). */
+.toy .key .box{width:.9rem;height:.9rem;border:1px solid #000;background:#000;vertical-align:-.1rem}
+.toy .key .box.open{background:#fff}
+.toy .verdict{margin:.75rem 0 0}
+#toy-robust .verdict{min-height:3.9em}
+#toy-guess button[data-act]{background:#000;color:#fff}

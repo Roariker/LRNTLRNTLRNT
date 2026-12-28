@@ -273,6 +273,7 @@ html.view-ask .ask{display:flex;flex-direction:column;align-items:center;justify
 .ask-boxes{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;width:100%;max-width:40rem}
 .ask-boxes a{display:flex;align-items:center;justify-content:center;min-height:11rem;padding:1rem;border:1px solid #000;font-size:2rem;line-height:1.1;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .ask-boxes a:hover,.ask-boxes a:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #888}
+.ask-note{margin:0;max-width:40rem;font-size:1.3rem;line-height:1.35;text-wrap:balance}
 .ask-boring,.ask-boring:hover{background:#fff;color:#000}
 .ask-space,.ask-space:hover{color:#fff;background-color:#000;
   background-image:radial-gradient(circle at 14% 22%,#fff 1px,transparent 1.6px),radial-gradient(circle at 78% 16%,#fff 1.4px,transparent 2px),radial-gradient(circle at 88% 70%,#bbb 1px,transparent 1.6px),radial-gradient(circle at 30% 82%,#fff 1.4px,transparent 2px),radial-gradient(circle at 60% 88%,#999 1px,transparent 1.6px),radial-gradient(circle at 45% 12%,#999 1px,transparent 1.6px),radial-gradient(circle at 8% 60%,#bbb 1px,transparent 1.6px)}
