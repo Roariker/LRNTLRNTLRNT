@@ -1,0 +1,80 @@
+/* India essay: a travel log on a train desk (js/india.js) */
+body.india{--ink:#16234a;--paper:#f3e8cd;--rule:#b9c3c6;--line-h:28px;--fs:18px;background:#2b1a10;color:var(--ink);margin:0;overflow-x:clip}
+body.india .tabs{background:rgba(24,13,7,.78);color:#f6ead2;z-index:30}
+body.india .tabs a{color:#f6ead2}
+
+/* the essay as one long sheet: used without the notebook */
+body.india main{max-width:none;padding:5rem 1rem 6rem;font-family:"Nothing You Could Do","Over the Rainbow","Segoe Print","Bradley Hand",cursive}
+#log{max-width:680px;margin:0 auto;padding:calc(var(--line-h)*2) clamp(1.2rem,6vw,4rem);background:var(--paper);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+body.book main{display:none}
+
+/* handwriting, shared by the long sheet and the notebook pages */
+#log,.pg-in{font-family:"Nothing You Could Do","Over the Rainbow","Segoe Print","Bradley Hand",cursive;font-size:var(--fs);line-height:var(--line-h)}
+:is(#log,.pg-in) :is(p,ol,h1,h2,figure){margin:0;padding:0;border:0;max-width:none}
+:is(#log,.pg-in) p{margin-bottom:calc(var(--line-h)/2);font-size:inherit;color:inherit}
+:is(#log,.pg-in) h1{font-size:2.1em;line-height:calc(var(--line-h)*1.5);font-weight:400;-webkit-text-stroke:.8px;margin:var(--line-h) 0;text-wrap:balance}
+:is(#log,.pg-in) .dek{font-size:1.15em;margin-bottom:var(--line-h)}
+:is(#log,.pg-in) h2{font-size:1.35em;line-height:var(--line-h);font-weight:400;-webkit-text-stroke:.6px;margin:var(--line-h) 0 calc(var(--line-h)/2);
+  width:fit-content;box-shadow:0 2px 0 -.2px #b5472f}
+.pg-in > :first-child:not(h1){margin-top:0}
+:is(#log,.pg-in) ol{list-style:none;counter-reset:n}
+:is(#log,.pg-in) li{margin:0 0 calc(var(--line-h)/2)}
+:is(#log,.pg-in) a{color:#94301c;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 92%/100% 1px no-repeat}
+.doodle{height:calc(var(--line-h)*var(--n,5));margin-bottom:calc(var(--line-h)/2)!important}
+.doodle svg{display:block;height:100%;width:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.doodle .fill{fill:#b5472f;stroke:none}
+.last{-webkit-text-stroke:.6px;font-size:1.4em!important;margin-top:var(--line-h)!important}
+
+:is(#log,.pg-in) strong{font-weight:400;-webkit-text-stroke:.55px}
+:is(#log,.pg-in){-webkit-text-stroke:.28px}
+.pg-in i{display:inline-block;font-style:normal;transform-origin:0 70%}
+.pg-in em i{text-decoration:underline;text-decoration-thickness:1px}
+.doodle text{fill:currentColor;stroke:none;font-family:"Nothing You Could Do","Over the Rainbow",cursive}
+
+/* the scene */
+.stage{position:fixed;inset:0;overflow:hidden;background:#1a0f08;z-index:1}
+.world,.book3,.sheet3,.strip{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.desk{position:absolute;background:#4a2a17 url(../img/india/desk.webp) center/cover;box-shadow:inset 0 5px 0 #1b0d06,inset 0 9px 6px rgba(255,205,150,.35)}
+.book3{left:0;top:0}
+.cover{position:absolute;border-radius:4px 9px 9px 4px;background:#7b5a38;box-shadow:inset 0 0 0 1px #4d3420,14px 20px 26px rgba(8,2,0,.62),3px 5px 6px rgba(8,2,0,.6),0 0 40px rgba(8,2,0,.35)}
+.pg{position:absolute;left:0;top:0;overflow:hidden;background-color:#e6d7b3;background-size:100% 100%;box-sizing:border-box}
+.pg.under{filter:brightness(.86)}
+.pg .tex{position:absolute;inset:0;background-size:100% 100%;transform:scaleX(-1)}
+.pg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(60,30,8,.10),transparent 22%,rgba(255,250,225,.12) 48%,transparent 70%,rgba(60,30,8,.13))}
+.pg-in{position:absolute;overflow:hidden;color:var(--ink)}
+.pg .num{position:absolute;right:26px;bottom:12px;font:15px/1 "Nothing You Could Do","Over the Rainbow",cursive;color:#6d5a3c}
+.coil{position:absolute;transform:translateZ(.9px)}
+.pg,.face,.desk,.cover{will-change:transform}
+.face .pg{will-change:auto}
+.face{clip-path:inset(0 .7px 0 0);position:absolute;left:0;top:0;overflow:hidden;backface-visibility:hidden}
+.face .sh{position:absolute;inset:0;background:#2a1405;opacity:0;will-change:opacity}
+.corner{position:absolute;border:0;background:none;cursor:pointer;padding:0}
+.corner:focus-visible,.controls button:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+.hand{position:absolute;left:0;top:0;pointer-events:none;transform-origin:0 0;will-change:transform}
+.cup{position:absolute;background:url(../img/india/cup.webp) 0 0/100% 100%;will-change:transform}
+.pen{position:absolute;background:url(../img/india/pen.webp) 0 0/100% 100%;will-change:transform}
+.ticket{position:absolute;width:200px;height:112px;box-sizing:border-box;padding:12px 14px;border-radius:3px;color:#3a2413;font:13px/1.25 "Courier New",monospace;will-change:transform;
+  background:radial-gradient(circle at 176px 24px,#3a2112 0 6px,transparent 7px),linear-gradient(transparent 62%,rgba(170,52,38,.55) 62% 80%,transparent 80%),radial-gradient(circle at 20% 90%,rgba(110,64,20,.3),transparent 40%),#cfb584;box-shadow:3px 5px 7px rgba(8,2,0,.55),inset 0 0 16px rgba(90,50,14,.45)}
+.ticket b{display:block;font-size:19px;letter-spacing:1px}.ticket span{font-weight:700}.ticket em{position:absolute;left:14px;right:10px;bottom:6px;font-size:7.5px;font-style:normal;white-space:nowrap}
+.steam{position:absolute;pointer-events:none;transform-origin:0 0}
+.sun{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3;background:radial-gradient(ellipse at 42% 40%,rgba(255,222,160,.15),transparent 50%,rgba(14,4,0,.5) 108%)}
+.sun div{position:absolute;left:0;top:-5%;width:45%;height:110%;will-change:transform;background:linear-gradient(90deg,transparent,rgba(20,8,0,.17) 40%,rgba(20,8,0,.17) 65%,transparent)}
+
+/* the wall and mirror */
+.wall{will-change:transform;position:absolute;background:#5f7f74 url(../img/india/wall.webp) center/cover;transform-origin:50% 100%}
+.wall::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,20,16,.35),transparent 22%,transparent 80%,rgba(10,14,10,.6))}
+.mirror{position:absolute}
+.mirror::after{content:"";position:absolute;inset:0;background:url(../img/india/frame.webp) 0 0/100% 100%}
+.glass{position:absolute;left:10%;top:8.6%;width:80%;height:82.8%;border-radius:3%;overflow:hidden;background:#38564f}
+.glass svg,.glass canvas{position:absolute;inset:0;width:100%;height:100%}
+
+.controls{position:fixed;left:1rem;right:1rem;bottom:1rem;display:flex;justify-content:space-between;pointer-events:none;z-index:31}
+.controls button{pointer-events:auto;min-height:44px;padding:0 .9rem;font:1.15rem/1 VT323,monospace;color:#f6ead2;background:rgba(24,13,7,.82);border:1px solid #b08b5c;cursor:pointer}
+.controls button:hover{background:#4a2a17}
+.controls button[aria-pressed=true]{background:#f6ead2;color:#2b1a10}
+.after{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:30;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;font:1.25rem/44px VT323,monospace;white-space:nowrap}
+.after.on{opacity:1;visibility:visible}
+.after a{color:#fff;background:rgba(24,13,7,.82);padding:.7rem 1rem;border:1px solid #b08b5c}
+@media(max-width:640px){.after{bottom:4.6rem}.controls button{font-size:1.05rem}}
+.plain-end{-webkit-text-stroke:.6px;font-size:1.4em!important}
+body:not(.book) #sound{display:none}
