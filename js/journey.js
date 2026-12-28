@@ -1,16 +1,16 @@
-// Winding timeline on the landing page.
+// Winding timeline on the Me page (me.html).
 // The chapters sit along a path that twists and turns. Scrolling moves you along the path:
 // the view pans so the current point on the path stays on the left of the screen, and the
 // 8-bit climber follows it, climbing where the path runs up or down and walking where it
 // runs sideways. With reduced motion (or without JavaScript) the page stays the plain
 // vertical timeline, run by js/climber.js.
-// Load order in index.html: journey.js, then climber.js (which draws the climber).
-// The small script in index.html's <head> marks the page "winding pending" before anything is
+// Load order in me.html: journey.js, then climber.js (which draws the climber).
+// The small script in me.html's <head> marks the page "winding pending" before anything is
 // drawn, so the plain timeline never flashes; the page shows "loading" until this file is ready.
 (function () {
   var body = document.body, root = document.documentElement;
   function giveUp() { root.classList.remove('winding', 'pending'); } // fall back to the plain timeline
-  if (!body.classList.contains('landing') || !root.classList.contains('winding')) return giveUp();
+  if (!body.classList.contains('timeline') || !root.classList.contains('winding')) return giveUp();
   if (!document.createElementNS || !('getTotalLength' in document.createElementNS('http://www.w3.org/2000/svg', 'path'))) return giveUp();
 
   // Tuning
@@ -286,5 +286,5 @@
     requestAnimationFrame(tick);
   }
 
-  try { start(); } catch (e) { giveUp(); throw e; } // index.html loads this at the end of the page, after climber.js
+  try { start(); } catch (e) { giveUp(); throw e; } // me.html loads this at the end of the page, after climber.js
 })();

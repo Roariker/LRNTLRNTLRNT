@@ -1,11 +1,11 @@
-// 8-bit climber on the landing page timeline.
+// 8-bit climber on the Me page timeline (me.html).
 // window.Climber.make(parent) draws the climber; js/journey.js uses it on the winding path,
 // and js/silkroad.js uses it (bike, plane and crash frames) on the silk road essay.
 // When the winding path is off (reduced motion), this file runs the plain vertical timeline:
 // the climber waves at the top, jumps onto the line once you start scrolling,
 // then shimmies down the line as you scroll. Scroll back to the top and it hops back up.
 (function () {
-  var LANDING = document.body.classList.contains('landing');
+  var TIMELINE = document.body.classList.contains('timeline');
 
   var PX = 4;            // size of one "pixel"
   var JUMP_AT = 30;      // scroll distance (px) that makes it jump onto the line
@@ -205,7 +205,7 @@
   window.Climber = { make: make };
 
   // Plain vertical timeline (the winding path is off).
-  if (!LANDING || document.documentElement.classList.contains('winding')) return;
+  if (!TIMELINE || document.documentElement.classList.contains('winding')) return;
   var main = document.querySelector('main');
   var hero = document.querySelector('.hero');
   var chapters = document.querySelectorAll('.chapter');

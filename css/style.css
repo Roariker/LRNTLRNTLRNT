@@ -61,8 +61,8 @@ dialog:has(p:empty) p{display:none}
 dialog button{display:block;margin:.75rem auto 0}
 dialog img{max-width:100%;max-height:75vh;display:block;margin:0 auto}
 
-/* landing: 8-bit climber on the timeline (js/climber.js) */
-body.landing main{position:relative}
+/* me: 8-bit climber on the timeline (js/climber.js) */
+body.landing main,body.timeline main{position:relative}
 .climber{position:absolute;top:0;left:0;pointer-events:none;z-index:5;will-change:transform}
 .climber svg{display:block;position:absolute;left:0;top:0}
 
@@ -106,7 +106,13 @@ body.inner [data-fs-success]:not(:empty){border:0;padding:0;margin:2rem 0;font-s
 .ink{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 body.landing main{z-index:1}
 
-/* landing: winding timeline (js/journey.js). Without it, the plain vertical timeline above is used. */
+/* landing: beliefs, under the opening screen. The opening is a little short of full height so the heading shows. */
+body.landing .hero{min-height:82vh}
+.beliefs{padding:0 0 6rem}
+.beliefs ul{margin:0;padding-left:1.5rem}
+.beliefs li{margin:0 0 .75rem}
+
+/* me: winding timeline (js/journey.js). Without it, the plain vertical timeline above is used. */
 html.winding main{max-width:none;padding:0}
 html.winding .stage{position:sticky;top:0;height:100vh;overflow:hidden}
 html.winding .world{position:absolute;left:0;top:0;will-change:transform}
@@ -141,7 +147,7 @@ body.tornado dialog{pointer-events:auto}
 .tw-hint{position:fixed;left:0;right:0;bottom:3.5rem;margin:0;text-align:center;z-index:3;color:var(--mute);pointer-events:none}
 .tw-sound{position:fixed;right:1rem;bottom:1rem;z-index:11;margin:0;font-size:1.1rem;padding:.3rem .8rem}
 
-/* landing: lists inside a chapter (Adventures) */
+/* me: lists inside a chapter (Adventures) */
 .chapter ul{margin:0 0 1rem;padding-left:1.25rem;list-style-type:"- "}
 .chapter li{margin:0 0 .15rem}
 
@@ -253,7 +259,7 @@ body.over-world{cursor:pointer}
 }
 @keyframes panel-in-top{from{opacity:0}to{opacity:1}}
 
-/* landing: while the winding timeline gets ready (class set in index.html's head) show only "loading" */
+/* me: while the winding timeline gets ready (class set in me.html's head) show only "loading" */
 html.pending main,html.pending .progress,html.pending .tabs{visibility:hidden}
 html.pending body::after{content:"loading_";position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font:1.4rem "Courier New",Courier,monospace;color:var(--mute)}
 .ink.ink-wait{opacity:0!important}
